@@ -11,6 +11,11 @@ Terror psicológico em primeira pessoa, feito em Godot 4.8. Este repositório co
 - **WASD**: andar · **Shift**: correr · **Rato**: olhar
 - **E**: interagir · **Esc**: soltar o rato (clica para voltar) · **F11**: alterna entre ecrã inteiro e janela
 
+### God mode (só ao testar a partir do editor / builds de debug)
+- **F1** painel (tempo, teleporte, notas, mundo) · **F2** voar · **F3** parar o tempo · **F4** info no ecrã
+- **F5** nota com marcador e captura (fica em `dev_notes/notes.json`) · **F6** teleportar para onde olhas · **F7** voltar · **F8** marcadores
+- Com o painel aberto, clique direito no mundo teleporta para esse ponto.
+
 ## Estrutura
 O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e reutilizar. Uma alteração na cena do objeto (por exemplo `street_lamp.tscn`) muda todas as cópias no mapa.
 
