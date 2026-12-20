@@ -126,7 +126,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 - `c947811`: ferramenta god mode (F1) com tempo, voo, teleporte e notas com marcadores e capturas.
 - `b0292da`: menu inicial, zoom x2 com a roda do rato e suporte para comando Xbox e 8BitDo.
 - `13a79c2`: menu inicial minimalista no estilo do cartaz "Esqueceu-se de alguém?" (creme, preto e vermelho), com o vento a 5%.
-- *(este commit)*:
+- `d5d7bc2`:
   - Criado este `CONTEXT.md`, com um `CLAUDE.md` que o importa.
   - A cidade base, `city.gd` e os testes passam a estar em `tools/`, e o `pipeline.sh` funciona a partir do repositório.
 
