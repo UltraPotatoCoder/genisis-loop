@@ -3,9 +3,9 @@ extends Control
 ## Funciona com rato, teclado (setas + Enter) e comando (D-pad / stick + A).
 
 const GAME_SCENE := "res://scenes/main.tscn"
-const NAVY := Color(0.11, 0.157, 0.275)
-const GOLD := Color(0.886, 0.769, 0.471)
-const CREAM := Color(0.94, 0.92, 0.86)
+const INK := Color(0.08, 0.08, 0.08)
+const RED := Color(0.667, 0.157, 0.141)
+const CREAM := Color(0.91, 0.886, 0.816)
 
 @export var wind_volume := 0.05 ## volume linear do vento (5%)
 
@@ -34,9 +34,9 @@ func _ready() -> void:
 	tw.tween_property(_bg, "scale", Vector2(1.0, 1.0), 24.0).set_trans(Tween.TRANS_SINE)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(100, 505)
+	box.position = Vector2(88, 560)
 	box.custom_minimum_size = Vector2(300, 0)
-	box.add_theme_constant_override("separation", 12)
+	box.add_theme_constant_override("separation", 6)
 	add_child(box)
 	_buttons.append(_make_button(box, "COMEÇAR", _start_game))
 	_buttons.append(_make_button(box, "SAIR", _quit))
@@ -44,10 +44,10 @@ func _ready() -> void:
 	_buttons[1].focus_neighbor_bottom = _buttons[0].get_path()
 
 	_status = Label.new()
-	_status.position = Vector2(430, 570)
+	_status.position = Vector2(400, 612)
 	_status.add_theme_font_override("font", load("res://fonts/LiberationSerif-Italic.ttf"))
 	_status.add_theme_font_size_override("font_size", 18)
-	_status.add_theme_color_override("font_color", Color(0.67, 0.69, 0.73))
+	_status.add_theme_color_override("font_color", Color(INK, 0.6))
 	_status.text = ""
 	add_child(_status)
 
@@ -70,33 +70,34 @@ func _ready() -> void:
 func _make_button(parent: Node, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(300, 48)
+	b.custom_minimum_size = Vector2(260, 42)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", load("res://fonts/LiberationSans-Bold.ttf"))
 	b.add_theme_font_size_override("font_size", 26)
-	b.add_theme_color_override("font_color", CREAM)
-	b.add_theme_color_override("font_hover_color", NAVY)
-	b.add_theme_color_override("font_focus_color", NAVY)
-	b.add_theme_color_override("font_pressed_color", NAVY)
-	b.add_theme_color_override("font_hover_pressed_color", NAVY)
-	b.add_theme_stylebox_override("normal", _style(Color(NAVY, 0.55)))
-	b.add_theme_stylebox_override("hover", _style(GOLD))
-	b.add_theme_stylebox_override("focus", _style(GOLD))
-	b.add_theme_stylebox_override("pressed", _style(GOLD.darkened(0.15)))
-	b.add_theme_stylebox_override("disabled", _style(Color(NAVY, 0.3)))
+	# só texto: o escolhido fica a vermelho com um traço à esquerda
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", RED)
+	b.add_theme_color_override("font_focus_color", RED)
+	b.add_theme_color_override("font_pressed_color", RED)
+	b.add_theme_color_override("font_hover_pressed_color", RED)
+	b.add_theme_color_override("font_disabled_color", Color(INK, 0.35))
+	b.add_theme_stylebox_override("normal", _style(false))
+	b.add_theme_stylebox_override("hover", _style(true))
+	b.add_theme_stylebox_override("focus", _style(true))
+	b.add_theme_stylebox_override("pressed", _style(true))
+	b.add_theme_stylebox_override("disabled", _style(false))
 	b.pressed.connect(cb)
 	# o rato e o comando partilham o mesmo destaque
 	b.mouse_entered.connect(b.grab_focus)
 	parent.add_child(b)
 	return b
 
-func _style(bg: Color) -> StyleBoxFlat:
+func _style(active: bool) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = GOLD
-	s.set_border_width_all(2)
-	s.content_margin_left = 22
-	s.content_margin_right = 22
+	s.bg_color = Color(0, 0, 0, 0)
+	s.border_color = RED
+	s.border_width_left = 5 if active else 0
+	s.content_margin_left = 18
 	return s
 
 func _start_game() -> void:
