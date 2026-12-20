@@ -5,7 +5,7 @@
 > Este ficheiro está na raiz da pasta do jogo e do repositório. Para dar contexto a uma conversa nova, partilha-o no início.
 
 ## Resumo
-- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `PENDENTE` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
+- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `f42a6b2` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
 - **Motor:** Godot 4.8 (Forward+), GDScript.
 - **Repositório:** https://github.com/UltraPotatoCoder/genisis-loop (público, branch `main`).
 - **Pasta no PC do Tyrone:** `C:\Users\guica\Desktop\Genisis Loop`. É a raiz do projeto, onde está o `project.godot`.
@@ -142,7 +142,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - **Gráficos:** ecrã inteiro, resolução 3D, VSync, limite de FPS, sombras, anti-aliasing, nevoeiro volumétrico, filtro PS2, brilho e campo de visão.
   - **Controlos:** sensibilidade do rato e do comando e inverter o eixo Y.
   - O menu inicial ganha o botão Definições.
-- `PENDENTE`:
+- `f42a6b2`:
   - Os slides claros do auditório ficaram legíveis: o ecrã está abaixo do limiar do bloom, não leva nevoeiro e os slides escuros recebem mais brilho (`scripts/slideshow.gd`).
   - Há menos carros: passam de 12 para 5.
   - Os carros têm um som de motor suave, que sobe de tom com a velocidade e vai para o bus Efeitos.
