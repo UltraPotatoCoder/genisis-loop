@@ -21,7 +21,14 @@ func add_awareness(amount: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# F11: alterna entre janela e ecrã inteiro
+	# F11: alterna entre ecrã inteiro (arranque) e janela 1920x1080
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
-		var fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		var mode := DisplayServer.window_get_mode()
+		if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			var area := DisplayServer.screen_get_usable_rect()
+			var size := Vector2i(mini(1920, area.size.x), mini(1080, area.size.y))
+			DisplayServer.window_set_size(size)
+			DisplayServer.window_set_position(area.position + (area.size - size) / 2)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

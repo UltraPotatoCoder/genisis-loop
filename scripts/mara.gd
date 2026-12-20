@@ -11,13 +11,38 @@ const LINES := {
 		"Encontrei isto debaixo da minha porta. Não é a tua letra. É a minha."],
 }
 
+@export var talk_time := 6.0
+@export var turn_speed := 5.0
+
 var _line := 0
 var _loop_seen := 0
+var _talk := 0.0
+var _listener: Node3D
+var _rest_yaw := 0.0
 
 func _ready() -> void:
 	prompt = "Falar com a Mara"
+	_rest_yaw = rotation.y
+	add_to_group("loop_reset")
+
+func reset_loop() -> void:
+	_talk = 0.0
+	rotation.y = _rest_yaw
+
+func _process(delta: float) -> void:
+	# Olha para o jogador enquanto falam; depois volta à posição de antes.
+	var yaw := _rest_yaw
+	if _talk > 0.0:
+		_talk -= delta
+		if is_instance_valid(_listener):
+			var d := _listener.global_position - global_position
+			if Vector2(d.x, d.z).length() > 0.01:
+				yaw = atan2(-d.x, -d.z)
+	rotation.y = lerp_angle(rotation.y, yaw, clampf(delta * turn_speed, 0.0, 1.0))
 
 func interact(player: Node) -> void:
+	_listener = player as Node3D
+	_talk = talk_time
 	var gs := game_state()
 	if _loop_seen != gs.loop_count:
 		_loop_seen = gs.loop_count

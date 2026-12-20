@@ -15,12 +15,17 @@ extends Interactable
 		if is_node_ready():
 			$Body.look = look
 @export var lines: Array[String] = ["Bom dia."]
+## Segundos que fica parado a olhar para o jogador depois de falar.
+@export var talk_time := 4.0
+@export var turn_speed := 7.0
 
 var _t := 0.0
 var _dir := 1.0
 var _pause := 0.0
 var _walk := 0.0
 var _line := 0
+var _talk := 0.0
+var _listener: Node3D
 
 func _ready() -> void:
 	prompt = "Falar"
@@ -34,11 +39,19 @@ func reset_loop() -> void:
 	_dir = 1.0
 	_pause = 0.0
 	_line = 0
-	_place()
+	_talk = 0.0
+	_place(0.0)
 
 func _physics_process(delta: float) -> void:
 	var length := point_a.distance_to(point_b)
 	if length < 0.01:
+		return
+	if _talk > 0.0:
+		# parado a falar: vira-se para o jogador
+		_talk -= delta
+		if is_instance_valid(_listener):
+			_turn_to(_listener.global_position - global_position, delta)
+		_animate(delta, false)
 		return
 	if _pause > 0.0:
 		_pause -= delta
@@ -49,16 +62,23 @@ func _physics_process(delta: float) -> void:
 		_t = clampf(_t, 0.0, 1.0)
 		_dir = -_dir
 		_pause = pause_time
-	_place()
+	_place(delta)
 	_animate(delta, true)
 
-func _place() -> void:
-	var pos := point_a.lerp(point_b, _t)
-	global_position = pos
-	var facing := (point_b - point_a) * _dir
-	facing.y = 0
-	if facing.length() > 0.01:
-		look_at(pos + facing, Vector3.UP)
+## delta 0 = vira-se de imediato
+func _place(delta: float) -> void:
+	global_position = point_a.lerp(point_b, _t)
+	_turn_to((point_b - point_a) * _dir, delta)
+
+func _turn_to(dir: Vector3, delta: float) -> void:
+	dir.y = 0
+	if dir.length() < 0.01:
+		return
+	var yaw := atan2(-dir.x, -dir.z)
+	if delta <= 0.0:
+		rotation.y = yaw
+	else:
+		rotation.y = lerp_angle(rotation.y, yaw, clampf(delta * turn_speed, 0.0, 1.0))
 
 func _animate(delta: float, moving: bool) -> void:
 	var body := get_node_or_null("Body")
@@ -76,5 +96,7 @@ func _animate(delta: float, moving: bool) -> void:
 	body.position.y = absf(sin(_walk)) * 0.03
 
 func interact(player: Node) -> void:
+	_listener = player as Node3D
+	_talk = talk_time
 	player.show_message(lines[_line % lines.size()], 3.0)
 	_line += 1

@@ -64,6 +64,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/room/poster_5.tscn" id="34_ygd8o"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/poster_6.tscn" id="35_2s0kr"]
 [ext_resource type="Script" path="res://scripts/rain_muffle.gd" id="36_rmuf"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_door.tscn" id="57_152kg"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_lit.tscn" id="58_r4e17"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window.tscn" id="59_y57op"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_akjxb"]
 material = ExtResource("7_c6pm6")
@@ -852,11 +855,57 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 9.180309, 4.621621)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_2" unique_id=1631558871]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_2/Decor" unique_id=1587143892 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, 0)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_2/Decor" unique_id=818929520 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 0)
+
 [node name="AvenueE_-84_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=473265446 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, -76.39822)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 13.896187, 9.2035675)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0" unique_id=907186905]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=1374773407 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -2.5345225)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=454321319 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, 0)
+
+[node name="@Node3D@2" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=249745424 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 2.5345225)
+
+[node name="@Node3D@3" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=636253376 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -2.5345225)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=2006536206 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 0)
+
+[node name="@Node3D@4" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=789619022 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 2.5345225)
+
+[node name="@Node3D@5" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=5298236 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -2.5345225)
+
+[node name="@Node3D@6" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=1903626700 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 0)
+
+[node name="@Node3D@7" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=1600887797 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 2.5345225)
+
+[node name="@Node3D@8" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=1836749255 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -2.5345225)
+
+[node name="@Node3D@9" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=206192137 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 0)
+
+[node name="@Node3D@10" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=797539350 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 2.5345225)
 
 [node name="AvenueE_-84_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1227977917 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, -63.4559)
@@ -864,11 +913,75 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 15.78046, 11.010187)
 material = ExtResource("5_fuf3a")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1" unique_id=1432592018]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=103206093 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -3.136729)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=1137831941 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, 0)
+
+[node name="@Node3D@11" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=1214648389 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 3.136729)
+
+[node name="@Node3D@12" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=1296657182 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -3.136729)
+
+[node name="@Node3D@13" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=837284566 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 0)
+
+[node name="@Node3D@14" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=2144339157 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 3.136729)
+
+[node name="@Node3D@15" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=1299316887 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -3.136729)
+
+[node name="@Node3D@16" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=40940121 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 0)
+
+[node name="@Node3D@17" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=670605564 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 3.136729)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=380052365 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -3.136729)
+
+[node name="@Node3D@18" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=851232294 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 0)
+
+[node name="@Node3D@19" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=1893135276 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 3.136729)
+
 [node name="AvenueE_-84_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=85616921 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, -52.59443)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 13.80063, 7.188856)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2" unique_id=1548465756]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1946116110 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, -1.397214)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1663267323 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 1.397214)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=247559499 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -1.397214)
+
+[node name="@Node3D@20" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1008044128 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 1.397214)
+
+[node name="@Node3D@21" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=90235138 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -1.397214)
+
+[node name="@Node3D@22" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1342142600 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 1.397214)
+
+[node name="@Node3D@23" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=589227192 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -1.397214)
+
+[node name="@Node3D@24" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1291086762 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 1.397214)
 
 [node name="AvenueW_-38_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1371769074 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, -30.871277)
@@ -882,11 +995,90 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 15.121781, 11.524627)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1" unique_id=416362470]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1009926342 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, -3.721735)
+
+[node name="@Node3D@25" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1154520514 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, -1.2405783)
+
+[node name="@Node3D@26" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1655963729 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, 1.2405783)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=256152469 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, 3.721735)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1031846042 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, -3.721735)
+
+[node name="@Node3D@27" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1773692191 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, -1.2405783)
+
+[node name="@Node3D@28" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=1858213373 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 1.2405783)
+
+[node name="@Node3D@29" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=349174777 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 3.721735)
+
+[node name="@Node3D@30" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=441640927 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, -3.721735)
+
+[node name="@Node3D@31" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=82043125 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, -1.2405783)
+
+[node name="@Node3D@32" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=797578760 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 1.2405783)
+
+[node name="@Node3D@33" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=394990150 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 3.721735)
+
+[node name="@Node3D@34" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=168264098 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, -3.721735)
+
+[node name="@Node3D@35" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=323944991 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, -1.2405783)
+
+[node name="@Node3D@36" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=601253451 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, 1.2405783)
+
+[node name="@Node3D@37" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_1/Decor" unique_id=849149795 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, 3.721735)
+
 [node name="AvenueW_-38_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=745568356 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, -4.9351964)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 12.719006, 10.470393)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2" unique_id=1167382568]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1024636614 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, -2.9567978)
+
+[node name="@Node3D@38" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1222844567 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, 0)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1177568354 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, 2.9567978)
+
+[node name="@Node3D@39" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=446597096 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, -2.9567978)
+
+[node name="@Node3D@40" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1382557073 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 0)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1452762517 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 2.9567978)
+
+[node name="@Node3D@41" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=1004492455 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, -2.9567978)
+
+[node name="@Node3D@42" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=961414248 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 0)
+
+[node name="@Node3D@43" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_2/Decor" unique_id=641578103 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 2.9567978)
 
 [node name="AvenueW_-38_4" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=55992806 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, 21.598734)
@@ -899,6 +1091,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, 32.142635)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 13.257439, 5.714726)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_5" unique_id=357816673]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_5/Decor" unique_id=935683734 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, 0)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_5/Decor" unique_id=148329741 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 0)
+
+[node name="@Node3D@44" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_5/Decor" unique_id=876329779 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 0)
 
 [node name="AvenueE_-38_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1747413842 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, -28.759924)
@@ -918,11 +1121,60 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 11.514843, 9.520773)
 material = ExtResource("5_fuf3a")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2" unique_id=266534164]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=773142153 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -2.6402576)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=2078609943 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, 0)
+
+[node name="@Node3D@45" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=669458619 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 2.6402576)
+
+[node name="@Node3D@46" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=1383631900 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -2.6402576)
+
+[node name="@Node3D@47" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=235190924 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 0)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=644737099 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 2.6402576)
+
+[node name="@Node3D@48" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=1084612635 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -2.6402576)
+
+[node name="@Node3D@49" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=1405168165 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 0)
+
+[node name="@Node3D@50" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=2013579046 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 2.6402576)
+
 [node name="AvenueE_-38_3" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1761271365 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 6.0284877)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 11.819283, 8.199044)
 material = ExtResource("5_fuf3a")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3" unique_id=1730992234]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1341352790 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, -1.6497611)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1868008697 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 1.6497611)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1436242782 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -1.6497611)
+
+[node name="@Node3D@51" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=766692593 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 1.6497611)
+
+[node name="@Node3D@52" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1411716585 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -1.6497611)
+
+[node name="@Node3D@53" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1117918608 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 1.6497611)
 
 [node name="AvenueE_-38_4" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=269137678 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 16.913322)
@@ -930,11 +1182,66 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 14.531561, 8.674988)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4" unique_id=1621225925]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1226885062 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -1.768747)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1398955134 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, 1.768747)
+
+[node name="@Node3D@54" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1335994619 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -1.768747)
+
+[node name="@Node3D@55" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=74834723 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 1.768747)
+
+[node name="@Node3D@56" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1270198729 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -1.768747)
+
+[node name="@Node3D@57" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=566363699 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 1.768747)
+
+[node name="@Node3D@58" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=109870803 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -1.768747)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=719515910 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 1.768747)
+
 [node name="AvenueE_-38_5" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1008285451 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 28.580847)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 10.711711, 9.44846)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5" unique_id=808690292]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=968861194 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, -2.6161532)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=856147333 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 0)
+
+[node name="@Node3D@59" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=508739940 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 2.6161532)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=1953082511 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -2.6161532)
+
+[node name="@Node3D@60" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=2143514896 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 0)
+
+[node name="@Node3D@61" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=1315958089 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 2.6161532)
+
+[node name="@Node3D@62" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=717667544 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -2.6161532)
+
+[node name="@Node3D@63" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=361749099 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 0)
+
+[node name="@Node3D@64" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=171038071 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 2.6161532)
 
 [node name="AvenueW_46_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1393398371 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, 54.570538)
@@ -948,17 +1255,113 @@ script = ExtResource("27_5poiv")
 size = Vector3(8, 14.9575615, 9.985353)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1" unique_id=1665963554]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=1953227165 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, -2.7951179)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=338917603 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, 0)
+
+[node name="@Node3D@65" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=919394614 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0.9, 2.7951179)
+
+[node name="@Node3D@66" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=1814760785 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, -2.7951179)
+
+[node name="@Node3D@67" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=122303834 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 0)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=2142571219 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 2.7951179)
+
+[node name="@Node3D@68" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=732777522 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, -2.7951179)
+
+[node name="@Node3D@69" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=2018574834 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 0)
+
+[node name="@Node3D@70" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=602882677 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 6.9, 2.7951179)
+
+[node name="@Node3D@71" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=1601118026 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, -2.7951179)
+
+[node name="@Node3D@72" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=1632183549 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, 0)
+
+[node name="@Node3D@73" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=1238177098 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 9.9, 2.7951179)
+
 [node name="AvenueW_46_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1234629082 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.15, 78.0237)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 8.792844, 5.9525995)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_2" unique_id=866972607]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_2/Decor" unique_id=554324802 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 0, 0)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_2/Decor" unique_id=1429241272 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.005, 3.9, 0)
+
 [node name="AvenueE_46_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1668607728 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 55.15046)
 script = ExtResource("27_5poiv")
 size = Vector3(8, 15.161067, 12.300915)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0" unique_id=1119884810]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1871434128 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -4.012843)
+
+[node name="@Node3D@74" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1795939964 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, -1.3376143)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=70973240 instance=ExtResource("57_152kg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0, 1.3376143)
+
+[node name="@Node3D@75" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1249820257 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 0.9, 4.012843)
+
+[node name="@Node3D@76" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=16420751 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -4.012843)
+
+[node name="@Node3D@77" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=486938603 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, -1.3376143)
+
+[node name="@Node3D@78" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=571077276 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 1.3376143)
+
+[node name="@Node3D@79" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1338630080 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 3.9, 4.012843)
+
+[node name="@Node3D@80" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1859166124 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -4.012843)
+
+[node name="@Node3D@81" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=642364630 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, -1.3376143)
+
+[node name="@Node3D@82" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=294226116 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 1.3376143)
+
+[node name="@Node3D@83" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=232540512 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 6.9, 4.012843)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1988246267 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -4.012843)
+
+[node name="@Node3D@84" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1002561528 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, -1.3376143)
+
+[node name="@Node3D@85" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=903813412 instance=ExtResource("59_y57op")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 1.3376143)
+
+[node name="@Node3D@86" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=1534915241 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.005, 9.9, 4.012843)
 
 [node name="AvenueE_46_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1453944166 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 70.02075)
@@ -972,11 +1375,87 @@ script = ExtResource("27_5poiv")
 size = Vector3(11.213747, 13.307499, 8)
 material = ExtResource("5_fuf3a")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0" unique_id=1419354261]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=2023697213 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6051552, 0.9, 4.005)
+
+[node name="@Node3D@87" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1664576047 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2017183, 0.9, 4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1473435718 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2017183, 0, 4.005)
+
+[node name="@Node3D@88" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=956874584 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6051552, 0.9, 4.005)
+
+[node name="@Node3D@89" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1151346148 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6051552, 3.9, 4.005)
+
+[node name="@Node3D@90" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=254690611 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2017183, 3.9, 4.005)
+
+[node name="@Node3D@91" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1012581995 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2017183, 3.9, 4.005)
+
+[node name="@Node3D@92" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1072359083 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6051552, 3.9, 4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=651877849 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6051552, 6.9, 4.005)
+
+[node name="@Node3D@93" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1059737040 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2017183, 6.9, 4.005)
+
+[node name="@Node3D@94" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=1063643434 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2017183, 6.9, 4.005)
+
+[node name="@Node3D@95" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=260544110 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6051552, 6.9, 4.005)
+
 [node name="Cross-42_N_-64_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1514926774 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.304688, 0.15, -53)
 script = ExtResource("27_5poiv")
 size = Vector3(9.991711, 14.330317, 8)
 material = ExtResource("5_fuf3a")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1" unique_id=332167086]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=1474548501 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.797237, 0, 4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=369582361 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
+
+[node name="@Node3D@96" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=919455460 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.797237, 0.9, 4.005)
+
+[node name="@Node3D@97" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=1429821802 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.797237, 3.9, 4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=802062985 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
+
+[node name="@Node3D@98" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=364296873 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.797237, 3.9, 4.005)
+
+[node name="@Node3D@99" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=2119201935 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.797237, 6.9, 4.005)
+
+[node name="@Node3D@100" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=677898848 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
+
+[node name="@Node3D@101" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=774302199 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.797237, 6.9, 4.005)
+
+[node name="@Node3D@102" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=1878536831 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.797237, 9.9, 4.005)
+
+[node name="@Node3D@103" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=217245908 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.9, 4.005)
+
+[node name="@Node3D@104" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=973633036 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.797237, 9.9, 4.005)
 
 [node name="Cross-42_N_-64_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1597203128 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.34481, 0.15, -53)
@@ -990,6 +1469,44 @@ script = ExtResource("27_5poiv")
 size = Vector3(10.992633, 14.308051, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0" unique_id=1195423638]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=1518708247 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1308777, 0.9, -4.005)
+
+[node name="@Node3D@105" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=884220261 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=28226628 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1308777, 0, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=1521898080 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1308777, 3.9, -4.005)
+
+[node name="@Node3D@106" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=641629184 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
+
+[node name="@Node3D@107" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=579865081 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1308777, 3.9, -4.005)
+
+[node name="@Node3D@108" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=69107642 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1308777, 6.9, -4.005)
+
+[node name="@Node3D@109" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=743727139 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 6.9, -4.005)
+
+[node name="@Node3D@110" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=1440928176 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1308777, 6.9, -4.005)
+
+[node name="@Node3D@111" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=1799502085 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1308777, 9.9, -4.005)
+
+[node name="@Node3D@112" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=2094618283 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9.9, -4.005)
+
+[node name="@Node3D@113" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=425780862 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1308777, 9.9, -4.005)
+
 [node name="Cross-42_S_-64_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=840402871 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.985603, 0.15, -31)
 script = ExtResource("27_5poiv")
@@ -1001,6 +1518,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.567678, 0.15, -31)
 script = ExtResource("27_5poiv")
 size = Vector3(11.33424, 7.044828, 8)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2" unique_id=1811641680]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=1430129435 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.65034, 0.9, -4.005)
+
+[node name="@Node3D@114" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=2094080488 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.21678, 0.9, -4.005)
+
+[node name="@Node3D@115" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=1829865258 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.21678, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=724112432 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.65034, 0, -4.005)
 
 [node name="Cross-42_N_4_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=779494525 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.854578, 0.15, -53)
@@ -1014,6 +1545,44 @@ script = ExtResource("27_5poiv")
 size = Vector3(12.7958145, 11.379797, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1" unique_id=702719234]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=2061170564 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1984305, 0.9, 4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1797319876 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3994768, 0, 4.005)
+
+[node name="@Node3D@116" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=171334127 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3994768, 0.9, 4.005)
+
+[node name="@Node3D@117" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1904501937 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1984305, 0.9, 4.005)
+
+[node name="@Node3D@118" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=75555396 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1984305, 3.9, 4.005)
+
+[node name="@Node3D@119" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=607234394 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3994768, 3.9, 4.005)
+
+[node name="@Node3D@120" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1699803021 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3994768, 3.9, 4.005)
+
+[node name="@Node3D@121" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1923049392 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1984305, 3.9, 4.005)
+
+[node name="@Node3D@122" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1642639708 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1984305, 6.9, 4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=281739390 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3994768, 6.9, 4.005)
+
+[node name="@Node3D@123" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=2028103868 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3994768, 6.9, 4.005)
+
+[node name="@Node3D@124" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1962512420 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1984305, 6.9, 4.005)
+
 [node name="Cross-42_N_4_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1396694664 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.737022, 0.15, -53)
 script = ExtResource("27_5poiv")
@@ -1026,11 +1595,69 @@ script = ExtResource("27_5poiv")
 size = Vector3(10.245553, 8.529338, 8)
 material = ExtResource("5_fuf3a")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0" unique_id=1366430560]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=2065506724 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.881851, 0, -4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1053399947 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, -4.005)
+
+[node name="@Node3D@125" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=471878536 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.881851, 0.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1036301615 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.881851, 3.9, -4.005)
+
+[node name="@Node3D@126" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1175916991 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
+
+[node name="@Node3D@127" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1132943147 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.881851, 3.9, -4.005)
+
 [node name="Cross-42_S_4_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1499002902 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.682198, 0.15, -31)
 script = ExtResource("27_5poiv")
 size = Vector3(11.45957, 11.3666115, 8)
 material = ExtResource("5_fuf3a")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1" unique_id=920943190]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1305922455 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6973388, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=931940239 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2324462, 0, -4.005)
+
+[node name="@Node3D@128" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=2116380266 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2324462, 0.9, -4.005)
+
+[node name="@Node3D@129" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1917773763 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6973388, 0.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=654346843 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6973388, 3.9, -4.005)
+
+[node name="@Node3D@130" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=181182722 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2324462, 3.9, -4.005)
+
+[node name="@Node3D@131" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1902471609 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2324462, 3.9, -4.005)
+
+[node name="@Node3D@132" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=2129826446 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6973388, 3.9, -4.005)
+
+[node name="@Node3D@133" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=160952627 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6973388, 6.9, -4.005)
+
+[node name="@Node3D@134" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1201327151 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2324462, 6.9, -4.005)
+
+[node name="@Node3D@135" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1073544443 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2324462, 6.9, -4.005)
+
+[node name="@Node3D@136" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=661426288 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6973388, 6.9, -4.005)
 
 [node name="Cross-42_S_4_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1936849765 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.94305, 0.15, -31)
@@ -1038,11 +1665,51 @@ script = ExtResource("27_5poiv")
 size = Vector3(10.63451, 9.156473, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2" unique_id=1848089436]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=1066505933 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.0115035, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=1683636899 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -4.005)
+
+[node name="@Node3D@137" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=429014061 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.0115035, 0.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=826265956 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.0115035, 3.9, -4.005)
+
+[node name="@Node3D@138" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=355636349 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
+
+[node name="@Node3D@139" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=1266000195 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.0115035, 3.9, -4.005)
+
 [node name="Cross42_N_-64_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1828884421 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.00618, 0.15, 31)
 script = ExtResource("27_5poiv")
 size = Vector3(9.9876375, 9.611028, 8)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0" unique_id=1613993720]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=1254172108 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7958791, 0, 4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=1981506295 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
+
+[node name="@Node3D@140" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=660231159 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7958791, 0.9, 4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=188387356 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7958791, 3.9, 4.005)
+
+[node name="@Node3D@141" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=946382260 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
+
+[node name="@Node3D@142" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=325962630 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7958791, 3.9, 4.005)
 
 [node name="Cross42_N_-64_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1446005140 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.144924, 0.15, 31)
@@ -1056,11 +1723,69 @@ script = ExtResource("27_5poiv")
 size = Vector3(8.785975, 11.565485, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2" unique_id=1866305333]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1880911729 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7964939, 0.9, 4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1525677529 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7964939, 0, 4.005)
+
+[node name="@Node3D@143" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=663141113 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7964939, 3.9, 4.005)
+
+[node name="@Node3D@144" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1514259669 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7964939, 3.9, 4.005)
+
+[node name="@Node3D@145" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1737682665 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7964939, 6.9, 4.005)
+
+[node name="@Node3D@146" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1058553403 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7964939, 6.9, 4.005)
+
 [node name="Cross42_S_-64_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=161264626 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.15839, 0.15, 53)
 script = ExtResource("27_5poiv")
 size = Vector3(11.683219, 11.669689, 8)
 material = ExtResource("5_fuf3a")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0" unique_id=1674717332]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1516645274 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.781207, 0.9, -4.005)
+
+[node name="@Node3D@147" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=419109358 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2604023, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1455320868 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2604023, 0, -4.005)
+
+[node name="@Node3D@148" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=789999407 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.781207, 0.9, -4.005)
+
+[node name="@Node3D@149" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1393281389 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.781207, 3.9, -4.005)
+
+[node name="@Node3D@150" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1606927873 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2604023, 3.9, -4.005)
+
+[node name="@Node3D@151" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=90291399 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2604023, 3.9, -4.005)
+
+[node name="@Node3D@152" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1802422109 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.781207, 3.9, -4.005)
+
+[node name="@Node3D@153" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=305503511 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.781207, 6.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1888208100 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2604023, 6.9, -4.005)
+
+[node name="@Node3D@154" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1437959425 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2604023, 6.9, -4.005)
+
+[node name="@Node3D@155" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=195915455 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.781207, 6.9, -4.005)
 
 [node name="Cross42_S_-64_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1729339006 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.3224, 0.15, 53)
@@ -1068,11 +1793,78 @@ script = ExtResource("27_5poiv")
 size = Vector3(10.053435, 10.8737755, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1" unique_id=1492163479]
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=199351425 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8178117, 0.9, -4.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1161786591 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -4.005)
+
+[node name="@Node3D@156" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1403801449 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8178117, 0.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1191350996 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8178117, 3.9, -4.005)
+
+[node name="@Node3D@157" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=84750504 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
+
+[node name="@Node3D@158" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1437746933 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8178117, 3.9, -4.005)
+
+[node name="@Node3D@159" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1555883752 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8178117, 6.9, -4.005)
+
+[node name="@Node3D@160" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1554323171 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 6.9, -4.005)
+
+[node name="@Node3D@161" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1846446139 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8178117, 6.9, -4.005)
+
 [node name="Cross42_S_-64_2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=170565444 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.70202, 0.15, 53)
 script = ExtResource("27_5poiv")
 size = Vector3(10.224187, 14.301136, 8)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2" unique_id=104901953]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1056579453 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.874729, 0, -4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=687831362 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, -4.005)
+
+[node name="@Node3D@162" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=327246821 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.874729, 0.9, -4.005)
+
+[node name="@Node3D@163" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1964959477 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.874729, 3.9, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=384441056 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
+
+[node name="@Node3D@164" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=438131408 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.874729, 3.9, -4.005)
+
+[node name="@Node3D@165" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=928087671 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.874729, 6.9, -4.005)
+
+[node name="@Node3D@166" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1532944868 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 6.9, -4.005)
+
+[node name="@Node3D@167" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=312322478 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.874729, 6.9, -4.005)
+
+[node name="@Node3D@168" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=152156846 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.874729, 9.9, -4.005)
+
+[node name="@Node3D@169" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1374657328 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9.9, -4.005)
+
+[node name="@Node3D@170" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1363508563 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.874729, 9.9, -4.005)
 
 [node name="Cross42_N_4_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=509412642 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.134298, 0.15, 31)
@@ -1092,11 +1884,54 @@ script = ExtResource("27_5poiv")
 size = Vector3(10.981566, 10.945853, 8)
 material = ExtResource("4_kmb1v")
 
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2" unique_id=1411127434]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=2103362955 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.127189, 0, 4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=427092755 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
+
+[node name="@Node3D@171" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=878633580 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.127189, 0.9, 4.005)
+
+[node name="@Node3D@172" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=282328377 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.127189, 3.9, 4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=846609045 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
+
+[node name="@Node3D@173" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=1910853151 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.127189, 3.9, 4.005)
+
+[node name="@Node3D@174" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=1463365936 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.127189, 6.9, 4.005)
+
+[node name="@Node3D@175" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=656698122 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
+
+[node name="@Node3D@176" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=1011860939 instance=ExtResource("59_y57op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.127189, 6.9, 4.005)
+
 [node name="Cross42_S_4_0" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=943028924 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.197176, 0.15, 53)
 script = ExtResource("27_5poiv")
 size = Vector3(8.394351, 7.8503737, 8)
 material = ExtResource("4_kmb1v")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0" unique_id=399717981]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=2061411440 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6985878, 0, -4.005)
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=1562056687 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.6985878, 0.9, -4.005)
+
+[node name="@Node3D@177" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=1256147179 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6985878, 3.9, -4.005)
+
+[node name="@Node3D@178" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=1538830782 instance=ExtResource("59_y57op")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.6985878, 3.9, -4.005)
 
 [node name="Cross42_S_4_1" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=10731264 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.009857, 0.15, 53)
@@ -1115,6 +1950,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.316074, 0.15, 53)
 script = ExtResource("27_5poiv")
 size = Vector3(5.367853, 10.222905, 8)
 material = ExtResource("5_fuf3a")
+
+[node name="Decor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_3" unique_id=604465741]
+
+[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_3/Decor" unique_id=2033529950 instance=ExtResource("57_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -4.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_3/Decor" unique_id=517557782 instance=ExtResource("58_r4e17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.9, -4.005)
 
 [node name="StreetLamps" type="Node3D" parent="Level/Street" unique_id=1830150557]
 

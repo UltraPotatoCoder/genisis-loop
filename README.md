@@ -9,7 +9,7 @@ Terror psicológico em primeira pessoa, feito em Godot 4.8. Este repositório co
 
 ## Controlos
 - **WASD**: andar · **Shift**: correr · **Rato**: olhar
-- **E**: interagir · **Esc**: soltar o rato (clica para voltar) · **F11**: ecrã inteiro
+- **E**: interagir · **Esc**: soltar o rato (clica para voltar) · **F11**: alterna entre ecrã inteiro e janela
 
 ## Estrutura
 O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e reutilizar. Uma alteração na cena do objeto (por exemplo `street_lamp.tscn`) muda todas as cópias no mapa.
@@ -20,7 +20,7 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - `characters/looks/`: o visual de cada personagem (roupa, cabelo, cara), um ficheiro `.tres` por look
 - `scenes/props/furniture/`: cama, mesa de cabeceira com despertador, secretária, rádio, cadeira, roupeiro, candeeiros, tapete
 - `scenes/props/room/`: props do quarto do Eli (TV CRT, móvel, consola, comandos, guitarra, amplificador, posters, relógio, livros, lata, roupeiro, porta), feitos a partir do pack `models/room_props/`
-- `scenes/props/street/`: candeeiro de rua e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
+- `scenes/props/street/`: candeeiro de rua, janelas e portas de fachada (`facade_window`, `facade_window_lit`, `facade_door`) e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
 - `scenes/props/interactive/`: nota legível e o pombo
 - `scenes/fx/ps2_filter.tscn`: o filtro PS2 amarelado (põe numa cena qualquer para ter o mesmo look)
 - `models/`: modelos importados (`.glb`); `models/room_props/meshes/` tem a malha de cada prop já à escala
@@ -59,4 +59,4 @@ Vários NPCs podem usar o mesmo look: muda o look e mudam todos.
 - O pombo morto pode ser apanhado (fica guardado na flag `took_pigeon`).
 
 ## Estilo visual
-PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. A janela abre em 1920×1080 (o HUD escala com a janela) e as texturas são de 1024 px.
+PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. O jogo abre em ecrã inteiro (F11 muda para janela 1920×1080; o HUD escala com a janela) e as texturas são de 1024 px.
