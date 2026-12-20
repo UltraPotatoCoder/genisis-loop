@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/neon_sign.gd" id="1_3h8pc"]
+[ext_resource type="Material" path="res://materials/sign_board.tres" id="2_gp0m4"]
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/neon/neon_bar_logo.res" id="3_w764y"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6nltc"]
+material = ExtResource("2_gp0m4")
+size = Vector3(3.9, 0.85, 0.08)
+
+[node name="NeonSign" type="Node3D" unique_id=64814330]
+script = ExtResource("1_3h8pc")
+text = "BAR 38"
+color = Color(1, 0.25, 0.2, 1)
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1656893794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0.04)
+mesh = SubResource("BoxMesh_6nltc")
+
+[node name="Logo" type="MeshInstance3D" parent="." unique_id=2108468884]
+mesh = ExtResource("3_w764y")
+
+[node name="Text" type="Label3D" parent="." unique_id=659308172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.425, 0.1)
+pixel_size = 0.0036
+double_sided = false
+text = "BAR 38"
+font_size = 96
+outline_size = 20
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=2141166758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.7)
+light_energy = 1.3

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/neon_sign.gd" id="1_wl8ye"]
+[ext_resource type="Material" path="res://materials/sign_board.tres" id="2_an0jq"]
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/neon/neon_lavandaria_logo.res" id="3_obuqk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5f1w"]
+material = ExtResource("2_an0jq")
+size = Vector3(3.9, 0.85, 0.08)
+
+[node name="NeonSign" type="Node3D" unique_id=1897225734]
+script = ExtResource("1_wl8ye")
+text = "LAVANDARIA"
+color = Color(0.35, 0.7, 1, 1)
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1724717508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0.04)
+mesh = SubResource("BoxMesh_r5f1w")
+
+[node name="Logo" type="MeshInstance3D" parent="." unique_id=1902740250]
+mesh = ExtResource("3_obuqk")
+
+[node name="Text" type="Label3D" parent="." unique_id=222530098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.425, 0.1)
+pixel_size = 0.0036
+double_sided = false
+text = "LAVANDARIA"
+font_size = 96
+outline_size = 20
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=985336584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.7)
+light_energy = 1.3

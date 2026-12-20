@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/neon_sign.gd" id="1_c8nh3"]
+[ext_resource type="Material" path="res://materials/sign_board.tres" id="2_stt8o"]
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/neon/neon_tabacaria_logo.res" id="3_8nsw5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gkkp6"]
+material = ExtResource("2_stt8o")
+size = Vector3(3.9, 0.85, 0.08)
+
+[node name="NeonSign" type="Node3D" unique_id=49178021]
+script = ExtResource("1_c8nh3")
+text = "TABACARIA"
+color = Color(1, 0.72, 0.3, 1)
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=218801388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0.04)
+mesh = SubResource("BoxMesh_gkkp6")
+
+[node name="Logo" type="MeshInstance3D" parent="." unique_id=116011989]
+mesh = ExtResource("3_8nsw5")
+
+[node name="Text" type="Label3D" parent="." unique_id=49185127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.425, 0.1)
+pixel_size = 0.0036
+double_sided = false
+text = "TABACARIA"
+font_size = 96
+outline_size = 20
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1087294209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.7)
+light_energy = 1.3

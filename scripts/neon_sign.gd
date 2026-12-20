@@ -15,6 +15,7 @@ extends Node3D
 
 @onready var label: Label3D = $Text
 @onready var light: OmniLight3D = $Light
+@onready var logo: Node3D = get_node_or_null("Logo")
 var _t := 0.0
 var _off := 0.0
 
@@ -23,8 +24,8 @@ func _ready() -> void:
 
 func _apply() -> void:
 	label.text = text
-	label.modulate = color * 2.2
-	label.outline_modulate = Color(color.r, color.g, color.b, 0.35)
+	label.modulate = color.lightened(0.2)
+	label.outline_modulate = Color(color.r, color.g, color.b, 0.5)
 	light.light_color = color
 
 func _process(delta: float) -> void:
@@ -34,8 +35,14 @@ func _process(delta: float) -> void:
 	if _off > 0.0:
 		_off -= delta
 		if _off <= 0.0:
-			label.visible = true; light.visible = true
+			_show(true)
 	elif _t <= 0.0:
 		_t = randf_range(0.6, 5.0)
 		_off = randf_range(0.04, 0.25)
-		label.visible = false; light.visible = false
+		_show(false)
+
+func _show(v: bool) -> void:
+	label.visible = v
+	light.visible = v
+	if logo:
+		logo.visible = v

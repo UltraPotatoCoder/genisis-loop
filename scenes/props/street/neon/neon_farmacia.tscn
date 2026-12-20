@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/neon_sign.gd" id="1_ftern"]
+[ext_resource type="Material" path="res://materials/sign_board.tres" id="2_5bkd6"]
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/neon/neon_farmacia_logo.res" id="3_x2usn"]
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/neon/neon_farmacia_cross.res" id="4_ik60v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1u8gy"]
+material = ExtResource("2_5bkd6")
+size = Vector3(3.9, 0.85, 0.08)
+
+[node name="NeonSign" type="Node3D" unique_id=1724970899]
+script = ExtResource("1_ftern")
+text = "FARMÁCIA"
+color = Color(0.25, 1, 0.45, 1)
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1236195666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0.04)
+mesh = SubResource("BoxMesh_1u8gy")
+
+[node name="Logo" type="MeshInstance3D" parent="." unique_id=374593160]
+mesh = ExtResource("3_x2usn")
+
+[node name="Text" type="Label3D" parent="." unique_id=910659387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.425, 0.1)
+pixel_size = 0.0036
+double_sided = false
+text = "FARMÁCIA"
+font_size = 96
+outline_size = 20
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=2076963282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.7)
+light_energy = 1.3
+
+[node name="PharmacyCross" type="Node3D" parent="." unique_id=1797917291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.35, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PharmacyCross" unique_id=175756985]
+mesh = ExtResource("4_ik60v")
+
+[node name="Glow" type="OmniLight3D" parent="PharmacyCross" unique_id=1898679199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0.75)
+light_color = Color(0.25, 1, 0.45, 1)
+light_volumetric_fog_energy = 1.2
+omni_range = 4.0
