@@ -16,6 +16,7 @@ var _bus := -1
 var _filter: AudioEffectLowPassFilter
 var _player: Node3D
 var _door: Node
+var _first := true
 
 func _ready() -> void:
 	_player = get_node_or_null(player_path)
@@ -45,5 +46,8 @@ func _process(delta: float) -> void:
 		target_db = inside_closed_db if closed else inside_db
 		target_cut = inside_cutoff
 	var t := clampf(delta * fade_speed, 0.0, 1.0)
+	if _first: # no arranque já começa com o volume certo
+		_first = false
+		t = 1.0
 	volume_db = lerpf(volume_db, target_db, t)
 	_filter.cutoff_hz = exp(lerpf(log(_filter.cutoff_hz), log(target_cut), t))
