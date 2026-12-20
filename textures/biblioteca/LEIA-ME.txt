@@ -1,0 +1,14 @@
+Biblioteca de texturas do seletor (god mode, F9)
+
+Põe aqui as imagens que queres experimentar no jogo (png, jpg, webp, tga ou bmp).
+Podes criar subpastas (ex.: tijolo/, madeira/, chao/).
+No jogo, carrega F9 a apontar para uma superfície: estas imagens aparecem em
+miniaturas quadradas no separador Texturas. "Recarregar" volta a ler a pasta
+sem fechar o jogo.
+
+Mapas PBR: se puseres "nome_color.png" junto de "nome_normal.png",
+"nome_roughness.png" ou "nome_ao.png", o seletor usa-os sozinho.
+Os mapas ficam escondidos na grelha (só aparece a cor).
+
+Depois de escolher, o Godot importa as imagens novas da próxima vez que abrires
+o editor. Para o jogo exportado, abre o editor uma vez antes de exportar.

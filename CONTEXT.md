@@ -47,6 +47,7 @@
   - F2 voar · F3 parar o tempo · F4 info no ecrã · F5 nota com marcador e captura
   - F6 teleportar para onde olhas · F7 voltar ao sítio anterior · F8 marcadores
   - Com o painel aberto, um clique direito no mundo teleporta para esse ponto.
+  - F9 abre o **seletor de texturas** para a superfície para onde estás a olhar (ver "Texturas: seletor e regras").
 
 ## Estrutura técnica
 - **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Definições / Sair). O nível é `scenes/main.tscn` (nó raiz "Vesper").
@@ -57,6 +58,7 @@
     - Guarda tudo em `user://settings.cfg`.
     - Cria os buses de áudio "Ambiente" (chuva e vento, e o bus "Rain" envia para ele) e "Efeitos" (o resto). Atribui o bus a cada som automaticamente.
     - Aplica ao jogador o FOV e as sensibilidades.
+  - `TextureOverrides` (`scripts/texture_overrides.gd`): aplica as regras e as escolhas de texturas sempre que o nível abre.
 - **Nós principais em `main.tscn`:**
   - `Level/Apartment`, `Level/NPCs` (Mara e Citizens), `Level/Street` (Roads, Buildings, StreetLamps, MeridianOffice, StreetLife, Ads e Traffic)
   - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
@@ -74,6 +76,19 @@
   - `office_props*.gd` geram os props, modelos e materiais do escritório.
   - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
+
+### Texturas: seletor e regras
+- **Seletor (god mode, F9):** `scripts/dev/texture_picker.gd`. Aponta para qualquer malha (não precisa de colisão) e abre um painel com 4 separadores:
+  - **Texturas:** miniaturas quadradas de `textures/biblioteca/` (a pasta onde o Tyrone põe imagens à mão; aceita subpastas e ficheiros ainda não importados), de todas as texturas do jogo, de cada pasta e dos materiais `.tres`. Passar o rato pré-visualiza, clicar escolhe. "Recarregar" volta a ler a pasta. Os mapas `_normal`, `_roughness` e `_ao` ao lado de uma textura são usados sozinhos.
+  - **Ajustes:** cor, brilho, rugosidade, metálico, especular, relevo, escala e deslocamento UV, triplanar, emissão, opacidade, ignorar luzes, sombra, dois lados e pixelizado.
+  - **Luz:** muda as luzes a menos de 12 m (e o sol): cor, energia, alcance, sombras, ligada. "Acrescentar luz aqui" cria uma luz nova.
+  - **Regras:** liga e desliga as regras (só na sessão), recarrega os ficheiros e transforma a escolha atual numa regra.
+  - "Aplicar a": só esta superfície, o objeto inteiro, tudo com o mesmo material ou tudo com a mesma textura. Há também copiar/colar aspeto e repor original. Clique esquerdo no mundo escolhe outro objeto.
+- **Ficheiros (texto, em `data/`):**
+  - `data/texturas_escolhidas.txt`: o que se escolhe com o F9 (o jogo reescreve-o).
+  - `data/regras_texturas.txt`: regras à mão para o mapa inteiro, com filtros `material:`, `textura:`, `nome:`, `no:`, `zona:`, `altura:`, `grupo:`, `tudo` e `!`. O cabeçalho explica o formato; os exemplos estão desligados.
+  - Não mexem em `main.tscn`, por isso sobrevivem ao `pipeline.sh`. As escolhas ganham às regras. O preset de exportação inclui `data/*.txt`.
+- **Teste:** `tools/tests/test_texture_picker.gd`.
 
 ### Coordenadas úteis (mundo)
 - **Avenida principal:**
@@ -151,6 +166,10 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 - `18e951b`:
   - O som dos motores está mais alto (-7 dB em vez de -16 dB) e ouve-se de mais longe.
   - O mupi que estava à frente da porta do prédio do Eli passou para a esquina, longe da porta e da janela do quarto.
+
+- `COMMIT_TEX`:
+  - Seletor de texturas no god mode (F9): miniaturas da pasta `textures/biblioteca/` e das texturas do jogo, pré-visualização ao passar o rato, ajustes de cor, brilho, rugosidade, UV, emissão e opacidade, e edição das luzes perto.
+  - Ficheiro de regras `data/regras_texturas.txt` aplicado ao mapa inteiro pelo autoload `TextureOverrides`. As escolhas ficam em `data/texturas_escolhidas.txt`.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.

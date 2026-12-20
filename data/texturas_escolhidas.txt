@@ -1,0 +1,3 @@
+# Escolhas feitas com o seletor de texturas do god mode (F9).
+# O jogo reescreve este ficheiro. Para regras à mão usa data/regras_texturas.txt.
+

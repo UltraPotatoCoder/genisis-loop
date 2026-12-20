@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 GameState="*res://scripts/game_state.gd"
 GodMode="*res://scripts/dev/god_mode.gd"
 Settings="*res://scripts/settings/settings_menu.gd"
+TextureOverrides="*res://scripts/texture_overrides.gd"
 
 [display]
 
