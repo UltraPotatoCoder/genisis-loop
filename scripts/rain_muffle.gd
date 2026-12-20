@@ -5,9 +5,9 @@ extends AudioStreamPlayer
 @export var player_path: NodePath
 @export var door_path: NodePath ## opcional: com a porta fechada abafa ainda mais
 @export var room_area := AABB(Vector3(-13.1, -1, 1.9), Vector3(6.0, 5, 7.2))
-@export var outside_db := -10.0
-@export var inside_db := -24.0
-@export var inside_closed_db := -31.0
+@export var outside_db := -18.0
+@export var inside_db := -30.0
+@export var inside_closed_db := -37.0
 @export var outside_cutoff := 20000.0
 @export var inside_cutoff := 600.0
 @export var fade_speed := 4.0
