@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/doors/door_walnut.png" id="1_oksu5"]
+
+[resource]
+albedo_texture = ExtResource("1_oksu5")
+roughness = 0.78

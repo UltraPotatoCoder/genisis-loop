@@ -5,9 +5,15 @@
 [ext_resource type="Texture2D" path="res://textures/road_009c/road_009c_roughness.png" id="3_vpg8n"]
 
 [resource]
+albedo_color = Color(0.72, 0.72, 0.74, 1)
 albedo_texture = ExtResource("1_ja2hu")
+metallic_specular = 0.75
+roughness = 0.32
 roughness_texture = ExtResource("3_vpg8n")
 ao_enabled = true
+clearcoat_enabled = true
+clearcoat = 0.7
+clearcoat_roughness = 0.08
 ao_texture = ExtResource("2_mu7s3")
 uv1_scale = Vector3(0.125, 0.125, 0.125)
 uv1_offset = Vector3(0.5, 0.5, 0.5)

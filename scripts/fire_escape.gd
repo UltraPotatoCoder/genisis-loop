@@ -77,6 +77,19 @@ func _railing(st: SurfaceTool, a: Vector3, b: Vector3) -> void:
 	var size := Vector3(absf(d.x) + 0.04, 1.1, absf(d.z) + 0.04)
 	_shape(size, Transform3D(Basis(), (a + b) / 2.0 + Vector3(0, 0.55, 0)))
 
+func _slope_wall(a: Vector3, b: Vector3, h: float) -> void:
+	# paralelogramo vertical: de a até b ao nível dos degraus, com h de altura e 6 cm de espessura
+	var cs := CollisionShape3D.new()
+	var sh := ConvexPolygonShape3D.new()
+	var pts := PackedVector3Array()
+	for dz in [-0.03, 0.03]:
+		for p in [a, b]:
+			pts.append(p + Vector3(0, -0.05, dz))
+			pts.append(p + Vector3(0, h, dz))
+	sh.points = pts
+	cs.shape = sh
+	add_child(cs, false, Node.INTERNAL_MODE_FRONT)
+
 func _build() -> void:
 	_pending = false
 	for c in get_children(true):
@@ -118,6 +131,13 @@ func _build() -> void:
 		var rails := [z + lw / 2.0 - 0.03]
 		if not up_x:
 			rails.append(z - lw / 2.0 + 0.03)
+		# paredes invisíveis dos dois lados do lanço (menos o da parede do prédio),
+		# inclinadas como a escada, para não se cair por cima do corrimão
+		var walls: Array = [z + lw / 2.0 - 0.02]
+		if not up_x:
+			walls.append(z - lw / 2.0 + 0.02)
+		for wz in walls:
+			_slope_wall(Vector3(xs, y0, wz), Vector3(xe, y0 + H, wz), 1.25)
 		for rz in rails:
 			_beam(st, Vector3(xs, y0 + 0.95, rz), Vector3(xe, y0 + H + 0.95, rz), 0.04, 0.04)
 			for t in [0.0, 0.5, 1.0]:
