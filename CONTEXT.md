@@ -136,7 +136,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 - `d5d7bc2`:
   - Criado este `CONTEXT.md`, com um `CLAUDE.md` que o importa.
   - A cidade base, `city.gd` e os testes passam a estar em `tools/`, e o `pipeline.sh` funciona a partir do repositório.
-- *(este commit)*:
+- `0a85299`:
   - Menu de definições e pausa (Esc ou Start), guardado entre sessões.
   - **Áudio:** volume geral, ambiente e efeitos.
   - **Gráficos:** ecrã inteiro, resolução 3D, VSync, limite de FPS, sombras, anti-aliasing, nevoeiro volumétrico, filtro PS2, brilho e campo de visão.
