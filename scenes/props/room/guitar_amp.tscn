@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/guitar_amp.res" id="1_nj2em"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_618qg"]
+size = Vector3(0.4234608, 0.30492, 0.23408471)
+
+[node name="GuitarAmp" type="StaticBody3D" unique_id=1498515381]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=843887379]
+mesh = ExtResource("1_nj2em")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2020511499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15246, 0)
+shape = SubResource("BoxShape3D_618qg")

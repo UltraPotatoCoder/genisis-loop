@@ -8,10 +8,10 @@
 [ext_resource type="Material" path="res://materials/wall_concrete.tres" id="5_fuf3a"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/street_lamp.tscn" id="6_pibwh"]
 [ext_resource type="Material" path="res://materials/floor_wood.tres" id="7_c6pm6"]
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/door_wood.res" id="7_e755i"]
 [ext_resource type="Material" path="res://materials/ceiling_plaster.tres" id="8_5he1u"]
 [ext_resource type="Material" path="res://materials/wall_wood_peeling_paint.tres" id="9_5poiv"]
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="10_2cjbq"]
-[ext_resource type="Material" path="res://materials/wood_door.tres" id="11_chjal"]
 [ext_resource type="Material" path="res://materials/window_glass.tres" id="12_cjqg0"]
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/rug.tscn" id="13_vchkt"]
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/bed.tscn" id="14_txyw0"]
@@ -20,32 +20,48 @@
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/desk.tscn" id="17_ty1g6"]
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/radio.tscn" id="18_j2jfr"]
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/chair.tscn" id="19_bjg73"]
-[ext_resource type="PackedScene" path="res://scenes/props/furniture/wardrobe.tscn" id="20_bu4jf"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/wardrobe_90s.tscn" id="19_ro3en"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/tv_stand.tscn" id="20_od4ux"]
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/ceiling_light.tscn" id="21_o7ddy"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/crt_tv.tscn" id="21_xhfw6"]
 [ext_resource type="PackedScene" path="res://scenes/props/interactive/note.tscn" id="22_0loja"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/book_row.tscn" id="22_1epgm"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/game_console.tscn" id="23_152kg"]
 [ext_resource type="Script" path="res://scripts/note.gd" id="23_ids8r"]
 [ext_resource type="PackedScene" path="res://scenes/props/interactive/pigeon.tscn" id="24_dnhof"]
 [ext_resource type="PackedScene" path="res://scenes/characters/citizen.tscn" id="24_pibwh"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/controller_blue.tscn" id="24_r4e17"]
 [ext_resource type="Script" path="res://scripts/pigeon.gd" id="25_1v6qk"]
 [ext_resource type="Script" path="res://scripts/pedestrian.gd" id="25_c6pm6"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/controller_grey.tscn" id="25_y57op"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/block.tscn" id="26_5he1u"]
 [ext_resource type="PackedScene" path="res://scenes/characters/mara.tscn" id="26_augu2"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/guitar_amp.tscn" id="26_mlv25"]
 [ext_resource type="Resource" path="res://characters/looks/male_01.tres" id="26_txyw0"]
 [ext_resource type="Script" path="res://scripts/block.gd" id="27_5poiv"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/electric_guitar.tscn" id="27_a82wo"]
 [ext_resource type="Script" path="res://scripts/mara.gd" id="27_tm6hj"]
 [ext_resource type="Resource" path="res://characters/looks/female_01.tres" id="27_vc5cj"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/soda_can.tscn" id="28_gdvew"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="28_kf5aa"]
 [ext_resource type="Resource" path="res://characters/looks/male_02.tres" id="28_nvyfr"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/wall_clock.tscn" id="29_kjtvk"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="29_t5ykj"]
 [ext_resource type="Resource" path="res://characters/looks/female_02.tres" id="29_ty1g6"]
 [ext_resource type="Script" path="res://scripts/rain.gd" id="30_e755i"]
 [ext_resource type="Resource" path="res://characters/looks/male_03.tres" id="30_j2jfr"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_1.tscn" id="30_xrs0c"]
 [ext_resource type="Resource" path="res://characters/looks/female_03.tres" id="31_bjg73"]
 [ext_resource type="AudioStream" path="res://audio/rain_38s.wav" id="31_ro3en"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_2.tscn" id="31_xljpf"]
 [ext_resource type="Resource" path="res://characters/looks/male_04.tres" id="32_bu4jf"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_3.tscn" id="32_j4bwh"]
 [ext_resource type="Script" path="res://scripts/loop_manager.gd" id="32_od4ux"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_4.tscn" id="33_ksmap"]
 [ext_resource type="Resource" path="res://characters/looks/female_04.tres" id="33_o7ddy"]
 [ext_resource type="PackedScene" path="res://scenes/fx/ps2_filter.tscn" id="33_xhfw6"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_5.tscn" id="34_ygd8o"]
+[ext_resource type="PackedScene" path="res://scenes/props/room/poster_6.tscn" id="35_2s0kr"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_akjxb"]
 material = ExtResource("7_c6pm6")
@@ -200,10 +216,6 @@ size = Vector3(0.35, 0.1, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vuqay"]
 size = Vector3(0.35, 0.1, 1.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_wfmv0"]
-material = ExtResource("11_chjal")
-size = Vector3(0.06, 2.1, 1.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wxrqn"]
 size = Vector3(0.06, 2.1, 1.05)
@@ -454,7 +466,8 @@ shape = SubResource("BoxShape3D_vuqay")
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -7.55, 1.2, 8.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Apartment/Structure/Door" unique_id=1524388467]
-mesh = SubResource("BoxMesh_wfmv0")
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.05, 0)
+mesh = ExtResource("7_e755i")
 
 [node name="Shape" type="CollisionShape3D" parent="Level/Apartment/Structure/Door" unique_id=890922649]
 shape = SubResource("BoxShape3D_wxrqn")
@@ -473,13 +486,13 @@ mesh = SubResource("BoxMesh_k33j2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 0.15, 5.2)
 
 [node name="Bed" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1788757729 instance=ExtResource("14_txyw0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 0.15, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.95, 0.15, 2.75)
 
 [node name="Nightstand" type="Node3D" parent="Level/Apartment/Furniture" unique_id=272300451 instance=ExtResource("15_vc5cj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.15, 2.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7, 0.15, 3.85)
 
 [node name="TableLamp" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1631944236 instance=ExtResource("16_nvyfr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.73, 0.75, 2.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.83, 0.75, 3.62)
 
 [node name="Desk" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1915525319 instance=ExtResource("17_ty1g6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.15, 7.6)
@@ -489,9 +502,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 0.94, 7.15)
 
 [node name="Chair" type="Node3D" parent="Level/Apartment/Furniture" unique_id=448838560 instance=ExtResource("19_bjg73")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.85, 0.15, 7.7)
-
-[node name="Wardrobe" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1959595224 instance=ExtResource("20_bu4jf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.15, 2.35)
 
 [node name="CeilingLight" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1159862666 instance=ExtResource("21_o7ddy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 2.95, 5.5)
@@ -508,6 +518,59 @@ O pombo ainda está lá fora?
 
 (É a tua letra. Não te lembras de a escrever.)"
 prompt = "Ler a nota"
+
+[node name="Wardrobe" type="StaticBody3D" parent="Level/Apartment/Furniture" unique_id=1568978827 instance=ExtResource("19_ro3en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.15, 2.3)
+
+[node name="Decor" type="Node3D" parent="Level/Apartment/Furniture" unique_id=78706560]
+
+[node name="TVStand" type="StaticBody3D" parent="Level/Apartment/Furniture/Decor" unique_id=610195874 instance=ExtResource("20_od4ux")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.2, 0.15, 8.69)
+
+[node name="CRT_TV" type="StaticBody3D" parent="Level/Apartment/Furniture/Decor" unique_id=310012502 instance=ExtResource("21_xhfw6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.2, 1, 8.72)
+
+[node name="Books" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=1695877908 instance=ExtResource("22_1epgm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.06, 2.32)
+
+[node name="Console" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=862551383 instance=ExtResource("23_152kg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.3, 0.15, 8.62)
+
+[node name="ControllerBlue" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=537142830 instance=ExtResource("24_r4e17")]
+transform = Transform3D(-0.9396926, 0.34202015, 1.4950176e-08, 0, -4.371139e-08, 1, 0.34202015, 0.9396926, 4.1075268e-08, -10, 0.177, 7.25)
+
+[node name="ControllerGrey" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=2118735329 instance=ExtResource("25_y57op")]
+transform = Transform3D(-0.8660254, -0.50000006, -2.1855696e-08, 0, -4.371139e-08, 1, -0.50000006, 0.8660254, 3.7855173e-08, -9.55, 0.177, 7.95)
+
+[node name="Amp" type="StaticBody3D" parent="Level/Apartment/Furniture/Decor" unique_id=1498515381 instance=ExtResource("26_mlv25")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.75, 0.15, 5)
+
+[node name="Guitar" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=296245010 instance=ExtResource("27_a82wo")]
+transform = Transform3D(-4.275619e-08, -0.2079117, 0.9781476, -9.088109e-09, 0.9781476, 0.2079117, -1, 0, -4.371139e-08, -12.72, 0.15, 5.65)
+
+[node name="SodaCan" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=1185364885 instance=ExtResource("28_gdvew")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -12.45, 0.94, 8.15)
+
+[node name="WallClock" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=2091236010 instance=ExtResource("29_kjtvk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.32, 2.25, 5.95)
+
+[node name="Poster1" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=387803366 instance=ExtResource("30_xrs0c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 1.7, 2.01)
+
+[node name="Poster2" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=1443232007 instance=ExtResource("31_xljpf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.45, 1.8, 2.01)
+
+[node name="Poster3" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=1354734891 instance=ExtResource("32_j4bwh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.99, 1.75, 4.85)
+
+[node name="Poster4" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=971220366 instance=ExtResource("33_ksmap")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.99, 1.7, 5.75)
+
+[node name="Poster5" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=511977456 instance=ExtResource("34_ygd8o")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.4, 1.85, 8.99)
+
+[node name="Poster6" type="Node3D" parent="Level/Apartment/Furniture/Decor" unique_id=30556689 instance=ExtResource("35_2s0kr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.05, 1.8, 8.99)
 
 [node name="Pigeon" type="StaticBody3D" parent="Level" unique_id=1463659232 instance=ExtResource("24_dnhof")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -5.6, 0.15, 5)

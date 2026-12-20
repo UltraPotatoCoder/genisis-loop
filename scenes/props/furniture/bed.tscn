@@ -1,98 +1,29 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://materials/wood_dark.tres" id="1_od323"]
-[ext_resource type="Material" path="res://materials/fabric_sheet.tres" id="2_xvq8c"]
-[ext_resource type="Script" path="res://scripts/bed.gd" id="3_tnbkb"]
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/bed_retro.res" id="1_s1iag"]
+[ext_resource type="Script" path="res://scripts/bed.gd" id="2_od323"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_qhyy8"]
-material = ExtResource("1_od323")
-size = Vector3(2.1, 0.35, 1.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_xvq8c"]
+size = Vector3(2.015775, 0.5, 1.4082179)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3upcc"]
-size = Vector3(2.1, 0.35, 1.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_tnbkb"]
+size = Vector3(1.8157749, 0.4, 1.3082179)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1nf7o"]
-material = ExtResource("2_xvq8c")
-size = Vector3(2, 0.22, 1.4)
+[node name="Bed" type="Node3D" unique_id=1824768773]
 
-[sub_resource type="BoxMesh" id="BoxMesh_d4cpu"]
-material = ExtResource("2_xvq8c")
-size = Vector3(0.4, 0.14, 1.1)
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=315935325]
+mesh = ExtResource("1_s1iag")
 
-[sub_resource type="BoxMesh" id="BoxMesh_os2lh"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 1.2, 1.6)
+[node name="Frame" type="StaticBody3D" parent="." unique_id=1112006710]
 
-[sub_resource type="BoxMesh" id="BoxMesh_scya6"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 0.75, 1.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6bwot"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 1.35, 0.12)
-
-[sub_resource type="BoxMesh" id="BoxMesh_kwagu"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 1.35, 0.12)
-
-[sub_resource type="BoxMesh" id="BoxMesh_upftr"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 0.95, 0.12)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ygonw"]
-material = ExtResource("1_od323")
-size = Vector3(0.12, 0.95, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mxme7"]
-size = Vector3(2, 0.4, 1.4)
-
-[node name="Bed" type="Node3D" unique_id=1788757729]
-
-[node name="Frame" type="StaticBody3D" parent="." unique_id=120947258]
+[node name="Shape" type="CollisionShape3D" parent="Frame" unique_id=1391222219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_xvq8c")
 
-[node name="Mesh" type="MeshInstance3D" parent="Frame" unique_id=382656097]
-mesh = SubResource("BoxMesh_qhyy8")
-
-[node name="Shape" type="CollisionShape3D" parent="Frame" unique_id=1340678196]
-shape = SubResource("BoxShape3D_3upcc")
-
-[node name="Mattress" type="MeshInstance3D" parent="." unique_id=662407364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-mesh = SubResource("BoxMesh_1nf7o")
-
-[node name="Pillow" type="MeshInstance3D" parent="." unique_id=1293497893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.68, 0)
-mesh = SubResource("BoxMesh_d4cpu")
-
-[node name="Headboard" type="MeshInstance3D" parent="." unique_id=397635647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, 0)
-mesh = SubResource("BoxMesh_os2lh")
-
-[node name="Footboard" type="MeshInstance3D" parent="." unique_id=814937706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.38, 0)
-mesh = SubResource("BoxMesh_scya6")
-
-[node name="Post0" type="MeshInstance3D" parent="." unique_id=2029255790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.675, -0.78)
-mesh = SubResource("BoxMesh_6bwot")
-
-[node name="Post1" type="MeshInstance3D" parent="." unique_id=2080572218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.675, 0.78)
-mesh = SubResource("BoxMesh_kwagu")
-
-[node name="Post2" type="MeshInstance3D" parent="." unique_id=124972200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.475, -0.78)
-mesh = SubResource("BoxMesh_upftr")
-
-[node name="Post3" type="MeshInstance3D" parent="." unique_id=1990166169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.475, 0.78)
-mesh = SubResource("BoxMesh_ygonw")
-
-[node name="Sleep" type="StaticBody3D" parent="." unique_id=816928862]
+[node name="Sleep" type="StaticBody3D" parent="." unique_id=560870063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-script = ExtResource("3_tnbkb")
+script = ExtResource("2_od323")
 prompt = "Dormir"
 
-[node name="Shape" type="CollisionShape3D" parent="Sleep" unique_id=1244348771]
-shape = SubResource("BoxShape3D_mxme7")
+[node name="Shape" type="CollisionShape3D" parent="Sleep" unique_id=7852452]
+shape = SubResource("BoxShape3D_tnbkb")

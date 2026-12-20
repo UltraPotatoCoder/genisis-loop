@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/poster_2.res" id="1_e1n6b"]
+
+[node name="Poster2" type="Node3D" unique_id=1443232007]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1051583319]
+mesh = ExtResource("1_e1n6b")

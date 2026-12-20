@@ -19,9 +19,11 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - `scenes/characters/`: personagens (`eli.tscn`, `mara.tscn`, `citizen.tscn` para os transeuntes)
 - `characters/looks/`: o visual de cada personagem (roupa, cabelo, cara), um ficheiro `.tres` por look
 - `scenes/props/furniture/`: cama, mesa de cabeceira com despertador, secretária, rádio, cadeira, roupeiro, candeeiros, tapete
+- `scenes/props/room/`: props do quarto do Eli (TV CRT, móvel, consola, comandos, guitarra, amplificador, posters, relógio, livros, lata, roupeiro, porta), feitos a partir do pack `models/room_props/`
 - `scenes/props/street/`: candeeiro de rua e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
 - `scenes/props/interactive/`: nota legível e o pombo
 - `scenes/fx/ps2_filter.tscn`: o filtro PS2 amarelado (põe numa cena qualquer para ter o mesmo look)
+- `models/`: modelos importados (`.glb`); `models/room_props/meshes/` tem a malha de cada prop já à escala
 - `materials/`: materiais partilhados (`.tres`); mudar um material muda todos os objetos que o usam
 - `environments/vesper_dusk.tres`: nevoeiro, luz ambiente e bloom de Vesper
 - `textures/`, `audio/`: texturas e sons

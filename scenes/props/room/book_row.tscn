@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/book_row.res" id="1_x32un"]
+
+[node name="BookRow" type="Node3D" unique_id=1695877908]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1827088233]
+mesh = ExtResource("1_x32un")

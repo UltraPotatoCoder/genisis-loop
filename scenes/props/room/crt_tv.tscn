@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/crt_tv.res" id="1_figa8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iorm4"]
+size = Vector3(1.0902231, 0.64912844, 0.5061862)
+
+[node name="CrtTv" type="StaticBody3D" unique_id=310012502]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=903490516]
+mesh = ExtResource("1_figa8")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1836990280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32456422, 0)
+shape = SubResource("BoxShape3D_iorm4")

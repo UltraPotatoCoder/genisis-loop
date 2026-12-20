@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/room_props/meshes/wall_clock.res" id="1_x16ot"]
+
+[node name="WallClock" type="Node3D" unique_id=2091236010]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1501645001]
+mesh = ExtResource("1_x16ot")
