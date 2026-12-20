@@ -6,7 +6,7 @@ extends AudioStreamPlayer
 @export var door_path: NodePath ## opcional: com a porta fechada abafa ainda mais
 @export var room_area := AABB(Vector3(-13.1, -1, 1.9), Vector3(6.0, 5, 7.2))
 ## Outros interiores onde a chuva também fica abafada (ex.: escritório da Meridian).
-@export var extra_areas: Array[AABB] = [AABB(Vector3(7.0, -1, 3.0), Vector3(16.0, 5, 17.0))]
+@export var extra_areas: Array[AABB] = [AABB(Vector3(7.0, -1, 3.0), Vector3(16.0, 13, 17.0))]
 @export var outside_db := -25.0
 @export var inside_db := -36.0
 @export var inside_closed_db := -43.0

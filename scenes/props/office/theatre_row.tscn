@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/theatre_row.res" id="1_e8e42"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qs6p8"]
+size = Vector3(2.46, 1.1, 0.62)
+
+[node name="TheatreRow" type="StaticBody3D" unique_id=1788868309]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=89557394]
+mesh = ExtResource("1_e8e42")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1014542722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.03)
+shape = SubResource("BoxShape3D_qs6p8")

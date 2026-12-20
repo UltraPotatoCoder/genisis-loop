@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/vending_machine.res" id="1_1xfcc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_86mg8"]
+size = Vector3(0.9, 1.85, 0.8)
+
+[node name="VendingMachine" type="StaticBody3D" unique_id=910566916]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1921879736]
+mesh = ExtResource("1_1xfcc")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1657852788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("BoxShape3D_86mg8")

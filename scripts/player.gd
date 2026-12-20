@@ -13,18 +13,11 @@ extends CharacterBody3D
 @export var sway_pitch_deg := 0.35
 @export var footstep_db := -9.0
 
-const STEPS := {
-	"pavement": [preload("res://audio/steps/step_pavement_0.wav"), preload("res://audio/steps/step_pavement_1.wav"),
-		preload("res://audio/steps/step_pavement_2.wav"), preload("res://audio/steps/step_pavement_3.wav")],
-	"road": [preload("res://audio/steps/step_road_0.wav"), preload("res://audio/steps/step_road_1.wav"),
-		preload("res://audio/steps/step_road_2.wav"), preload("res://audio/steps/step_road_3.wav")],
-	"wood": [preload("res://audio/steps/step_wood_0.wav"), preload("res://audio/steps/step_wood_1.wav"),
-		preload("res://audio/steps/step_wood_2.wav"), preload("res://audio/steps/step_wood_3.wav")],
-	"carpet": [preload("res://audio/steps/step_carpet_0.wav"), preload("res://audio/steps/step_carpet_1.wav"),
-		preload("res://audio/steps/step_carpet_2.wav"), preload("res://audio/steps/step_carpet_3.wav")],
-	"metal": [preload("res://audio/steps/step_metal_0.wav"), preload("res://audio/steps/step_metal_1.wav"),
-		preload("res://audio/steps/step_metal_2.wav"), preload("res://audio/steps/step_metal_3.wav")],
-}
+const STEP_SURFACES := ["pavement", "road", "wood", "carpet", "metal"]
+## Ganho extra por superfície (dB) e variação de tom: a alcatifa é mais abafada.
+const STEP_GAIN := {"pavement": 0.0, "road": 0.0, "wood": -1.5, "carpet": -4.0, "metal": -2.0}
+const STEP_PITCH := {"pavement": 1.04, "road": 0.97, "wood": 1.0, "carpet": 1.0, "metal": 1.0}
+static var STEPS := {}
 
 var _bob_time := 0.0
 var _head_height := 0.0
@@ -56,6 +49,14 @@ func _ready() -> void:
 	_steps.name = "Footsteps"
 	_steps.volume_db = footstep_db
 	add_child(_steps)
+	if STEPS.is_empty():
+		for surf in STEP_SURFACES:
+			var list: Array = []
+			for i in 12:
+				var path := "res://audio/steps/step_%s_%d.wav" % [surf, i]
+				if ResourceLoader.exists(path):
+					list.append(load(path))
+			STEPS[surf] = list
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _reading:
@@ -168,17 +169,25 @@ func _surface() -> String:
 			return "carpet"
 		if "asphalt" in path or "road" in path:
 			return "road"
+		if "tile" in path or "bath_floor" in path or "kitchen_floor" in path:
+			return "pavement" # azulejo e mosaico: som duro
 		if "wood" in path or "floor" in path:
 			return "wood"
 	return "pavement"
 
 func _footstep() -> void:
-	var list: Array = STEPS[_surface()]
+	var surf := _surface()
+	var list: Array = STEPS.get(surf, [])
+	if list.is_empty():
+		return
+	# Um único leitor: cada passo novo corta o anterior, os sons nunca se sobrepõem.
 	var i := _rng.randi_range(0, list.size() - 2)
 	if i >= _step_index: i += 1  # nunca o mesmo som duas vezes seguidas
+	i = clampi(i, 0, list.size() - 1)
 	_step_index = i
 	_steps.stream = list[i]
-	_steps.pitch_scale = _rng.randf_range(0.92, 1.08)
+	_steps.volume_db = footstep_db + STEP_GAIN.get(surf, 0.0)
+	_steps.pitch_scale = STEP_PITCH.get(surf, 1.0) * _rng.randf_range(0.95, 1.05)
 	_steps.play()
 
 func _current_target() -> Node:

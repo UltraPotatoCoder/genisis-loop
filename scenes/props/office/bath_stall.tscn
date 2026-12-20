@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/bath_stall.res" id="1_edtgl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a4m7j"]
+size = Vector3(0.04, 1.8, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q3sdt"]
+size = Vector3(0.18, 1.8, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ctapc"]
+size = Vector3(0.12, 1.8, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvg2x"]
+size = Vector3(0.68, 1.7, 0.04)
+
+[node name="BathStall" type="StaticBody3D" unique_id=2106049854]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=891142919]
+mesh = ExtResource("1_edtgl")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=119848526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.75)
+shape = SubResource("BoxShape3D_a4m7j")
+
+[node name="Shape1" type="CollisionShape3D" parent="." unique_id=1037348185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.05, 1.5)
+shape = SubResource("BoxShape3D_q3sdt")
+
+[node name="Shape2" type="CollisionShape3D" parent="." unique_id=1881379477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 1.05, 1.5)
+shape = SubResource("BoxShape3D_ctapc")
+
+[node name="Shape3" type="CollisionShape3D" parent="." unique_id=141182708]
+transform = Transform3D(0.57357645, 0, -0.81915206, 0, 1, 0, 0.81915206, 0, 0.57357645, 0.375016, 1, 1.7785118)
+shape = SubResource("BoxShape3D_cvg2x")

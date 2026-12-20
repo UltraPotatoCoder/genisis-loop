@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/kitchen_sink.res" id="1_agjyd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lmibm"]
+size = Vector3(1.22, 0.9, 0.62)
+
+[node name="KitchenSink" type="StaticBody3D" unique_id=353554614]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2050862016]
+mesh = ExtResource("1_agjyd")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1141239776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_lmibm")

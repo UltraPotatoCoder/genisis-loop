@@ -8,6 +8,8 @@ var office: Node3D
 var rng := RandomNumberGenerator.new()
 var M := {}
 var P := {}
+var FH := 3.4
+var TOP := 10.2
 
 func own(n: Node) -> void:
 	n.owner = scene
@@ -45,9 +47,280 @@ func light(parent: Node, name_: String, pos: Vector3, energy := 1.1, rng_ := 6.5
 	if flicker: l.set_script(load("res://scripts/light_flicker.gd"))
 	parent.add_child(l); own(l); l.position = pos
 
+## laje/retângulo de x0..x1, z0..z1 (z0 > z1), base em y com espessura t
+func rect(parent: Node, name_: String, x0: float, x1: float, z0: float, z1: float, y: float, t: float, m: Material) -> void:
+	blk(parent, name_, Vector3(x1 - x0, t, z0 - z1), Vector3((x0 + x1) / 2.0, y, (z0 + z1) / 2.0), m)
+
+## chão de um andar (topo em k*FH + 0.015)
+func floor_rect(parent: Node, name_: String, k: int, x0: float, x1: float, z0: float, z1: float, m: Material) -> void:
+	rect(parent, name_, x0, x1, z0, z1, k * FH - 0.085, 0.1, m)
+
+func label(parent: Node, name_: String, text: String, pos: Vector3, yaw: float, size := 28, col := Color(0.9, 0.88, 0.8)) -> Label3D:
+	var l := Label3D.new(); l.name = name_; l.text = text
+	l.font_size = size; l.pixel_size = 0.002; l.modulate = col; l.outline_size = 4
+	parent.add_child(l); own(l); l.position = pos; l.rotation.y = yaw
+	return l
+
+## parede ao longo de z (x fixo) com uma porta de madeira; hinge = z da dobradiça
+func wall_z_door(parent: Node, name_: String, x: float, za: float, zb: float, hinge: float, y0: float, h: float, m: Material, door_name: String, open_angle := -90.0, t := 0.15) -> void:
+	wall(parent, name_ + "A", Vector2(x, za), Vector2(x, hinge + 0.03), y0, y0 + h, m, t)
+	wall(parent, name_ + "B", Vector2(x, hinge - 1.08), Vector2(x, zb), y0, y0 + h, m, t)
+	wall(parent, name_ + "Top", Vector2(x, hinge + 0.03), Vector2(x, hinge - 1.08), y0 + 2.12, y0 + h, m, t)
+	var d := put(parent, "res://scenes/props/room/door_wood.tscn", Vector3(x, y0, hinge), 0.0); d.name = door_name
+	d.set("open_angle", open_angle)
+
+## parede ao longo de x (z fixo) com porta; hinge = x da dobradiça (folha para +x)
+func wall_x_door(parent: Node, name_: String, z: float, xa: float, xb: float, hinge: float, y0: float, h: float, m: Material, door_name: String, open_angle := 90.0, t := 0.15) -> void:
+	wall(parent, name_ + "A", Vector2(xa, z), Vector2(hinge - 0.03, z), y0, y0 + h, m, t)
+	wall(parent, name_ + "B", Vector2(hinge + 1.08, z), Vector2(xb, z), y0, y0 + h, m, t)
+	wall(parent, name_ + "Top", Vector2(hinge - 0.03, z), Vector2(hinge + 1.08, z), y0 + 2.12, y0 + h, m, t)
+	var d := put(parent, "res://scenes/props/room/door_wood.tscn", Vector3(hinge, y0, z), -PI / 2); d.name = door_name
+	d.set("open_angle", open_angle)
+
+## lanço de escada: degraus visíveis + rampa de colisão (anda-se suave, sem solavancos)
+func flight(parent: Node, name_: String, x0: float, x1: float, za: float, zb: float, ya: float, yb: float, steps := 10) -> void:
+	var body := StaticBody3D.new(); body.name = name_
+	parent.add_child(body); own(body)
+	var dir := signf(zb - za)
+	var run := absf(zb - za) / steps
+	var rise := (yb - ya) / steps
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var w := x1 - x0
+	var cx := (x0 + x1) / 2.0
+	for i in steps:
+		var top: float = ya + (i + 1) * rise
+		var zc: float = za + dir * (i + 0.5) * run
+		var bm := BoxMesh.new(); bm.size = Vector3(w, 0.32, run + 0.002)
+		st.append_from(bm, 0, Transform3D(Basis(), Vector3(cx, top - 0.16, zc)))
+	var mesh := ArrayMesh.new()
+	st.set_material(M.carpet)
+	st.commit(mesh)
+	var mi := MeshInstance3D.new(); mi.name = "Steps"; mi.mesh = mesh
+	body.add_child(mi); own(mi)
+	# rampa a meio do cobertor dos degraus
+	var a := Vector3(cx, ya + rise * 0.5, za)
+	var b := Vector3(cx, yb + rise * 0.5, zb)
+	var d := (b - a)
+	var L := d.length()
+	var zaxis := d.normalized()
+	var xaxis := Vector3.RIGHT
+	var yaxis := zaxis.cross(xaxis)
+	if yaxis.y < 0.0:
+		yaxis = -yaxis; xaxis = -xaxis
+	var cs := CollisionShape3D.new(); cs.name = "Ramp"
+	var bs := BoxShape3D.new(); bs.size = Vector3(w, 0.2, L + 0.1); cs.shape = bs
+	cs.transform = Transform3D(Basis(xaxis, yaxis, zaxis), (a + b) / 2.0 - yaxis * 0.1)
+	body.add_child(cs); own(cs)
+	# corrimão encostado à parede exterior do lanço
+	var rail := MeshInstance3D.new(); rail.name = "Handrail"
+	var rb := BoxMesh.new(); rb.size = Vector3(0.05, 0.05, L); rb.material = M.metal_light
+	rail.mesh = rb
+	var rx := x0 + 0.06 if x0 < -8.0 else x1 - 0.06
+	rail.transform = Transform3D(Basis(xaxis, yaxis, zaxis), Vector3(rx, 0, 0) + Vector3(0, (a.y + b.y) / 2.0 + 0.9, (a.z + b.z) / 2.0))
+	body.add_child(rail); own(rail)
+
+func build_stairs(concrete: Material) -> void:
+	var T := node3(office, "Stairs")
+	# caixa de escadas: x -8.5..-5.2, z -11.4..-16; lanço A no lado da parede, lanço B junto ao corredor
+	wall(T, "CoreWall", Vector2(-6.9, -11.4), Vector2(-6.9, -14.6), 0, TOP - 0.2, M.wall, 0.2)
+	wall(T, "StairWall", Vector2(-5.2, -11.4), Vector2(-5.2, -15.98), 0, TOP - 0.2, M.wall, 0.15)
+	wall(T, "UnderStair", Vector2(-6.8, -11.45), Vector2(-5.275, -11.45), 0, 3.0, M.wall, 0.1)
+	for k in 2:
+		var y0: float = k * FH + 0.015
+		var ym: float = y0 + FH * 0.5
+		flight(T, "FlightA%d" % k, -8.48, -7.0, -11.4, -14.6, y0, ym)
+		rect(T, "Landing%d" % k, -8.48, -5.275, -14.6, -15.98, ym - 0.2, 0.2, M.carpet)
+		flight(T, "FlightB%d" % k, -6.8, -5.275, -14.6, -11.4, ym, y0 + FH)
+		light(T, "StairLight%d" % k, Vector3(-6.9, ym + 2.3, -15.3), 0.8, 5.0, k == 1)
+	light(T, "StairLight2", Vector3(-6.9, 2 * FH + 2.6, -13.0), 0.7, 5.0)
+	# guarda no piso 2 por cima do lanço A (já não há para onde subir)
+	var gy: float = 2 * FH + 0.015
+	blk(T, "GuardTop", Vector3(1.48, 1.0, 0.05), Vector3(-7.74, gy, -11.43), M.glass)
+	blk(T, "GuardRail", Vector3(1.5, 0.05, 0.08), Vector3(-7.74, gy + 1.0, -11.43), M.metal_light)
+	for k in 3:
+		var arrows := ["▲ PISO 1", "▲ PISO 2   ▼ PISO 0", "▼ PISO 1  ·  PISO 0"]
+		label(T, "FloorSign%d" % k, "PISO %d\n%s" % [k, arrows[k]], Vector3(-6.9, k * FH + 2.55, -11.28), 0.0, 22)
+
+func build_floor1() -> void:
+	var k := 1
+	var y := k * FH
+	var R := node3(office, "Floor1")
+	floor_rect(R, "FloorLounge", k, -5.2, 1.5, 0.0, -16.0, M.carpet)
+	floor_rect(R, "FloorLoungeStair", k, -8.5, -5.2, 0.0, -11.4, M.carpet)
+	floor_rect(R, "FloorKitchen", k, 1.5, 8.5, 0.0, -7.0, M.kitchen_floor)
+	floor_rect(R, "FloorBath", k, 1.5, 8.5, -7.0, -16.0, M.bath_floor)
+	var h := FH - 0.2
+	# cozinha aberta para o lounge (vão em z -2.8..-4.4)
+	wall(R, "KitchenWallA", Vector2(1.5, -0.07), Vector2(1.5, -2.8), y, y + h, M.wall)
+	wall(R, "KitchenWallB", Vector2(1.5, -4.4), Vector2(1.5, -7.0), y, y + h, M.wall)
+	wall(R, "KitchenHeader", Vector2(1.5, -2.8), Vector2(1.5, -4.4), y + 2.3, y + h, M.wall)
+	# casas de banho: parede com duas portas, divisória entre elas
+	wall_z_door(R, "BathWallM", 1.5, -7.0, -11.5, -8.0, y, h, M.bath_wall, "DoorWCMen")
+	wall_z_door(R, "BathWallW", 1.5, -11.5, -15.98, -12.3, y, h, M.bath_wall, "DoorWCWomen")
+	wall(R, "KitchenBathWall", Vector2(1.575, -7.0), Vector2(8.48, -7.0), y, y + h, M.bath_wall)
+	wall(R, "BathDivider", Vector2(1.575, -11.5), Vector2(8.48, -11.5), y, y + h, M.bath_wall)
+	wall(R, "BathLiningR", Vector2(8.45, -7.08), Vector2(8.45, -15.95), y, y + h, M.bath_wall, 0.02)
+	wall(R, "BathLiningBack", Vector2(1.58, -15.95), Vector2(8.45, -15.95), y, y + h, M.bath_wall, 0.02)
+	wall(R, "KitchenSplash", Vector2(8.45, -0.6), Vector2(8.45, -5.6), y + 0.9, y + 1.5, M.bath_wall, 0.02)
+	label(R, "SignMen", "HOMENS", Vector3(1.41, y + 2.35, -8.55), -PI / 2)
+	label(R, "SignWomen", "SENHORAS", Vector3(1.41, y + 2.35, -12.85), -PI / 2)
+	label(R, "SignKitchen", "COPA", Vector3(1.41, y + 2.55, -3.6), -PI / 2)
+	# --- WC homens ---
+	put(R, "bath_sinks", Vector3(4.0, y, -7.35), PI)
+	for i in 3:
+		put(R, "urinal", Vector3(6.2 + i * 0.7, y, -7.08), PI)
+	put(R, "hand_dryer", Vector3(5.45, y + 1.3, -7.08), PI)
+	for x0 in [6.48, 7.48]:
+		put(R, "bath_stall", Vector3(x0, y, -11.43))
+		put(R, "toilet", Vector3(x0 + 0.55, y, -11.15))
+	put(R, "wastebasket", Vector3(2.0, y, -7.4))
+	# --- WC senhoras ---
+	put(R, "bath_sinks", Vector3(4.0, y, -11.85), PI)
+	put(R, "hand_dryer", Vector3(5.45, y + 1.3, -11.58), PI)
+	for x0 in [5.48, 6.48, 7.48]:
+		put(R, "bath_stall", Vector3(x0, y, -15.93))
+		put(R, "toilet", Vector3(x0 + 0.55, y, -15.65))
+	put(R, "plant_small", Vector3(2.0, y, -15.5))
+	# --- copa ---
+	var zs := [-0.95, -2.15, -3.35, -4.55]
+	for i in zs.size():
+		put(R, "kitchen_sink" if i == 1 else "kitchen_counter", Vector3(8.17, y, zs[i]), -PI / 2)
+		put(R, "upper_cabinet", Vector3(8.3, y + 1.55, zs[i]), -PI / 2)
+	put(R, "fridge", Vector3(8.12, y, -6.1), -PI / 2)
+	put(R, "microwave", Vector3(8.22, y + 0.89, -3.4), -PI / 2)
+	put(R, "coffee_machine", Vector3(8.25, y + 0.89, -0.8), -PI / 2)
+	put(R, "cafe_table", Vector3(4.6, y, -3.4))
+	for a in 4:
+		var ang: float = a * PI / 2 + 0.4
+		put(R, "cafe_chair", Vector3(4.6 + sin(ang) * 0.75, y, -3.4 + cos(ang) * 0.75), ang + rng.randf_range(-0.3, 0.3))
+	put(R, "wastebasket", Vector3(7.7, y, -5.5))
+	put(R, "poster_memory_5", Vector3(1.59, y + 1.6, -5.6), PI / 2)
+	var kc: Node3D = put(R, "res://scenes/props/room/wall_clock.tscn", Vector3(4.6, y + 2.45, -6.92), PI)
+	kc.set("face_texture", load("res://textures/clocks/face_meridian.png")); kc.name = "KitchenClock"
+	# --- lounge ---
+	put(R, "rug", Vector3(-3.6, y + 0.015, -4.0))
+	put(R, "sofa", Vector3(-3.6, y, -5.4))
+	put(R, "armchair", Vector3(-5.6, y, -3.9), PI / 2)
+	put(R, "armchair", Vector3(-1.6, y, -3.9), -PI / 2)
+	put(R, "coffee_table", Vector3(-3.6, y, -4.0))
+	put(R, "tv_cabinet", Vector3(-3.6, y, -1.0), PI)
+	put(R, "floor_lamp", Vector3(-5.7, y, -5.6))
+	put(R, "bookshelf", Vector3(-8.3, y, -2.2), PI / 2)
+	put(R, "bookshelf", Vector3(-8.3, y, -3.45), PI / 2)
+	put(R, "plant_tall", Vector3(-8.0, y, -0.7))
+	put(R, "plant_tall", Vector3(1.0, y, -0.7))
+	put(R, "sofa", Vector3(-1.0, y, -9.2))
+	put(R, "coffee_table", Vector3(-1.0, y, -8.1))
+	put(R, "armchair", Vector3(-2.9, y, -8.1), PI / 2)
+	put(R, "floor_lamp", Vector3(0.9, y, -9.5))
+	put(R, "water_cooler", Vector3(-8.15, y, -6.0), PI / 2)
+	put(R, "poster_memory_4", Vector3(-8.44, y + 1.6, -8.0), PI / 2)
+	put(R, "poster_memory_6", Vector3(1.41, y + 1.6, -10.3), -PI / 2)
+	# zona das máquinas (atrás, ao lado da escada)
+	put(R, "vending_machine", Vector3(-4.6, y, -15.5))
+	put(R, "vending_machine", Vector3(-3.6, y, -15.5))
+	put(R, "cafe_table", Vector3(-2.0, y, -13.6))
+	put(R, "cafe_table", Vector3(0.2, y, -13.0))
+	for c in [[-2.0, -12.85, PI], [-2.75, -13.6, PI / 2], [0.2, -12.25, PI], [0.95, -13.0, -PI / 2], [0.2, -13.75, 0.0]]:
+		put(R, "cafe_chair", Vector3(c[0], y, c[1]), c[2] + rng.randf_range(-0.3, 0.3))
+	put(R, "plant_small", Vector3(1.0, y, -15.5))
+	put(R, "wastebasket", Vector3(-2.9, y, -15.6))
+	put(R, "poster_memory_7", Vector3(-1.2, y + 1.6, -15.93))
+	# luzes
+	for p in [Vector3(-3.6, 0, -3.5), Vector3(-3.6, 0, -8.5), Vector3(-1.0, 0, -13.5), Vector3(4.6, 0, -3.4), Vector3(4.6, 0, -9.2), Vector3(4.6, 0, -13.7), Vector3(-6.8, 0, -8.5)]:
+		put(R, "ceiling_panel", Vector3(p.x, y + h, p.z))
+	light(R, "LoungeLight1", Vector3(-3.6, y + 2.9, -3.8), 0.9, 6.5)
+	light(R, "LoungeLight2", Vector3(-2.0, y + 2.9, -9.5), 0.8, 6.0)
+	light(R, "VendingLight", Vector3(-1.5, y + 2.9, -13.8), 0.8, 6.0, true)
+	light(R, "KitchenLight", Vector3(4.8, y + 2.9, -3.4), 1.0, 6.0)
+	light(R, "WCMenLight", Vector3(4.8, y + 2.9, -9.2), 0.9, 5.0)
+	light(R, "WCWomenLight", Vector3(4.8, y + 2.9, -13.7), 0.9, 5.0)
+
+func build_floor2() -> void:
+	var k := 2
+	var y := k * FH
+	var h := TOP - 0.2 - y
+	var R := node3(office, "Floor2")
+	floor_rect(R, "FloorMain", k, -5.2, 8.5, 0.0, -16.0, M.carpet)
+	floor_rect(R, "FloorStair", k, -8.5, -5.2, 0.0, -11.4, M.carpet)
+	# salas de reunião à frente, corredor, auditório atrás
+	wall(R, "ConfDividerWall", Vector2(0.0, -0.07), Vector2(0.0, -5.925), y, y + h, M.wall)
+	wall_x_door(R, "ConfWallA", -6.0, -8.48, 0.0, -2.6, y, h, M.wall, "DoorMeetingA")
+	wall_x_door(R, "ConfWallB", -6.0, 0.0, 8.48, 3.0, y, h, M.wall, "DoorMeetingB")
+	label(R, "SignMeetingA", "SALA 2A", Vector3(-2.05, y + 2.35, -6.09), PI)
+	label(R, "SignMeetingB", "SALA 2B", Vector3(3.55, y + 2.35, -6.09), PI)
+	wall(R, "TheatreWallL", Vector2(-5.2, -7.8), Vector2(-5.2, -11.4), y, y + h, M.wall)
+	wall_x_door(R, "TheatreWall", -7.8, -5.275, 8.48, -3.0, y, h, M.wall, "DoorTheatre")
+	label(R, "SignTheatre", "AUDITÓRIO", Vector3(-2.45, y + 2.4, -7.7), 0.0)
+	# --- sala 2A ---
+	put(R, "conference_table", Vector3(-4.3, y, -3.1))
+	for x in [-5.5, -4.3, -3.1]:
+		put(R, "office_chair", Vector3(x, y, -2.25), PI + rng.randf_range(-0.3, 0.3))
+		put(R, "office_chair", Vector3(x, y, -3.95), rng.randf_range(-0.3, 0.3))
+	put(R, "office_chair", Vector3(-6.4, y, -3.1), -PI / 2)
+	put(R, "whiteboard_0", Vector3(-8.43, y + 1.55, -3.1), PI / 2)
+	put(R, "poster_memory_2", Vector3(-0.09, y + 1.6, -3.0), -PI / 2)
+	put(R, "plant_tall", Vector3(-0.6, y, -5.4))
+	var ca: Node3D = put(R, "res://scenes/props/room/wall_clock.tscn", Vector3(-5.0, y + 2.45, -5.9))
+	ca.set("face_texture", load("res://textures/clocks/face_meridian.png")); ca.name = "MeetingAClock"
+	# --- sala 2B ---
+	put(R, "conference_table", Vector3(4.3, y, -3.1))
+	for x in [3.1, 4.3, 5.5]:
+		put(R, "office_chair", Vector3(x, y, -2.25), PI + rng.randf_range(-0.3, 0.3))
+		put(R, "office_chair", Vector3(x, y, -3.95), rng.randf_range(-0.3, 0.3))
+	put(R, "office_chair", Vector3(6.4, y, -3.1), PI / 2)
+	put(R, "whiteboard_1", Vector3(8.43, y + 1.55, -3.1), -PI / 2)
+	put(R, "poster_memory_0", Vector3(0.09, y + 1.6, -3.0), PI / 2)
+	put(R, "crt_monitor_1", Vector3(4.3, y + 0.78, -3.4), PI)
+	var cb: Node3D = put(R, "res://scenes/props/room/wall_clock.tscn", Vector3(5.6, y + 2.45, -5.9))
+	cb.set("face_texture", load("res://textures/clocks/face_meridian.png")); cb.name = "MeetingBClock"
+	# --- corredor ---
+	put(R, "plant_small", Vector3(8.1, y, -6.9))
+	put(R, "plant_tall", Vector3(-4.8, y, -7.3))
+	put(R, "poster_memory_3", Vector3(2.0, y + 1.6, -7.7))
+	put(R, "poster_memory_1", Vector3(5.5, y + 1.6, -7.7))
+	put(R, "water_cooler", Vector3(-8.15, y, -7.0), PI / 2)
+	# --- auditório ---
+	var scr: Node3D = load("res://scenes/props/office/projection_screen.tscn").instantiate()
+	scr.name = "ProjectionScreen"; R.add_child(scr); own(scr)
+	scr.position = Vector3(8.35, y + 1.85, -11.9); scr.rotation.y = -PI / 2
+	put(R, "lectern", Vector3(7.2, y, -14.5), -PI / 2)
+	for row in 6:
+		var x: float = -2.6 + row * 1.15
+		for zc in [-10.3, -13.5]:
+			put(R, "theatre_row", Vector3(x, y, zc), -PI / 2)
+	var proj := put(R, "projector", Vector3(-3.6, TOP - 0.2, -11.9 - 0.1), PI / 2)
+	proj.name = "Projector"
+	# cone de luz do projetor até à tela (malha em pirâmide, aditiva)
+	var lens := Vector3(-3.6 + 0.216, TOP - 0.2 - 0.46, -11.9 - 0.1 - 0.1)
+	var sw := 2.0; var sh := 1.125
+	var cy: float = y + 1.85
+	var corners := [Vector3(8.33, cy - sh, -11.9 + sw), Vector3(8.33, cy - sh, -11.9 - sw), Vector3(8.33, cy + sh, -11.9 - sw), Vector3(8.33, cy + sh, -11.9 + sw)]
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 4:
+		var a: Vector3 = corners[i]; var b: Vector3 = corners[(i + 1) % 4]
+		st.add_vertex(lens); st.add_vertex(a); st.add_vertex(b)
+	var bmesh := ArrayMesh.new(); st.set_material(M.beam); st.commit(bmesh)
+	var beam := MeshInstance3D.new(); beam.name = "ProjectorBeam"; beam.mesh = bmesh
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	R.add_child(beam); own(beam)
+	put(R, "wall_speaker", Vector3(8.0, y + 2.6, -7.9), PI)
+	put(R, "wall_speaker", Vector3(8.0, y + 2.6, -15.9), 0.0)
+	put(R, "poster_memory_6", Vector3(-5.11, y + 1.6, -13.6), PI / 2)
+	put(R, "plant_small", Vector3(8.0, y, -8.3))
+	# luzes: salas normais e auditório na penumbra
+	for p in [Vector3(-4.3, 0, -3.1), Vector3(4.3, 0, -3.1), Vector3(-6.8, 0, -9.5), Vector3(2.0, 0, -6.9), Vector3(-6.8, 0, -6.9)]:
+		put(R, "ceiling_panel", Vector3(p.x, y + h, p.z))
+	light(R, "MeetingALight", Vector3(-4.3, y + 2.9, -3.1), 1.0, 6.0)
+	light(R, "MeetingBLight", Vector3(4.3, y + 2.9, -3.1), 1.0, 6.0, true)
+	light(R, "CorridorLight", Vector3(-2.0, y + 2.9, -6.9), 0.8, 7.0)
+	light(R, "StairHallLight", Vector3(-6.8, y + 2.9, -9.4), 0.7, 5.0)
+	var tl := OmniLight3D.new(); tl.name = "TheatreDim"; tl.light_color = Color(0.9, 0.75, 0.55); tl.light_energy = 0.25; tl.omni_range = 9.0
+	R.add_child(tl); own(tl); tl.position = Vector3(-1.0, y + 2.9, -11.9)
+
 func _initialize() -> void:
 	rng.seed = 412
-	for k in ["carpet", "ceiling_tiles", "lobby_tiles", "wall", "glass", "metal_grey", "black_plastic"]:
+	for k in ["carpet", "ceiling_tiles", "lobby_tiles", "wall", "glass", "metal_grey", "black_plastic", "bath_wall", "bath_floor", "kitchen_floor", "beam", "metal_light"]:
 		M[k] = load("res://materials/office/%s.tres" % k)
 	var concrete: Material = load("res://materials/wall_concrete.tres")
 	scene = load("res://scenes/main.tscn").instantiate()
@@ -71,20 +344,28 @@ func _initialize() -> void:
 	# referencial local: x ao longo da rua (-8.5..8.5), z = 0 na fachada, interior até z = -16
 	var S := node3(office, "Structure")
 	var H := 3.2
+	FH = 3.4
+	TOP = 3 * FH
 	blk(S, "FloorLobby", Vector3(17, 0.1, 4.5), Vector3(0, -0.085, -2.25), M.lobby_tiles)
 	blk(S, "FloorOffice", Vector3(17, 0.1, 11.5), Vector3(0, -0.085, -10.25), M.carpet)
-	blk(S, "Ceiling", Vector3(17, 0.12, 16), Vector3(0, H, -8), M.ceiling_tiles)
-	blk(S, "Upper", Vector3(17.4, 9.4, 16.2), Vector3(0, H + 0.12, -8.1), concrete)
-	blk(S, "Parapet", Vector3(17.6, 0.35, 16.4), Vector3(0, H + 9.52, -8.1), concrete)
+	for k in [1, 2, 3]:
+		var cy: float = k * FH - 0.2
+		if k < 3:
+			rect(S, "Ceiling%d_A" % k, -5.2, 8.5, 0.0, -16.0, cy, 0.115, M.ceiling_tiles)
+			rect(S, "Ceiling%d_B" % k, -8.5, -5.2, 0.0, -11.4, cy, 0.115, M.ceiling_tiles)
+		else:
+			rect(S, "CeilingTop", -8.5, 8.5, 0.0, -16.0, cy, 0.115, M.ceiling_tiles)
+	blk(S, "Roof", Vector3(17.4, 0.4, 16.2), Vector3(0, TOP - 0.085, -8.1), concrete)
+	blk(S, "Parapet", Vector3(17.6, 0.5, 16.4), Vector3(0, TOP + 0.3, -8.1), concrete)
 	# paredes exteriores (betão por fora, forro pintado por dentro)
-	wall(S, "BackWall", Vector2(-8.6, -16.1), Vector2(8.6, -16.1), 0, H, concrete)
-	wall(S, "SideWallL", Vector2(-8.6, 0), Vector2(-8.6, -16.1), 0, H, concrete)
-	wall(S, "SideWallR", Vector2(8.6, 0), Vector2(8.6, -16.1), 0, H, concrete)
+	wall(S, "BackWall", Vector2(-8.6, -16.1), Vector2(8.6, -16.1), 0, TOP + 0.3, concrete)
+	wall(S, "SideWallL", Vector2(-8.6, 0), Vector2(-8.6, -16.1), 0, TOP + 0.3, concrete)
+	wall(S, "SideWallR", Vector2(8.6, 0), Vector2(8.6, -16.1), 0, TOP + 0.3, concrete)
 	wall(S, "FrontL", Vector2(-8.7, 0.05), Vector2(-3.0, 0.05), 0, H, concrete)
 	wall(S, "FrontR", Vector2(3.0, 0.05), Vector2(8.7, 0.05), 0, H, concrete)
-	wall(S, "LiningBack", Vector2(-8.48, -15.98), Vector2(8.48, -15.98), 0, H, M.wall, 0.04)
-	wall(S, "LiningL", Vector2(-8.48, 0), Vector2(-8.48, -15.98), 0, H, M.wall, 0.04)
-	wall(S, "LiningR", Vector2(8.48, 0), Vector2(8.48, -15.98), 0, H, M.wall, 0.04)
+	wall(S, "LiningBack", Vector2(-8.48, -15.98), Vector2(8.48, -15.98), 0, TOP - 0.2, M.wall, 0.04)
+	wall(S, "LiningL", Vector2(-8.48, 0), Vector2(-8.48, -15.98), 0, TOP - 0.2, M.wall, 0.04)
+	wall(S, "LiningR", Vector2(8.48, 0), Vector2(8.48, -15.98), 0, TOP - 0.2, M.wall, 0.04)
 	wall(S, "LiningFrontL", Vector2(-8.48, -0.07), Vector2(-3.0, -0.07), 0, H, M.wall, 0.04)
 	wall(S, "LiningFrontR", Vector2(3.0, -0.07), Vector2(8.48, -0.07), 0, H, M.wall, 0.04)
 	# montra de vidro com duas portas de vidro ao meio
@@ -93,6 +374,17 @@ func _initialize() -> void:
 	wall(S, "GlassTransom", Vector2(-1.05, 0.05), Vector2(1.05, 0.05), 2.2, H, M.glass, 0.04)
 	for x in [-3.0, -1.05, 1.05, 3.0]:
 		blk(S, "Mullion", Vector3(0.08, H, 0.1), Vector3(x, 0, 0.05), M.metal_grey)
+	for k in [1, 2]:
+		var y0: float = k * FH - 0.2
+		var sill: float = k * FH + (1.3 if k == 1 else 0.9)
+		var head: float = k * FH + 3.0
+		wall(S, "FrontSpandrel%d" % k, Vector2(-8.7, 0.05), Vector2(8.7, 0.05), y0, sill, concrete)
+		wall(S, "FrontGlass%d" % k, Vector2(-8.5, 0.05), Vector2(8.5, 0.05), sill, head, M.glass, 0.04)
+		wall(S, "FrontHead%d" % k, Vector2(-8.7, 0.05), Vector2(8.7, 0.05), head, (k + 1) * FH - 0.2, concrete)
+		wall(S, "LiningSpandrel%d" % k, Vector2(-8.48, -0.07), Vector2(8.48, -0.07), k * FH, sill, M.wall, 0.04)
+		blk(S, "Sill%d" % k, Vector3(16.96, 0.04, 0.3), Vector3(0, sill, -0.12), M.metal_grey)
+		for i in 9:
+			blk(S, "Mullion%d_%d" % [k, i], Vector3(0.08, head - sill, 0.1), Vector3(-8.45 + i * 2.1125, sill, 0.05), M.metal_grey)
 	blk(S, "TransomBar", Vector3(2.1, 0.08, 0.1), Vector3(0, 2.16, 0.05), M.metal_grey)
 	var dl := put(S, "glass_door", Vector3(-1.0, 0, 0.05), -PI / 2); dl.name = "EntranceDoorL"
 	dl.set("open_angle", 90.0); dl.set("prompt_open", "Abrir a porta de vidro"); dl.set("prompt_close", "Fechar a porta de vidro")
@@ -126,9 +418,7 @@ func _initialize() -> void:
 	var sl := OmniLight3D.new(); sl.name = "SignLight"; sl.light_color = Color(0.8, 0.9, 1.0); sl.light_energy = 1.4; sl.omni_range = 5.5
 	F.add_child(sl); own(sl); sl.position = Vector3(0, 3.4, 1.4)
 	var styles := ["res://scenes/props/street/facade_window.tscn", "res://scenes/props/street/facade_window_lit.tscn"]
-	for fl in 3:
-		for x in [-6.6, -3.3, 0.0, 3.3, 6.6]:
-			put(F, styles[1 if rng.randf() < 0.3 else 0], Vector3(x, 4.3 + fl * 3.0 + 0.6, 0.005))
+	rng.randf()
 	for x in [-6.6, -4.6, 4.6, 6.6]:
 		put(F, "res://scenes/props/street/facade_window_lit.tscn", Vector3(x, 0.9, 0.155))
 	var cam: Node3D = load("res://scenes/props/street/security_camera.tscn").instantiate()
@@ -149,6 +439,7 @@ func _initialize() -> void:
 	put(L, "poster_memory_2", Vector3(-8.44, 1.6, -2.4), PI / 2)
 	put(L, "wastebasket", Vector3(5.6, 0, -3.3))
 	var clk: Node3D = put(L, "res://scenes/props/room/wall_clock.tscn", Vector3(0.6, 2.55, -4.41))
+	clk.set("face_texture", load("res://textures/clocks/face_meridian.png")); clk.set("radius", 0.21)
 	clk.name = "LobbyClock"
 
 	# ---------- open space ----------
@@ -156,7 +447,7 @@ func _initialize() -> void:
 	var di := 0
 	for row in 3:
 		for col in 2:
-			var cx := -5.6 + col * 4.6
+			var cx := -3.7 + col * 4.0
 			var cz := -7.0 - row * 3.0
 			var desk := node3(O, "Workstation%d" % di, Vector3(cx, 0, cz), rng.randf_range(-0.02, 0.02))
 			put(desk, "desk", Vector3.ZERO)
@@ -168,22 +459,22 @@ func _initialize() -> void:
 			if rng.randf() < 0.5:
 				put(desk, "wastebasket", Vector3(-0.6, 0, 0.1))
 			di += 1
-	put(O, "server_rack", Vector3(-7.9, 0, -15.3))
-	put(O, "server_rack", Vector3(-7.2, 0, -15.3))
+	put(O, "server_rack", Vector3(-4.6, 0, -15.3))
+	put(O, "server_rack", Vector3(-3.95, 0, -15.3))
 	for i in 3:
-		put(O, "filing_cabinet", Vector3(-4.6 + i * 0.5, 0, -15.6))
+		put(O, "filing_cabinet", Vector3(-3.1 + i * 0.5, 0, -15.6))
 	put(O, "water_cooler", Vector3(-8.15, 0, -5.4), PI / 2)
 	put(O, "whiteboard_0", Vector3(-8.43, 1.55, -8.5), PI / 2)
-	put(O, "whiteboard_1", Vector3(-8.43, 1.55, -12.4), PI / 2)
+	put(O, "whiteboard_1", Vector3(-5.11, 1.55, -13.6), PI / 2)
 	put(O, "whiteboard_2", Vector3(0.0, 1.55, -15.93))
 	put(O, "poster_memory_1", Vector3(-6.0, 1.6, -4.59), PI)
 	put(O, "poster_memory_3", Vector3(-3.4, 1.6, -4.59), PI)
 	put(O, "poster_memory_0", Vector3(2.41, 1.6, -8.6), -PI / 2)
 	put(O, "poster_memory_2", Vector3(2.41, 1.6, -13.6), -PI / 2)
 	put(O, "plant_tall", Vector3(1.9, 0, -15.4))
-	put(O, "plant_tall", Vector3(-8.0, 0, -13.9))
+	put(O, "plant_tall", Vector3(-4.85, 0, -10.9))
 	put(O, "plant_small", Vector3(1.9, 0, -5.1))
-	put(O, "plant_small", Vector3(-2.6, 0, -15.5))
+	put(O, "plant_small", Vector3(-1.4, 0, -15.5))
 
 	# ---------- gabinete do supervisor ----------
 	var G := node3(office, "Supervisor")
@@ -216,6 +507,7 @@ func _initialize() -> void:
 	put(C, "plant_tall", Vector3(7.9, 0, -9.6))
 	put(C, "plant_small", Vector3(3.1, 0, -15.4))
 	var clk2: Node3D = put(C, "res://scenes/props/room/wall_clock.tscn", Vector3(5.5, 2.55, -9.09), PI)
+	clk2.set("face_texture", load("res://textures/clocks/face_meridian.png")); clk2.set("radius", 0.21)
 	clk2.name = "ConferenceClock"
 	var csign := Label3D.new(); csign.name = "DoorSign"; csign.text = "SALA DE REUNIÕES"
 	csign.font_size = 28; csign.pixel_size = 0.002; csign.modulate = Color(0.9, 0.88, 0.8); csign.outline_size = 4
@@ -225,6 +517,8 @@ func _initialize() -> void:
 	var Lt := node3(office, "Lights")
 	for x in [-6.6, -3.6, -0.6]:
 		for z in [-6.0, -9.0, -12.0, -15.0]:
+			if x < -5.2 and z < -11.4:
+				continue
 			put(Lt, "ceiling_panel", Vector3(x, H, z))
 	for p in [Vector3(-5.0, H, -2.2), Vector3(0.5, H, -2.2), Vector3(5.0, H, -2.2), Vector3(5.5, H, -6.8), Vector3(5.5, H, -11.0), Vector3(5.5, H, -14.0)]:
 		put(Lt, "ceiling_panel", p)
@@ -235,6 +529,10 @@ func _initialize() -> void:
 	light(Lt, "OpenLight4", Vector3(-1.0, 2.9, -13.0), 0.9, 6.0)
 	light(Lt, "SupervisorLight", Vector3(5.5, 2.9, -6.8), 0.9, 5.0)
 	light(Lt, "ConferenceLight", Vector3(5.5, 2.9, -12.5), 1.0, 6.0)
+
+	build_stairs(concrete)
+	build_floor1()
+	build_floor2()
 
 	var ps := PackedScene.new(); ps.pack(scene)
 	print("office ", ResourceSaver.save(ps, "res://scenes/main.tscn"))

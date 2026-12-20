@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/slideshow.gd" id="1_slsh"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_0.png" id="2_s0"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_1.png" id="2_s1"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_2.png" id="2_s2"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_3.png" id="2_s3"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_4.png" id="2_s4"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_5.png" id="2_s5"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_6.png" id="2_s6"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_7.png" id="2_s7"]
+[ext_resource type="Texture2D" path="res://textures/slides/slide_8.png" id="2_s8"]
+
+[node name="ProjectionScreen" type="Node3D"]
+script = ExtResource("1_slsh")
+size = Vector2(4, 2.25)
+slides = Array[Texture2D]([ExtResource("2_s0"), ExtResource("2_s1"), ExtResource("2_s2"), ExtResource("2_s3"), ExtResource("2_s4"), ExtResource("2_s5"), ExtResource("2_s6"), ExtResource("2_s7"), ExtResource("2_s8")])

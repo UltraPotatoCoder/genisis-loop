@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/cafe_chair.res" id="1_6ffr4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l1lit"]
+size = Vector3(0.44, 0.9, 0.44)
+
+[node name="CafeChair" type="StaticBody3D" unique_id=878781602]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=292377065]
+mesh = ExtResource("1_6ffr4")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=46810854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_l1lit")

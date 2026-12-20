@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/hand_dryer.res" id="1_d1w0i"]
+
+[node name="HandDryer" type="Node3D" unique_id=548649113]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=319765973]
+mesh = ExtResource("1_d1w0i")

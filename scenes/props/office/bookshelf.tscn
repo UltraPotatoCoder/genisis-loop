@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/bookshelf.res" id="1_flyof"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r00v3"]
+size = Vector3(1.2, 2, 0.36)
+
+[node name="Bookshelf" type="StaticBody3D" unique_id=469259835]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1324713919]
+mesh = ExtResource("1_flyof")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=547260338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_r00v3")

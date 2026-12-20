@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/toilet.res" id="1_ohyq2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32r8n"]
+size = Vector3(0.42, 0.8, 0.55)
+
+[node name="Toilet" type="StaticBody3D" unique_id=867899586]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2096604672]
+mesh = ExtResource("1_ohyq2")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1507833564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_32r8n")

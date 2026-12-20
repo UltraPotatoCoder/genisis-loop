@@ -25,6 +25,10 @@ extends StaticBody3D
 	set(v):
 		landing_length = v
 		_queue()
+@export var plant_pots := true: ## vasos pequenos em alguns patamares
+	set(v):
+		plant_pots = v
+		_queue()
 @export var material: Material:
 	set(v):
 		material = v
@@ -144,6 +148,12 @@ func _build() -> void:
 				var px: float = xs + (xe - xs) * t
 				_box(st, Vector3(0.03, 0.95, 0.03), Transform3D(Basis(), Vector3(px, y0 + t * H + 0.475, rz)))
 	# --- patamares: um por piso, do lado onde o lanço chega e o seguinte parte
+	var pots := SurfaceTool.new(); pots.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var leaves := SurfaceTool.new(); leaves.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var flowers := SurfaceTool.new(); flowers.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n_pots := 0
+	var prng := RandomNumberGenerator.new()
+	prng.seed = hash(Vector3i((position * 10.0).round())) + 412
 	for j in range(1, levels + 1):
 		var ly := j * H
 		var right := (j - 1) % 2 == 0
@@ -163,6 +173,13 @@ func _build() -> void:
 			var free_inner := j % 2 == 0
 			var za := 0.0 if free_inner else lw
 			_railing(st, Vector3(ix, ly, za + e), Vector3(ix, ly, za + lw - e))
+		# vasos encostados ao canto de fora do patamar (fora do caminho dos lanços)
+		if plant_pots:
+			var sgn := -1.0 if right else 1.0
+			for spot in [Vector3(outer_x + sgn * 0.22, ly, depth - 0.2), Vector3(outer_x + sgn * 0.22, ly, 0.22), Vector3(outer_x + sgn * 0.52, ly, depth - 0.18)]:
+				if prng.randf() < 0.42:
+					_pot(pots, leaves, flowers, spot, prng)
+					n_pots += 1
 		# mãos-francesas: duas escoras da parede até à frente do patamar
 		for bx in [x0 + 0.12, x1 - 0.12]:
 			_beam(st, Vector3(bx, ly - 0.06, 0.0), Vector3(bx, ly - 0.06, depth - 0.03), 0.05, 0.05)
@@ -173,6 +190,47 @@ func _build() -> void:
 	mi.mesh = st.commit()
 	mi.set_meta("_generated", true)
 	add_child(mi, false, Node.INTERNAL_MODE_FRONT)
+	if n_pots > 0:
+		_add_mesh(pots, _pot_mat())
+		_add_mesh(leaves, load("res://materials/office/leaves.tres"))
+		_add_mesh(flowers, _flower_mat())
 	for c in get_children(true):
 		if c is CollisionShape3D:
 			c.set_meta("_generated", true)
+
+func _add_mesh(st: SurfaceTool, m: Material) -> void:
+	st.set_material(m)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.set_meta("_generated", true)
+	add_child(mi, false, Node.INTERNAL_MODE_FRONT)
+
+static var _pm: StandardMaterial3D
+static var _fm: StandardMaterial3D
+static func _pot_mat() -> StandardMaterial3D:
+	if _pm == null:
+		_pm = StandardMaterial3D.new(); _pm.albedo_color = Color(0.55, 0.27, 0.16); _pm.roughness = 0.9
+	return _pm
+static func _flower_mat() -> StandardMaterial3D:
+	if _fm == null:
+		_fm = StandardMaterial3D.new(); _fm.albedo_color = Color(0.75, 0.1, 0.12); _fm.roughness = 0.7
+	return _fm
+
+## vaso de barro com folhas (quadrados cruzados) e às vezes flores vermelhas
+func _pot(pots: SurfaceTool, leaves: SurfaceTool, flowers: SurfaceTool, p: Vector3, r: RandomNumberGenerator) -> void:
+	var h := r.randf_range(0.16, 0.26)
+	var rad := r.randf_range(0.09, 0.14)
+	var cm := CylinderMesh.new(); cm.top_radius = rad; cm.bottom_radius = rad * 0.75; cm.height = h
+	cm.radial_segments = 8; cm.rings = 1
+	pots.append_from(cm, 0, Transform3D(Basis(), p + Vector3(0, h / 2.0, 0)))
+	var lh := r.randf_range(0.22, 0.42)
+	var lw := rad * 2.4
+	for a in 3:
+		var b := Basis(Vector3.UP, a * PI / 3.0 + r.randf() * 0.5)
+		var qm := QuadMesh.new(); qm.size = Vector2(lw, lh)
+		leaves.append_from(qm, 0, Transform3D(b, p + Vector3(0, h + lh / 2.0 - 0.03, 0)))
+	if r.randf() < 0.45:
+		for k in 4:
+			var bm := BoxMesh.new(); bm.size = Vector3.ONE * 0.04
+			var o := Vector3(r.randf_range(-rad, rad), h + lh * r.randf_range(0.6, 0.95), r.randf_range(-rad, rad))
+			flowers.append_from(bm, 0, Transform3D(Basis(), p + o))

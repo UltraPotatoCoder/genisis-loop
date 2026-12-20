@@ -9,6 +9,10 @@ extends Node
 @export var radio_path: NodePath
 @export var rain_path: NodePath
 @export var loop_only_nodes: Array[NodePath] = []
+## Hora do jogo: o dia começa às 06:47:00 e cada segundo real vale time_scale segundos.
+@export var start_hour := 6
+@export var start_minute := 47
+@export var time_scale := 12.0
 
 const REPORT := [
 	"Rádio: São 06:47. Bom dia, Vesper.",
@@ -26,6 +30,10 @@ var _resetting := false
 @onready var rain: AudioStreamPlayer = get_node(rain_path)
 @onready var fade: ColorRect = $Overlay/Fade
 @onready var clock: Label = $Overlay/Clock
+
+## Segundos desde a meia-noite na hora do jogo (usado por todos os relógios).
+func game_seconds() -> float:
+	return fmod(start_hour * 3600.0 + start_minute * 60.0 + _time * time_scale, 86400.0)
 
 func _ready() -> void:
 	add_to_group("loop_manager")

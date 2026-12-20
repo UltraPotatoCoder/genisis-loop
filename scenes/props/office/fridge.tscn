@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/fridge.res" id="1_1yeyx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u06u5"]
+size = Vector3(0.72, 1.82, 0.7)
+
+[node name="Fridge" type="StaticBody3D" unique_id=1682337067]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=704044575]
+mesh = ExtResource("1_1yeyx")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1521772492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+shape = SubResource("BoxShape3D_u06u5")

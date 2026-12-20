@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/coffee_table.res" id="1_q36jy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjnds"]
+size = Vector3(1.1, 0.45, 0.6)
+
+[node name="CoffeeTable" type="StaticBody3D" unique_id=1091810868]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2099577646]
+mesh = ExtResource("1_q36jy")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=2125561333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("BoxShape3D_jjnds")

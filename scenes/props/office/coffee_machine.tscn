@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/coffee_machine.res" id="1_u7vyd"]
+
+[node name="CoffeeMachine" type="Node3D" unique_id=1357704016]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=208819256]
+mesh = ExtResource("1_u7vyd")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/rug.res" id="1_bn664"]
+
+[node name="Rug" type="Node3D" unique_id=1705155917]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=651078995]
+mesh = ExtResource("1_bn664")
