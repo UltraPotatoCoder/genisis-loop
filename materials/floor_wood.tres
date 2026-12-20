@@ -1,9 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://textures/wood_floor.png" id="1_oqioy"]
+[ext_resource type="Texture2D" path="res://textures/wood_floor_070/wood_floor_070_color.png" id="1_8nggj"]
+[ext_resource type="Texture2D" path="res://textures/wood_floor_070/wood_floor_070_roughness.png" id="2_v4u7c"]
 
 [resource]
-albedo_texture = ExtResource("1_oqioy")
-roughness = 0.85
-uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_texture = ExtResource("1_8nggj")
+roughness_texture = ExtResource("2_v4u7c")
+uv1_scale = Vector3(0.42, 0.42, 0.42)
 uv1_triplanar = true

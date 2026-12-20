@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/street/street_lamp.tscn" id="6_pibwh"]
 [ext_resource type="Material" path="res://materials/floor_wood.tres" id="7_c6pm6"]
 [ext_resource type="Material" path="res://materials/ceiling_plaster.tres" id="8_5he1u"]
-[ext_resource type="Material" path="res://materials/wall_wallpaper_green.tres" id="9_5poiv"]
+[ext_resource type="Material" path="res://materials/wall_wood_peeling_paint.tres" id="9_5poiv"]
 [ext_resource type="Material" path="res://materials/wood_dark.tres" id="10_2cjbq"]
 [ext_resource type="Material" path="res://materials/wood_door.tres" id="11_chjal"]
 [ext_resource type="Material" path="res://materials/window_glass.tres" id="12_cjqg0"]
@@ -245,7 +245,7 @@ shadow_enabled = true
 [node name="Structure" type="Node3D" parent="Level/Apartment" unique_id=1979410940]
 
 [node name="Floor" type="StaticBody3D" parent="Level/Apartment/Structure" unique_id=2087357983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 0.1, 5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 0.11, 5.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Apartment/Structure/Floor" unique_id=983257318]
 mesh = SubResource("BoxMesh_akjxb")

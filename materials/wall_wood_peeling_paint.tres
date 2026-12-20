@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/wood_peeling_paint/wood_peeling_paint_color.png" id="1_8v5m7"]
+
+[resource]
+albedo_texture = ExtResource("1_8v5m7")
+roughness = 0.9
+uv1_scale = Vector3(0.67, 0.67, 0.67)
+uv1_triplanar = true
