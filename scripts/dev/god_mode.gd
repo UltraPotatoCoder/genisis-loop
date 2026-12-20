@@ -735,8 +735,7 @@ func _build_ui() -> void:
 	var fov := HSlider.new(); fov.min_value = 40; fov.max_value = 110; fov.value = 70
 	fov.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fov.value_changed.connect(func(v: float) -> void:
-		var c := _cam()
-		if c: c.fov = v)
+		if _find_player(): _player.set("base_fov", v))
 	r.add_child(fov)
 	r = _row(w)
 	_label(r, "Velocidade a andar")

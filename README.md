@@ -10,6 +10,10 @@ Terror psicológico em primeira pessoa, feito em Godot 4.8. Este repositório co
 ## Controlos
 - **WASD**: andar · **Shift**: correr · **Rato**: olhar
 - **E**: interagir · **Esc**: soltar o rato (clica para voltar) · **F11**: alterna entre ecrã inteiro e janela
+- **Clique na roda do rato (manter)**: zoom x2
+- **Comando** (Xbox, 8BitDo, etc.): stick esquerdo anda · stick direito olha · **A** interage · **B** fecha · **L3/LB** corre · **LT** zoom
+
+O jogo abre no menu inicial (`scenes/menu/main_menu.tscn`): Começar ou Sair.
 
 ### God mode (só ao testar a partir do editor / builds de debug)
 - **F1** painel (tempo, teleporte, notas, mundo) · **F2** voar · **F3** parar o tempo · **F4** info no ecrã

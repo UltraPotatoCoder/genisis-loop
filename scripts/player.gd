@@ -1,5 +1,7 @@
 extends CharacterBody3D
 ## Controlo em primeira pessoa: WASD, rato, Shift para correr, E para interagir.
+## Clique na roda do rato (ou gatilho esquerdo) mantido = zoom. Também funciona com comando
+## (Xbox, 8BitDo e outros): stick esquerdo anda, stick direito olha, A interage, L3/LB corre.
 
 @export var walk_speed := 2.6
 @export var sprint_speed := 4.2
@@ -12,6 +14,11 @@ extends CharacterBody3D
 @export var sway_roll_deg := 0.7
 @export var sway_pitch_deg := 0.35
 @export var footstep_db := -9.0
+## Ampliação enquanto se mantém o zoom carregado (2 = duas vezes mais perto).
+@export var zoom_factor := 2.0
+## Velocidade de olhar com o stick direito (radianos por segundo no máximo).
+@export var stick_look_speed := 2.6
+@export var invert_stick_y := false
 
 const STEP_SURFACES := ["pavement", "road", "wood", "carpet", "metal"]
 ## Ganho extra por superfície (dB) e variação de tom: a alcatifa é mais abafada.
@@ -29,6 +36,9 @@ var _walk_amount := 0.0
 var _strafe := 0.0
 var _steps: AudioStreamPlayer
 var _rng := RandomNumberGenerator.new()
+## Campo de visão sem zoom (o god mode muda este valor).
+var base_fov := 70.0
+var _zoom := 0.0 # 0 = normal, 1 = zoom completo
 @onready var body: Node3D = get_node_or_null("Body")
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -42,6 +52,7 @@ func _ready() -> void:
 	add_to_group("player")
 	floor_snap_length = max_step_height
 	_head_height = head.position.y
+	base_fov = camera.fov
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	reading_panel.visible = false
 	message_label.text = ""
@@ -65,9 +76,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			reading_panel.visible = false
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
+		_look(event.relative * mouse_sensitivity * _look_scale())
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -75,7 +84,30 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		_try_interact()
 
+## Com zoom a câmara roda mais devagar, para a mira não ficar nervosa.
+func _look_scale() -> float:
+	return tan(deg_to_rad(camera.fov) * 0.5) / tan(deg_to_rad(base_fov) * 0.5)
+
+func _look(rel: Vector2) -> void:
+	rotate_y(-rel.x)
+	head.rotate_x(-rel.y)
+	head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
+
 func _process(delta: float) -> void:
+	# stick direito do comando
+	if not _reading:
+		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		if stick.length() > 0.0:
+			stick = stick * pow(stick.length(), 0.8) # curva suave: precisão perto do centro
+			if invert_stick_y:
+				stick.y = -stick.y
+			_look(stick * stick_look_speed * delta * _look_scale())
+	# zoom enquanto o botão estiver carregado
+	var want := 1.0 if Input.is_action_pressed("zoom") and not _reading else 0.0
+	_zoom = move_toward(_zoom, want, delta * 7.0)
+	var z := _zoom * _zoom * (3.0 - 2.0 * _zoom)
+	var zoom_fov := rad_to_deg(2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) / zoom_factor))
+	camera.fov = lerpf(base_fov, zoom_fov, z)
 	head.position.y = move_toward(head.position.y, _head_height, delta * 2.5)
 	var target := _current_target()
 	prompt_label.text = "[E] " + target.prompt if target and not _reading else ""
