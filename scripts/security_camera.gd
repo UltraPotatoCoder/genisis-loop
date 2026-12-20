@@ -5,7 +5,7 @@ extends Node3D
 @export var track_range := 14.0
 @export var max_yaw_deg := 80.0
 @export var turn_speed := 3.0
-@export var idle_pitch_deg := -20.0
+@export var idle_pitch_deg := 25.0 ## positivo = inclinada para baixo
 
 @onready var pan: Node3D = $Pan
 @onready var tilt: Node3D = $Pan/Tilt
@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 			if absf(y) < deg_to_rad(max_yaw_deg):
 				tracking = true
 				yaw = y
-				pitch = atan2(d.y, Vector2(d.x, d.z).length())
+				pitch = -atan2(d.y, Vector2(d.x, d.z).length())
 	var t := clampf(delta * turn_speed, 0.0, 1.0)
 	pan.rotation.y = lerp_angle(pan.rotation.y, yaw, t)
 	tilt.rotation.x = lerp_angle(tilt.rotation.x, pitch, t)
