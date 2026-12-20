@@ -16,7 +16,7 @@ extends AnimatableBody3D
 @export var player_path: NodePath
 @export var headlights := true
 ## Volume do motor (dB). O som é um loop baixo de motor e pneus no molhado.
-@export var engine_db := -16.0
+@export var engine_db := -7.0
 const ENGINE := preload("res://audio/car/car_engine_loop.wav")
 
 static var all_cars: Array = []
@@ -139,8 +139,8 @@ func _build() -> void:
 	_engine = AudioStreamPlayer3D.new()
 	_engine.stream = ENGINE
 	_engine.volume_db = engine_db
-	_engine.unit_size = 4.0
-	_engine.max_distance = 35.0
+	_engine.unit_size = 6.0
+	_engine.max_distance = 50.0
 	_engine.attenuation_filter_cutoff_hz = 2500.0
 	_engine.position = Vector3(0, 0.5, -_len * 0.3)
 	_engine.bus = &"Efeitos"

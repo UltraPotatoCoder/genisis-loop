@@ -70,7 +70,8 @@ func _initialize() -> void:
 	if scene.has_node("WindSound"): scene.get_node("WindSound").free()
 	collect_doors(scene)
 	doors.append([Vector3(7.0, 0.15, 11.5), 2.2]) # entrada do escritório
-	doors.append([Vector3(-7.0, 0.15, 5.5), 1.2]) # entrada do prédio do Eli
+	doors.append([Vector3(-7.0, 0.15, 7.9), 1.3]) # porta do prédio do Eli (Level/Apartment/Structure/Door)
+	doors.append([Vector3(-7.0, 0.15, 4.2), 1.0]) # janela do quarto do Eli
 	for l in street.get_node("StreetLamps").get_children():
 		taken.append([gpos(l), 0.3])
 	print("extra doors ", doors.size())

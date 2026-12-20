@@ -81,7 +81,7 @@
   - Os passeios ficam em |x| de 4 a 7, com y = 0.15. As fachadas estão em |x| = 7.
 - **Ruas transversais:**
   - Ficam centradas em z = ±42 (de 38 a 46) e vão de x = -64 a 64.
-  - Os carros circulam pela direita: as faixas da avenida estão em x = ±2 e as das transversais em z = ±40 e ±44. São 5 carros (definidos em `tools/world_extra.gd`), cada um com um som de motor em loop (`audio/car/car_engine_loop.wav`).
+  - Os carros circulam pela direita: as faixas da avenida estão em x = ±2 e as das transversais em z = ±40 e ±44. São 5 carros (definidos em `tools/world_extra.gd`), cada um com um som de motor em loop (`audio/car/car_engine_loop.wav`, `engine_db` -7 dB, ouve-se até 50 m).
 - **Escritório da Meridian (`MeridianOffice`):**
   - Está em (7, 0.15, 11.5), com rotação y = -90°. O mundo corresponde a (7 - z_local, 0.15 + y_local, 11.5 + x_local).
   - Tem 3 pisos de 3.4 m.
@@ -89,6 +89,7 @@
   - **1.º andar:** lounge, copa ("COPA") e WCs.
   - **2.º andar:** salas 2A e 2B e o auditório.
   - A escada fica em x local ∈ [-8.5, -5.2] e z local ∈ [-11.4, -16].
+- **Prédio do Eli:** a porta da rua está em (-7.1, 0.15, 7.98) (`Level/Apartment/Structure/Door`) e a janela do quarto em z = 4.2. O `world_extra.gd` reserva as duas para nenhum mupi, árvore ou paragem ficar à frente.
 - **Cadeiras:** quem se senta olha para -Z local e o encosto fica em +Z. Com yaw θ, a cadeira fica virada para (-sin θ, -cos θ).
 
 ## Registo de alterações
@@ -147,6 +148,9 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Há menos carros: passam de 12 para 5.
   - Os carros têm um som de motor suave, que sobe de tom com a velocidade e vai para o bus Efeitos.
   - O nevoeiro está a 10%. Agora vêem-se mais longe as pontas das ruas.
+- `PENDENTE`:
+  - O som dos motores está mais alto (-7 dB em vez de -16 dB) e ouve-se de mais longe.
+  - O mupi que estava à frente da porta do prédio do Eli passou para a esquina, longe da porta e da janela do quarto.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
