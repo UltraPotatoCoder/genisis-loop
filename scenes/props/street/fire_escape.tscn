@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fire_escape.gd" id="1_pvirh"]
+[ext_resource type="Material" path="res://materials/metal_dark.tres" id="2_7v4n2"]
+
+[node name="FireEscape" type="StaticBody3D" unique_id=961431394]
+script = ExtResource("1_pvirh")
+material = ExtResource("2_7v4n2")

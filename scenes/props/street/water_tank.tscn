@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/water_tank_mesh.res" id="1_rqtbk"]
+
+[node name="WaterTank" type="Node3D" unique_id=580907206]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2034534872]
+mesh = ExtResource("1_rqtbk")

@@ -22,6 +22,7 @@ var _message_time := 0.0
 @onready var reading_text: Label = $HUD/Reading/Text
 
 func _ready() -> void:
+	add_to_group("player")
 	floor_snap_length = max_step_height
 	_head_height = head.position.y
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

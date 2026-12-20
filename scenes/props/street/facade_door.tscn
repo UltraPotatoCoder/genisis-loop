@@ -2,7 +2,7 @@
 
 [ext_resource type="ArrayMesh" path="res://scenes/props/street/facade_door_mesh.res" id="1_8uo3c"]
 
-[node name="FacadeDoor" type="Node3D" unique_id=1587143892]
+[node name="FacadeDoor" type="Node3D" unique_id=1949803186]
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1934958660]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=860998311]
 mesh = ExtResource("1_8uo3c")

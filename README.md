@@ -20,7 +20,8 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - `characters/looks/`: o visual de cada personagem (roupa, cabelo, cara), um ficheiro `.tres` por look
 - `scenes/props/furniture/`: cama, mesa de cabeceira com despertador, secretária, rádio, cadeira, roupeiro, candeeiros, tapete
 - `scenes/props/room/`: props do quarto do Eli (TV CRT, móvel, consola, comandos, guitarra, amplificador, posters, relógio, livros, lata, roupeiro, porta), feitos a partir do pack `models/room_props/`
-- `scenes/props/street/`: candeeiro de rua, janelas e portas de fachada (`facade_window`, `facade_window_lit`, `facade_door`) e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
+- `scenes/props/street/`: candeeiro de rua, janelas (normal, alta, larga; escura e acesa), porta, garagem, montra de loja (`shop_front`), letreiro de néon (`neon_sign`, muda `text`, `color`, `flicker`), câmara de vigilância (`security_camera`, segue o Eli quando se aproxima), escada de incêndio (`fire_escape`, muda `levels`), contentor, depósito de água e `block.tscn`
+- Cada prédio tem um nó `Decor` com as peças da fachada; as lojas têm `Decor/Shop/Interior` vazio para pores o recheio, o bloco usado para prédios, estradas e quarteirões
 - `scenes/props/interactive/`: nota legível e o pombo
 - `scenes/fx/ps2_filter.tscn`: o filtro PS2 amarelado (põe numa cena qualquer para ter o mesmo look)
 - `models/`: modelos importados (`.glb`); `models/room_props/meshes/` tem a malha de cada prop já à escala

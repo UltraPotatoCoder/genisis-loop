@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/facade_window_wide_mesh.res" id="1_r705h"]
+
+[node name="FacadeWindowWide" type="Node3D" unique_id=1576307265]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2062701506]
+mesh = ExtResource("1_r705h")

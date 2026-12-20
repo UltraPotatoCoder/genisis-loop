@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/dumpster_mesh.res" id="1_ose2a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hfc4b"]
+size = Vector3(1.86, 1.2, 1.16)
+
+[node name="Dumpster" type="StaticBody3D" unique_id=1021942595]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1579798905]
+mesh = ExtResource("1_ose2a")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=59096910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_hfc4b")

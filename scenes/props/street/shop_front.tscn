@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/props/street/shop_front_mesh.res" id="1_2irtu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dt0qh"]
+size = Vector3(1.85, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5nf1g"]
+size = Vector3(1.85, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq8up"]
+size = Vector3(1.5, 0.8, 0.2)
+
+[node name="ShopFront" type="StaticBody3D" unique_id=744165319]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=886526870]
+mesh = ExtResource("1_2irtu")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1296280235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.575, 1.5, 0)
+shape = SubResource("BoxShape3D_dt0qh")
+
+[node name="Shape1" type="CollisionShape3D" parent="." unique_id=1240634352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.575, 1.5, 0)
+shape = SubResource("BoxShape3D_5nf1g")
+
+[node name="Shape2" type="CollisionShape3D" parent="." unique_id=1403129718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_jq8up")

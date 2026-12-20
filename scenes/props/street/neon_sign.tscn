@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/neon_sign.gd" id="1_x7l8a"]
+[ext_resource type="Material" path="res://materials/sign_board.tres" id="2_fgifs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlwtd"]
+material = ExtResource("2_fgifs")
+size = Vector3(3.2, 0.7, 0.08)
+
+[node name="NeonSign" type="Node3D" unique_id=1432535414]
+script = ExtResource("1_x7l8a")
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=623712772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.04)
+mesh = SubResource("BoxMesh_tlwtd")
+
+[node name="Text" type="Label3D" parent="." unique_id=952935799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.09)
+pixel_size = 0.004
+double_sided = false
+text = "CAFÉ"
+font_size = 96
+outline_size = 24
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=476707512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.6)
+light_energy = 1.2
+omni_range = 4.5
