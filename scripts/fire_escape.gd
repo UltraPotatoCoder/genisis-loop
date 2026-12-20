@@ -56,61 +56,97 @@ func _shape(size: Vector3, xf: Transform3D) -> void:
 	cs.shape = bs; cs.transform = xf
 	add_child(cs, false, Node.INTERNAL_MODE_FRONT)
 
+func _beam(st: SurfaceTool, a: Vector3, b: Vector3, w: float, h: float) -> void:
+	# viga de a até b (secção w × h, w sempre na horizontal)
+	var d := b - a
+	var up := Vector3.UP if absf(d.normalized().y) < 0.99 else Vector3.RIGHT
+	var basis := Basis.looking_at(d, up)
+	_box(st, Vector3(w, h, d.length()), Transform3D(basis, (a + b) / 2.0))
+
+func _railing(st: SurfaceTool, a: Vector3, b: Vector3) -> void:
+	# grade horizontal de a até b (a e b ao nível do chão do patamar):
+	# corrimão, barra do meio, balaústres e uma parede de colisão invisível
+	var len := a.distance_to(b)
+	for ry in [1.0, 0.5]:
+		_beam(st, a + Vector3(0, ry, 0), b + Vector3(0, ry, 0), 0.04, 0.04)
+	var n := maxi(1, int(round(len / 0.3)))
+	for i in n + 1:
+		var p := a.lerp(b, float(i) / n)
+		_box(st, Vector3(0.025, 1.0, 0.025), Transform3D(Basis(), p + Vector3(0, 0.5, 0)))
+	var d := b - a
+	var size := Vector3(absf(d.x) + 0.04, 1.1, absf(d.z) + 0.04)
+	_shape(size, Transform3D(Basis(), (a + b) / 2.0 + Vector3(0, 0.55, 0)))
+
 func _build() -> void:
 	_pending = false
 	for c in get_children(true):
 		if c.has_meta("_generated"):
 			remove_child(c); c.queue_free()
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var depth := lane_width * 2.0
+	var lw := lane_width
+	var depth := lw * 2.0
+	var Lg := landing_length
 	var L := run_length
 	var H := floor_height
-	var total := landing_length * 2.0 + L
+	var total := Lg * 2.0 + L
 	var slope := atan2(H, L)
 	var flight_len := sqrt(L * L + H * H)
 	var steps := int(H / 0.2)
+	var e := 0.02 # folga das grades para dentro das arestas
+	# --- lanços: o lanço k vai do piso k ao piso k+1
+	# k par: faixa junto à parede, sobe para +x; k ímpar: faixa de fora, sobe para -x
 	for k in levels:
 		var y0 := k * H
-		var inner := k % 2 == 0
-		var z := lane_width * (0.5 if inner else 1.5)
-		var up_x := inner # par: sobe para +x; ímpar: sobe para -x
-		# rampa de colisão (invisível no desenho: os degraus estão por cima)
-		var mid := Vector3(landing_length + L / 2.0, y0 + H / 2.0, z)
+		var up_x := k % 2 == 0
+		var z := lw * (0.5 if up_x else 1.5)
+		var xs := Lg if up_x else Lg + L # base do lanço
+		var xe := Lg + L if up_x else Lg # topo do lanço
+		# rampa de colisão (os degraus desenhados ficam por cima)
+		var mid := Vector3(Lg + L / 2.0, y0 + H / 2.0, z)
 		var rot := Basis(Vector3(0, 0, 1), slope if up_x else -slope)
-		var cs := CollisionShape3D.new(); var bs := BoxShape3D.new()
-		bs.size = Vector3(flight_len, 0.06, lane_width - 0.05); cs.shape = bs
-		cs.transform = Transform3D(rot, mid - rot.y * 0.04)
-		cs.set_meta("_generated", true)
-		add_child(cs, false, Node.INTERNAL_MODE_FRONT)
-		# longarinas e degraus
+		_shape(Vector3(flight_len, 0.06, lw - 0.05), Transform3D(rot, mid - rot.y * 0.04))
+		# longarinas
 		for side in [-1, 1]:
-			_box(st, Vector3(flight_len, 0.16, 0.04), Transform3D(rot, mid + Vector3(0, 0, side * (lane_width / 2.0 - 0.03))))
+			var sz: float = z + side * (lw / 2.0 - 0.03)
+			_beam(st, Vector3(xs, y0 - 0.08, sz), Vector3(xe, y0 + H - 0.08, sz), 0.04, 0.16)
+		# degraus
 		for i in steps:
 			var t := (i + 0.5) / steps
-			var sx := landing_length + (t if up_x else 1.0 - t) * L
-			_box(st, Vector3(L / steps + 0.04, 0.035, lane_width - 0.08), Transform3D(Basis(), Vector3(sx, y0 + t * H, z)))
-		# corrimão do lado de fora da faixa
-		_box(st, Vector3(flight_len, 0.035, 0.035), Transform3D(rot, mid + rot.y * 0.9 + Vector3(0, 0, lane_width / 2.0 - 0.03)))
-		# patamares nos dois lados, em cada piso acima do chão
-		var ly := y0 + H
-		for lx in [landing_length / 2.0, total - landing_length / 2.0]:
-			_box(st, Vector3(landing_length, 0.06, depth), Transform3D(Basis(), Vector3(lx, ly - 0.03, depth / 2.0)), true)
-			# grades dos patamares: colisão invisível + corrimão e balaústres
-			_shape(Vector3(landing_length, 1.0, 0.04), Transform3D(Basis(), Vector3(lx, ly + 0.5, depth - 0.02)))
-			var endx: float = lx - landing_length / 2.0 if lx < total / 2.0 else lx + landing_length / 2.0
-			_shape(Vector3(0.04, 1.0, depth), Transform3D(Basis(), Vector3(endx, ly + 0.5, depth / 2.0)))
-			for ry in [0.95, 0.5]:
-				_box(st, Vector3(landing_length, 0.035, 0.035), Transform3D(Basis(), Vector3(lx, ly + ry, depth - 0.02)))
-				_box(st, Vector3(0.035, 0.035, depth), Transform3D(Basis(), Vector3(endx, ly + ry, depth / 2.0)))
-			var nb := int(landing_length / 0.3)
-			for bi in nb + 1:
-				_box(st, Vector3(0.025, 0.95, 0.025), Transform3D(Basis(), Vector3(lx - landing_length / 2.0 + bi * landing_length / nb, ly + 0.47, depth - 0.02)))
-			var nz := int(depth / 0.3)
-			for bi in nz + 1:
-				_box(st, Vector3(0.025, 0.95, 0.025), Transform3D(Basis(), Vector3(endx, ly + 0.47, bi * depth / nz)))
-		# suportes à parede
-		_box(st, Vector3(0.06, 0.06, depth), Transform3D(Basis(Vector3(1, 0, 0), 0.6), Vector3(landing_length / 2.0, ly - 0.45, depth / 2.0)))
-		_box(st, Vector3(0.06, 0.06, depth), Transform3D(Basis(Vector3(1, 0, 0), 0.6), Vector3(total - landing_length / 2.0, ly - 0.45, depth / 2.0)))
+			var sx := xs + (xe - xs) * t
+			_box(st, Vector3(L / steps + 0.02, 0.035, lw - 0.08), Transform3D(Basis(), Vector3(sx, y0 + t * H - 0.02, z)))
+		# corrimãos: dos dois lados, menos do lado da parede
+		var rails := [z + lw / 2.0 - 0.03]
+		if not up_x:
+			rails.append(z - lw / 2.0 + 0.03)
+		for rz in rails:
+			_beam(st, Vector3(xs, y0 + 0.95, rz), Vector3(xe, y0 + H + 0.95, rz), 0.04, 0.04)
+			for t in [0.0, 0.5, 1.0]:
+				var px: float = xs + (xe - xs) * t
+				_box(st, Vector3(0.03, 0.95, 0.03), Transform3D(Basis(), Vector3(px, y0 + t * H + 0.475, rz)))
+	# --- patamares: um por piso, do lado onde o lanço chega e o seguinte parte
+	for j in range(1, levels + 1):
+		var ly := j * H
+		var right := (j - 1) % 2 == 0
+		var x0 := total - Lg if right else 0.0 # aresta do patamar
+		var x1 := total if right else Lg
+		var inner_x := x0 if right else x1 # aresta virada para os lanços
+		var outer_x := x1 if right else x0
+		var cx := (x0 + x1) / 2.0
+		_box(st, Vector3(Lg, 0.06, depth), Transform3D(Basis(), Vector3(cx, ly - 0.03, depth / 2.0)), true)
+		# grades: frente e topo exterior; no último piso também a faixa sem lanço
+		var ox := outer_x + (e if not right else -e)
+		_railing(st, Vector3(x0 + e, ly, depth - e), Vector3(x1 - e, ly, depth - e))
+		_railing(st, Vector3(ox, ly, e), Vector3(ox, ly, depth - e))
+		if j == levels:
+			var ix := inner_x + (e if not right else -e) * -1.0
+			# faixa que não tem lanço a subir: a de dentro se j for ímpar, a de fora se par
+			var free_inner := j % 2 == 0
+			var za := 0.0 if free_inner else lw
+			_railing(st, Vector3(ix, ly, za + e), Vector3(ix, ly, za + lw - e))
+		# mãos-francesas: duas escoras da parede até à frente do patamar
+		for bx in [x0 + 0.12, x1 - 0.12]:
+			_beam(st, Vector3(bx, ly - 0.06, 0.0), Vector3(bx, ly - 0.06, depth - 0.03), 0.05, 0.05)
+			_beam(st, Vector3(bx, ly - 0.95, 0.0), Vector3(bx, ly - 0.08, depth - 0.08), 0.05, 0.05)
 	if material:
 		st.set_material(material)
 	var mi := MeshInstance3D.new()
