@@ -148,7 +148,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Há menos carros: passam de 12 para 5.
   - Os carros têm um som de motor suave, que sobe de tom com a velocidade e vai para o bus Efeitos.
   - O nevoeiro está a 10%. Agora vêem-se mais longe as pontas das ruas.
-- `PENDENTE`:
+- `18e951b`:
   - O som dos motores está mais alto (-7 dB em vez de -16 dB) e ouve-se de mais longe.
   - O mupi que estava à frente da porta do prédio do Eli passou para a esquina, longe da porta e da janela do quarto.
 
