@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.import.tmp
+export/
+builds/
+*.translation
+
+# Ferramentas e instaladores (grandes demais para o Git)
+*.exe
+*.msi
+*.zip
+Planning and Brainstorm/Godot_*/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
