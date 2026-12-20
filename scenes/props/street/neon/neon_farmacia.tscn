@@ -34,13 +34,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.7)
 light_energy = 1.3
 
 [node name="PharmacyCross" type="Node3D" parent="." unique_id=1797917291]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.55, -0.16)
 
 [node name="Mesh" type="MeshInstance3D" parent="PharmacyCross" unique_id=175756985]
 mesh = ExtResource("4_ik60v")
 
 [node name="Glow" type="OmniLight3D" parent="PharmacyCross" unique_id=1898679199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47, 0.88)
 light_color = Color(0.25, 1, 0.45, 1)
 light_volumetric_fog_energy = 1.2
 omni_range = 4.0
