@@ -15,3 +15,6 @@ Planning and Brainstorm/Godot_*/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Downloads originais de texturas (as versões usadas no jogo ficam em textures/<nome>/)
+textures/new/

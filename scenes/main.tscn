@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://materials/street_asphalt_wet.tres" id="2_dgi5k"]
 [ext_resource type="Material" path="res://materials/street_pavement.tres" id="3_j8jky"]
 [ext_resource type="Material" path="res://materials/wall_brick.tres" id="4_kmb1v"]
+[ext_resource type="Material" path="res://materials/wall_facade_022b.tres" id="5_dgi5k"]
 [ext_resource type="Material" path="res://materials/wall_concrete.tres" id="5_fuf3a"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/street_lamp.tscn" id="6_pibwh"]
 [ext_resource type="Material" path="res://materials/floor_wood.tres" id="7_c6pm6"]
@@ -381,6 +382,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 5.5, -30)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Street/BuildingL0" unique_id=474780172]
 mesh = SubResource("BoxMesh_gdvew")
+surface_material_override/0 = ExtResource("5_dgi5k")
 
 [node name="Shape" type="CollisionShape3D" parent="Level/Street/BuildingL0" unique_id=116827486]
 shape = SubResource("BoxShape3D_kjtvk")
@@ -408,6 +410,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 6, -18)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Street/BuildingR1" unique_id=462646627]
 mesh = SubResource("BoxMesh_ygd8o")
+surface_material_override/0 = ExtResource("5_dgi5k")
 
 [node name="Shape" type="CollisionShape3D" parent="Level/Street/BuildingR1" unique_id=2116369011]
 shape = SubResource("BoxShape3D_2s0kr")
@@ -453,6 +456,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4, 18)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Street/BuildingR4" unique_id=2118341299]
 mesh = SubResource("BoxMesh_fjhjs")
+surface_material_override/0 = ExtResource("5_dgi5k")
 
 [node name="Shape" type="CollisionShape3D" parent="Level/Street/BuildingR4" unique_id=623004584]
 shape = SubResource("BoxShape3D_bfu41")
@@ -462,6 +466,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.75, 30)
 
 [node name="Mesh" type="MeshInstance3D" parent="Level/Street/BuildingL5" unique_id=2095193231]
 mesh = SubResource("BoxMesh_r4ag1")
+surface_material_override/0 = ExtResource("5_dgi5k")
 
 [node name="Shape" type="CollisionShape3D" parent="Level/Street/BuildingL5" unique_id=1653460249]
 shape = SubResource("BoxShape3D_v0wtd")
