@@ -16,7 +16,7 @@ rings = 1
 material = ExtResource("1_kxnoq")
 top_radius = 0.006
 bottom_radius = 0.006
-height = 0.55
+height = 0.25
 radial_segments = 4
 rings = 1
 
@@ -44,30 +44,30 @@ height = 0.09
 radial_segments = 8
 rings = 4
 
-[node name="CeilingLight" type="Node3D" unique_id=543679192]
+[node name="CeilingLight" type="Node3D" unique_id=1831890810]
 
-[node name="Rose" type="MeshInstance3D" parent="." unique_id=943184888]
+[node name="Rose" type="MeshInstance3D" parent="." unique_id=1390763214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
 mesh = SubResource("CylinderMesh_k08fc")
 
-[node name="Cord" type="MeshInstance3D" parent="." unique_id=1830455967]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.305, 0)
+[node name="Cord" type="MeshInstance3D" parent="." unique_id=959164032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
 mesh = SubResource("CylinderMesh_tnptb")
 
-[node name="Socket" type="MeshInstance3D" parent="." unique_id=396028794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+[node name="Socket" type="MeshInstance3D" parent="." unique_id=2138055578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 mesh = SubResource("CylinderMesh_gi05q")
 
-[node name="Shade" type="MeshInstance3D" parent="." unique_id=1898085630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+[node name="Shade" type="MeshInstance3D" parent="." unique_id=1827095920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 mesh = SubResource("CylinderMesh_r14ov")
 
-[node name="Bulb" type="MeshInstance3D" parent="." unique_id=355611642]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.68, 0)
+[node name="Bulb" type="MeshInstance3D" parent="." unique_id=1817613008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0)
 mesh = SubResource("SphereMesh_c5cmb")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=481795199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76, 0)
+[node name="Light" type="OmniLight3D" parent="." unique_id=581354266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, 0)
 light_color = Color(0.85, 0.95, 0.75, 1)
 light_energy = 0.75
 shadow_enabled = true
