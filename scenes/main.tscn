@@ -462,8 +462,9 @@ mesh = SubResource("BoxMesh_hyj2l")
 shape = SubResource("BoxShape3D_vuqay")
 
 [node name="Door" type="AnimatableBody3D" parent="Level/Apartment/Structure" unique_id=155193738 instance=ExtResource("7_ro3en")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.15, 6.92)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0.15, 7.98)
 script = ExtResource("8_od4ux")
+open_angle = 95.0
 
 [node name="Glass" type="MeshInstance3D" parent="Level/Apartment/Structure" unique_id=1220475279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.7, 4.2)

@@ -6,13 +6,14 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lwhub"]
 size = Vector3(0.08, 2.1, 1.05)
 
-[node name="Door" type="AnimatableBody3D" unique_id=155193738]
+[node name="Door" type="AnimatableBody3D" unique_id=1447198818]
 script = ExtResource("1_o6t3l")
+open_angle = 95.0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=800461316]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0.525)
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1454177332]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -0.525)
 mesh = ExtResource("2_k4i1b")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=646675539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.525)
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1618209052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.525)
 shape = SubResource("BoxShape3D_lwhub")
