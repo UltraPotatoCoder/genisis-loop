@@ -95,6 +95,8 @@ func _rebuild() -> void:
 	gm.albedo_color = Color(0.85, 0.9, 0.95, 0.08)
 	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	gm.roughness = 0.05; gm.metallic_specular = 1.0
+	gm.normal_enabled = true; gm.normal_scale = 0.5
+	gm.normal_texture = load("res://textures/glass/droplets_normal.png")
 	gq.material = gm
 	glass.mesh = gq; glass.rotation.x = PI * 0.5; glass.position.z = depth + 0.022
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

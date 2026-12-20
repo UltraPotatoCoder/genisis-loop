@@ -98,7 +98,7 @@ func _initialize() -> void:
 	for i in 4:
 		var t := tex("poster_memory_%d.png" % i)
 		mat("poster_%d" % i, func(m): m.albedo_texture = t; m.roughness = 0.8)
-	mat("glass", func(m): m.albedo_color = Color(0.7, 0.85, 0.85, 0.22); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.roughness = 0.05; m.metallic_specular = 1.0; m.cull_mode = BaseMaterial3D.CULL_DISABLED)
+	mat("glass", func(m): m.albedo_color = Color(0.7, 0.85, 0.85, 0.22); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.metallic_specular = 1.0; m.cull_mode = BaseMaterial3D.CULL_DISABLED; m.roughness_texture = load("res://textures/glass/droplets_roughness.png"); m.normal_enabled = true; m.normal_scale = 1.6; m.normal_texture = load("res://textures/glass/droplets_normal.png"); m.uv1_triplanar = true; m.uv1_world_triplanar = true; m.uv1_scale = Vector3(1, 1, 1))
 	mat("water", func(m): m.albedo_color = Color(0.35, 0.6, 0.95, 0.45); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.roughness = 0.1)
 	mat("leaves", func(m): m.albedo_texture = tex("plant_leaves.png"); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR; m.alpha_scissor_threshold = 0.5; m.cull_mode = BaseMaterial3D.CULL_DISABLED; m.roughness = 0.8)
 	mat("pot", func(m): m.albedo_color = Color(0.22, 0.2, 0.19); m.roughness = 0.7)
@@ -154,7 +154,7 @@ func _initialize() -> void:
 	cyl("metal_light", 0.025, 0.025, 0.36, Vector3(0, 0.27, 0), 8)
 	box("chair_fabric", Vector3(0.48, 0.08, 0.46), Vector3(0, 0.48, 0))
 	box("black_plastic", Vector3(0.05, 0.3, 0.04), Vector3(0, 0.63, 0.22))
-	box("chair_fabric", Vector3(0.44, 0.5, 0.07), Vector3(0, 0.88, 0.25), Basis(Vector3.RIGHT, -0.12))
+	box("chair_fabric", Vector3(0.44, 0.5, 0.07), Vector3(0, 0.88, 0.27), Basis(Vector3.RIGHT, 0.14))
 	for sx in [-1, 1]:
 		box("black_plastic", Vector3(0.04, 0.2, 0.04), Vector3(sx * 0.25, 0.6, 0.02))
 		box("black_plastic", Vector3(0.06, 0.03, 0.28), Vector3(sx * 0.25, 0.7, 0.02))

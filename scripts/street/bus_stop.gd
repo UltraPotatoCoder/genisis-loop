@@ -56,9 +56,7 @@ func _build() -> void:
 	st.set_material(Billboard.metal())
 	var mi := MeshInstance3D.new(); mi.mesh = st.commit(); _add(mi)
 	# telhado e vidros
-	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.7, 0.8, 0.85, 0.25); glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.roughness = 0.05; glass.metallic_specular = 1.0; glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var glass: Material = load("res://materials/office/glass.tres") # vidro com gotas de chuva
 	for g in [[Vector3(L + 0.3, 0.05, D + 0.3), Vector3(0, H + 0.02, 0.05)], [Vector3(L * 0.66, H - 0.4, 0.02), Vector3(-L * 0.17, 0.25 + (H - 0.4) / 2.0, -D / 2.0 + 0.05)]]:
 		var gm := MeshInstance3D.new(); var b := BoxMesh.new(); b.size = g[0]; b.material = glass
 		gm.mesh = b; gm.position = g[1]; gm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _add(gm)

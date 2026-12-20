@@ -212,18 +212,19 @@ func build_floor1() -> void:
 	put(R, "sofa", Vector3(-1.0, y, -9.2))
 	put(R, "coffee_table", Vector3(-1.0, y, -8.1))
 	put(R, "armchair", Vector3(-2.9, y, -8.1), PI / 2)
-	put(R, "floor_lamp", Vector3(0.9, y, -9.5))
+	put(R, "floor_lamp", Vector3(-2.6, y, -10.0))
 	put(R, "water_cooler", Vector3(-8.15, y, -6.0), PI / 2)
 	put(R, "poster_memory_4", Vector3(-8.44, y + 1.6, -8.0), PI / 2)
 	put(R, "poster_memory_6", Vector3(1.41, y + 1.6, -10.3), -PI / 2)
 	# zona das máquinas (atrás, ao lado da escada)
 	put(R, "vending_machine", Vector3(-4.6, y, -15.5))
 	put(R, "vending_machine", Vector3(-3.6, y, -15.5))
-	put(R, "cafe_table", Vector3(-2.0, y, -13.6))
-	put(R, "cafe_table", Vector3(0.2, y, -13.0))
-	for c in [[-2.0, -12.85, PI], [-2.75, -13.6, PI / 2], [0.2, -12.25, PI], [0.95, -13.0, -PI / 2], [0.2, -13.75, 0.0]]:
-		put(R, "cafe_chair", Vector3(c[0], y, c[1]), c[2] + rng.randf_range(-0.3, 0.3))
-	put(R, "plant_small", Vector3(1.0, y, -15.5))
+	for t in [Vector3(-2.2, 0, -13.4), Vector3(-0.6, 0, -14.9)]:
+		put(R, "cafe_table", Vector3(t.x, y, t.z))
+		for a in 3:
+			var ang: float = a * TAU / 3.0 + (0.5 if t.x > -1.0 else 0.0)
+			put(R, "cafe_chair", Vector3(t.x + sin(ang) * 0.75, y, t.z + cos(ang) * 0.75), ang + rng.randf_range(-0.2, 0.2))
+	put(R, "plant_small", Vector3(0.95, y, -15.6))
 	put(R, "wastebasket", Vector3(-2.9, y, -15.6))
 	put(R, "poster_memory_7", Vector3(-1.2, y + 1.6, -15.93))
 	# luzes
@@ -255,8 +256,8 @@ func build_floor2() -> void:
 	# --- sala 2A ---
 	put(R, "conference_table", Vector3(-4.3, y, -3.1))
 	for x in [-5.5, -4.3, -3.1]:
-		put(R, "office_chair", Vector3(x, y, -2.25), PI + rng.randf_range(-0.3, 0.3))
-		put(R, "office_chair", Vector3(x, y, -3.95), rng.randf_range(-0.3, 0.3))
+		put(R, "office_chair", Vector3(x, y, -2.25), rng.randf_range(-0.25, 0.25))
+		put(R, "office_chair", Vector3(x, y, -3.95), PI + rng.randf_range(-0.25, 0.25))
 	put(R, "office_chair", Vector3(-6.4, y, -3.1), -PI / 2)
 	put(R, "whiteboard_0", Vector3(-8.43, y + 1.55, -3.1), PI / 2)
 	put(R, "poster_memory_2", Vector3(-0.09, y + 1.6, -3.0), -PI / 2)
@@ -266,8 +267,8 @@ func build_floor2() -> void:
 	# --- sala 2B ---
 	put(R, "conference_table", Vector3(4.3, y, -3.1))
 	for x in [3.1, 4.3, 5.5]:
-		put(R, "office_chair", Vector3(x, y, -2.25), PI + rng.randf_range(-0.3, 0.3))
-		put(R, "office_chair", Vector3(x, y, -3.95), rng.randf_range(-0.3, 0.3))
+		put(R, "office_chair", Vector3(x, y, -2.25), rng.randf_range(-0.25, 0.25))
+		put(R, "office_chair", Vector3(x, y, -3.95), PI + rng.randf_range(-0.25, 0.25))
 	put(R, "office_chair", Vector3(6.4, y, -3.1), PI / 2)
 	put(R, "whiteboard_1", Vector3(8.43, y + 1.55, -3.1), -PI / 2)
 	put(R, "poster_memory_0", Vector3(0.09, y + 1.6, -3.0), PI / 2)

@@ -17,13 +17,63 @@ func scripted(path: String, base: Node) -> Node:
 func T(p: String) -> Texture2D:
 	return load(p)
 
+## posição no mundo de um nó fora da árvore (soma as transformações até à raiz)
+func gpos(n: Node) -> Vector3:
+	var t := Transform3D()
+	var c := n
+	while c and c != scene:
+		if c is Node3D:
+			t = (c as Node3D).transform * t
+		c = c.get_parent()
+	return t.origin
+
+var doors: Array = [] # [posição, meia-largura]
+var taken: Array = [] # [posição, meia-largura] já ocupados no passeio
+
+func collect_doors(n: Node) -> void:
+	var f := n.scene_file_path
+	if f.ends_with("facade_door.tscn") or f.ends_with("facade_garage.tscn"):
+		doors.append([gpos(n), 0.9])
+	elif f.ends_with("shop_front.tscn"):
+		doors.append([gpos(n), 2.4])
+	for c in n.get_children():
+		collect_doors(c)
+
+## desliza um objeto ao longo do passeio até não ficar à frente de portas, candeeiros nem árvores
+func free_spot(pos: Vector3, along: Vector3, half: float, lo := -1e9, hi := 1e9) -> Vector3:
+	for k in 41:
+		var off := (k + 1) / 2 * 0.5 * (1.0 if k % 2 == 1 else -1.0)
+		var p := pos + along * off
+		var a := p.dot(along)
+		if a - half < lo or a + half > hi:
+			continue
+		var ok := true
+		for d in doors + taken:
+			var q: Vector3 = d[0]
+			var perp := (q - p) - along * (q - p).dot(along)
+			if perp.length() > 4.0:
+				continue # outro lado da rua
+			if absf((q - p).dot(along)) < half + d[1] + 0.4:
+				ok = false; break
+		if ok:
+			taken.append([p, half])
+			return p
+	print("extra sem sítio livre para ", pos)
+	return pos
+
 func _initialize() -> void:
 	rng.seed = 2026
 	scene = load("res://scenes/main.tscn").instantiate()
 	var street := scene.get_node("Level/Street")
-	for n in ["StreetLife", "Ads"]:
+	for n in ["StreetLife", "Ads", "Traffic"]:
 		if street.has_node(n): street.get_node(n).free()
 	if scene.has_node("WindSound"): scene.get_node("WindSound").free()
+	collect_doors(scene)
+	doors.append([Vector3(7.0, 0.15, 11.5), 2.2]) # entrada do escritório
+	doors.append([Vector3(-7.0, 0.15, 5.5), 1.2]) # entrada do prédio do Eli
+	for l in street.get_node("StreetLamps").get_children():
+		taken.append([gpos(l), 0.3])
+	print("extra doors ", doors.size())
 	var life := Node3D.new(); add(street, life, "StreetLife", Vector3.ZERO)
 	var ads := Node3D.new(); add(street, ads, "Ads", Vector3.ZERO)
 
@@ -47,7 +97,8 @@ func _initialize() -> void:
 		var t := scripted("res://scripts/street/street_tree.gd", StaticBody3D.new())
 		t.set("tree_seed", 100 + i); t.set("height", rng.randf_range(4.8, 6.4))
 		t.set("leaf_tint", Color(0.7, 0.82, 0.6).lerp(Color(0.85, 0.8, 0.5), rng.randf() * 0.5))
-		add(trees, t, "Tree%d" % i, p, rng.randf() * TAU); i += 1
+		var along_t := Vector3(0, 0, 1) if absf(p.x) < 6.0 else Vector3(1, 0, 0)
+		add(trees, t, "Tree%d" % i, free_spot(p, along_t, 0.6), rng.randf() * TAU); i += 1
 
 	# ---------- pássaros ----------
 	for k in 2:
@@ -126,7 +177,8 @@ func _initialize() -> void:
 	for m in mp:
 		var mu := scripted("res://scripts/street/mupi.gd", StaticBody3D.new())
 		mu.set("ad_front", T("res://textures/%s.png" % m[2])); mu.set("ad_back", T("res://textures/%s.png" % m[3]))
-		add(ads, mu, "Mupi%d" % i, m[0], m[1]); i += 1
+		var along_m := Vector3(0, 0, 1) if absf(m[0].x) < 6.0 else Vector3(1, 0, 0)
+		add(ads, mu, "Mupi%d" % i, free_spot(m[0], along_m, 0.75), m[1]); i += 1
 
 	# ---------- paragens de autocarro ----------
 	var stops := [[Vector3(4.7, SW, -18.0), -PI / 2, "ads/mupi_bus", "office/poster_memory_6", "AV. CENTRAL · NORTE"],
@@ -136,7 +188,11 @@ func _initialize() -> void:
 		var bs := scripted("res://scripts/street/bus_stop.gd", StaticBody3D.new())
 		bs.set("ad", T("res://textures/%s.png" % s[2])); bs.set("ad_back", T("res://textures/%s.png" % s[3]))
 		bs.set("stop_name", s[4])
-		add(ads, bs, "BusStop%d" % i, s[0], s[1]); i += 1
+		# o poste fica numa das pontas: o centro do conjunto desloca-se 0.25 para esse lado
+		var pole_dir := 1.0 if s[1] < 0.0 else -1.0
+		var c0: Vector3 = s[0] + Vector3(0, 0, 0.25 * pole_dir)
+		var c1 := free_spot(c0, Vector3(0, 0, 1), 2.4)
+		add(ads, bs, "BusStop%d" % i, c1 - Vector3(0, 0, 0.25 * pole_dir), s[1]); i += 1
 
 	# ---------- cartazes colados nas paredes dos becos ----------
 	var posters := ["office/poster_memory_0", "office/poster_memory_1", "office/poster_memory_2", "office/poster_memory_3",
@@ -161,6 +217,32 @@ func _initialize() -> void:
 				var p: Vector3 = side.p - a.n * (start + k * 0.72) + Vector3(0, rng.randf_range(1.45, 1.75), 0) + side.out * (0.012 + k * 0.002)
 				add(wall_posters, mi, "Poster%d" % i, p, side.yaw); i += 1
 				mi.rotate_object_local(Vector3.FORWARD, rng.randf_range(-0.05, 0.05))
+
+	# ---------- trânsito: carros feitos à mão a circular ----------
+	var traffic := scripted("res://scripts/street/traffic.gd", Node3D.new())
+	add(street, traffic, "Traffic", Vector3.ZERO)
+	var zones: Array[AABB] = [AABB(Vector3(-4.5, -2, -46.5), Vector3(9, 6, 9)), AABB(Vector3(-4.5, -2, 37.5), Vector3(9, 6, 9))]
+	traffic.set("crossing_zones", zones)
+	var paints := [Color(0.42, 0.06, 0.05), Color(0.1, 0.16, 0.3), Color(0.62, 0.6, 0.55), Color(0.12, 0.12, 0.13),
+		Color(0.2, 0.3, 0.22), Color(0.55, 0.45, 0.2), Color(0.75, 0.74, 0.7), Color(0.3, 0.12, 0.25)]
+	# [início, fim, número de carros]  (circulação pela direita)
+	var lanes := [
+		[Vector3(-2, 0, -86), Vector3(-2, 0, 86), 3], [Vector3(2, 0, 86), Vector3(2, 0, -86), 3],
+		[Vector3(-64, 0, -40), Vector3(64, 0, -40), 2], [Vector3(64, 0, -44), Vector3(-64, 0, -44), 1],
+		[Vector3(-64, 0, 44), Vector3(64, 0, 44), 2], [Vector3(64, 0, 40), Vector3(-64, 0, 40), 1]]
+	i = 0
+	for ln in lanes:
+		var n_cars: int = ln[2]
+		for k in n_cars:
+			var car := scripted("res://scripts/street/car.gd", AnimatableBody3D.new())
+			var r := rng.randf()
+			car.set("model", 0 if r < 0.5 else (1 if r < 0.82 else 2))
+			car.set("paint", paints[rng.randi_range(0, paints.size() - 1)])
+			car.set("start", ln[0]); car.set("finish", ln[1])
+			car.set("cruise", rng.randf_range(7.5, 10.5))
+			car.set("start_offset", fposmod((float(k) + rng.randf_range(0.0, 0.4)) / float(n_cars), 1.0))
+			add(traffic, car, "Car%d" % i, ln[0]); i += 1
+			car.set("player_path", NodePath("../../../../Player"))
 
 	var ps := PackedScene.new(); ps.pack(scene)
 	print("extra ", ResourceSaver.save(ps, "res://scenes/main.tscn"))

@@ -187,7 +187,7 @@ func _initialize() -> void:
 	# cadeira simples (quem se senta olha para -z, como a de escritório)
 	begin()
 	box("wood_dark", Vector3(0.42, 0.04, 0.42), Vector3(0, 0.45, 0))
-	box("wood_dark", Vector3(0.42, 0.4, 0.03), Vector3(0, 0.7, 0.2))
+	box("wood_dark", Vector3(0.42, 0.4, 0.03), Vector3(0, 0.7, 0.21), Basis(Vector3.RIGHT, 0.1))
 	for sx in [-1, 1]:
 		for sz in [-1, 1]:
 			box("metal_grey", Vector3(0.025, 0.45, 0.025), Vector3(sx * 0.18, 0.225, sz * 0.18))
@@ -245,7 +245,7 @@ func _initialize() -> void:
 	for i in 4:
 		var x := (i - 1.5) * 0.6
 		box("seat_fabric", Vector3(0.5, 0.1, 0.48), Vector3(x, 0.45, -0.02))
-		box("seat_fabric", Vector3(0.5, 0.6, 0.08), Vector3(x, 0.8, 0.24), Basis(Vector3.RIGHT, -0.12))
+		box("seat_fabric", Vector3(0.5, 0.6, 0.08), Vector3(x, 0.8, 0.26), Basis(Vector3.RIGHT, 0.14))
 	for i in 5:
 		var x := (i - 2.0) * 0.6
 		box("black_plastic", Vector3(0.06, 0.62, 0.55), Vector3(x, 0.31, 0.02))

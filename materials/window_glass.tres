@@ -1,6 +1,15 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://textures/glass/droplets_normal.png" id="1_dropn"]
+[ext_resource type="Texture2D" path="res://textures/glass/droplets_roughness.png" id="2_dropr"]
+
 [resource]
 transparency = 1
 albedo_color = Color(0.55, 0.6, 0.5, 0.18)
-roughness = 0.1
+roughness_texture = ExtResource("2_dropr")
+normal_enabled = true
+normal_scale = 1.6
+normal_texture = ExtResource("1_dropn")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
