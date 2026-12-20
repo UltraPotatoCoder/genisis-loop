@@ -6,8 +6,11 @@ extends CharacterBody3D
 @export var mouse_sensitivity := 0.0022
 @export var bob_amount := 0.035
 @export var bob_speed := 9.0
+## Altura máxima de um degrau que o jogador sobe sozinho (passeios, escadas).
+@export var max_step_height := 0.35
 
 var _bob_time := 0.0
+var _head_height := 0.0
 var _reading := false
 var _message_time := 0.0
 @onready var head: Node3D = $Head
@@ -19,6 +22,8 @@ var _message_time := 0.0
 @onready var reading_text: Label = $HUD/Reading/Text
 
 func _ready() -> void:
+	floor_snap_length = max_step_height
+	_head_height = head.position.y
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	reading_panel.visible = false
 	message_label.text = ""
@@ -41,6 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_try_interact()
 
 func _process(delta: float) -> void:
+	head.position.y = move_toward(head.position.y, _head_height, delta * 2.5)
 	var target := _current_target()
 	prompt_label.text = "[E] " + target.prompt if target and not _reading else ""
 	if _message_time > 0.0:
@@ -56,8 +62,37 @@ func _physics_process(delta: float) -> void:
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	velocity.x = move_toward(velocity.x, dir.x * speed, speed * 8.0 * delta)
 	velocity.z = move_toward(velocity.z, dir.z * speed, speed * 8.0 * delta)
-	move_and_slide()
+	if not _try_step_up(dir, speed * delta):
+		move_and_slide()
 	_head_bob(delta, input.length() > 0.1 and is_on_floor(), speed)
+
+## Se houver um degrau baixo à frente, sobe-o em vez de parar contra ele.
+func _try_step_up(dir: Vector3, distance: float) -> bool:
+	if not is_on_floor() or dir.length() < 0.1:
+		return false
+	# olha um pouco mais à frente do que o movimento deste frame
+	var motion: Vector3 = dir * maxf(distance, 0.1)
+	var from := global_transform
+	if not test_move(from, motion):
+		return false  # caminho livre, não há degrau
+	var up := Vector3(0.0, max_step_height, 0.0)
+	if test_move(from, up):
+		return false  # teto por cima
+	var raised := from.translated(up)
+	if test_move(raised, motion):
+		return false  # é uma parede, não um degrau
+	var ahead := raised.translated(motion)
+	var hit := KinematicCollision3D.new()
+	if not test_move(ahead, -up, hit):
+		return false
+	if hit.get_normal().angle_to(Vector3.UP) > floor_max_angle:
+		return false
+	var old_y := global_position.y
+	global_position = ahead.origin + hit.get_travel()
+	velocity.y = 0.0
+	# a câmara sobe suavemente em vez de saltar
+	head.position.y -= global_position.y - old_y
+	return true
 
 func _head_bob(delta: float, moving: bool, speed: float) -> void:
 	if moving:
