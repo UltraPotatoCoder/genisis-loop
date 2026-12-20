@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/lamp_shade.tres" id="1_d3sox"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="2_5d5dy"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lu8lk"]
+material = ExtResource("1_d3sox")
+top_radius = 0.1
+bottom_radius = 0.17
+height = 0.2
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7u65b"]
+material = ExtResource("2_5d5dy")
+top_radius = 0.015
+bottom_radius = 0.06
+height = 0.24
+radial_segments = 6
+
+[node name="TableLamp" type="Node3D" unique_id=1631944236]
+
+[node name="Shade" type="MeshInstance3D" parent="." unique_id=819571811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+mesh = SubResource("CylinderMesh_lu8lk")
+
+[node name="Stem" type="MeshInstance3D" parent="." unique_id=1787997043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_7u65b")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=926416142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_color = Color(1, 0.75, 0.42, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 5.5

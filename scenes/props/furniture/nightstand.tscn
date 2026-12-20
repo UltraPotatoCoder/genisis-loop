@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="1_6j5rn"]
+[ext_resource type="Material" path="res://materials/plastic_black.tres" id="2_pgxtu"]
+[ext_resource type="Material" path="res://materials/clock_digits.tres" id="3_grdvh"]
+[ext_resource type="AudioStream" path="res://audio/alarm.wav" id="4_k3gkf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6siu4"]
+material = ExtResource("1_6j5rn")
+size = Vector3(0.5, 0.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuxys"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jthob"]
+material = ExtResource("2_pgxtu")
+size = Vector3(0.18, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yh7cm"]
+material = ExtResource("3_grdvh")
+size = Vector3(0.12, 0.05, 0.005)
+
+[node name="Nightstand" type="Node3D" unique_id=272300451]
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1967038602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body" unique_id=135918670]
+mesh = SubResource("BoxMesh_6siu4")
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1493880638]
+shape = SubResource("BoxShape3D_fuxys")
+
+[node name="AlarmClock" type="MeshInstance3D" parent="." unique_id=1478523942]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.05, 0.65, 0)
+mesh = SubResource("BoxMesh_jthob")
+
+[node name="ClockDigits" type="MeshInstance3D" parent="." unique_id=1494314872]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.07, 0.655, 0.035)
+mesh = SubResource("BoxMesh_yh7cm")
+
+[node name="AlarmSound" type="AudioStreamPlayer3D" parent="." unique_id=1277907321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.65, 0)
+stream = ExtResource("4_k3gkf")
+volume_db = -6.0

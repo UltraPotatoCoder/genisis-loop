@@ -1,0 +1,31 @@
+extends Interactable
+## Mara Voss, a vizinha. Repete a mesma frase todas as manhãs,
+## mas a cada loop lembra-se de um pouco mais.
+
+const LINES := {
+	1: ["Bom dia, Eli. Vai chover o dia todo, não vai?"],
+	2: ["Bom dia, Eli. Vai chover o dia todo, não vai?",
+		"...Engraçado. Tenho a sensação de que já te disse isto."],
+	3: ["Bom dia, Eli. Vai chover o dia todo, não...",
+		"Eli. Já tivemos esta conversa. Ontem. E anteontem.",
+		"Encontrei isto debaixo da minha porta. Não é a tua letra. É a minha."],
+}
+
+var _line := 0
+var _loop_seen := 0
+
+func _ready() -> void:
+	prompt = "Falar com a Mara"
+
+func interact(player: Node) -> void:
+	var gs := game_state()
+	if _loop_seen != gs.loop_count:
+		_loop_seen = gs.loop_count
+		_line = 0
+	var lines: Array = LINES[min(gs.loop_count, 3)]
+	player.show_message("Mara: " + lines[_line], 5.0)
+	if gs.loop_count >= 3 and _line == lines.size() - 1 and not gs.has_flag("mara_note"):
+		gs.set_flag("mara_note")
+		gs.add_awareness(8.0)
+		player.show_reading("(A letra é arredondada, apressada. Não é a tua.)\n\nEli,\nTu já acordaste 411 vezes.\nEu conto-as com riscos na parede da casa de banho.\nPorque é que eu me lembro e tu não?\n\n- M.")
+	_line = (_line + 1) % lines.size()

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/pigeon.png" id="1_x2mxp"]
+
+[resource]
+albedo_texture = ExtResource("1_x2mxp")
+roughness = 0.85
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true

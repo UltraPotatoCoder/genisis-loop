@@ -4,6 +4,8 @@ extends Node
 signal flag_changed(flag: String, value: Variant)
 
 var loop_index := 412
+## Quantas vezes o jogador já acordou às 06:47 nesta partida (começa em 1).
+var loop_count := 1
 var awareness := 0.0
 var flags := {}
 

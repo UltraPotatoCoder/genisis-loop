@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/note.gd" id="1_l5ytw"]
+[ext_resource type="Material" path="res://materials/paper_note.tres" id="2_y8bos"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d85bd"]
+material = ExtResource("2_y8bos")
+size = Vector3(0.21, 0.004, 0.29)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0io4"]
+size = Vector3(0.35, 0.1, 0.4)
+
+[node name="Note" type="StaticBody3D" unique_id=68934174]
+script = ExtResource("1_l5ytw")
+prompt = "Ler a nota"
+
+[node name="Paper" type="MeshInstance3D" parent="." unique_id=412643013]
+mesh = SubResource("BoxMesh_d85bd")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1063590360]
+shape = SubResource("BoxShape3D_h0io4")

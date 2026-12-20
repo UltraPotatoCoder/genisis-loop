@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/wood_dark.png" id="1_ai10c"]
+
+[resource]
+albedo_color = Color(0.6, 0.35, 0.25, 1)
+albedo_texture = ExtResource("1_ai10c")
+roughness = 0.85
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true

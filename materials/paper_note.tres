@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/note.png" id="1_dd5mj"]
+
+[resource]
+albedo_texture = ExtResource("1_dd5mj")
+roughness = 0.85

@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mara.gd" id="1_8e86n"]
+[ext_resource type="Material" path="res://materials/fabric_coat_mara.tres" id="2_108sf"]
+[ext_resource type="Material" path="res://materials/fabric_trousers_dark.tres" id="3_57nye"]
+[ext_resource type="Material" path="res://materials/skin_mara.tres" id="4_nvpxo"]
+[ext_resource type="Material" path="res://materials/hair_mara.tres" id="5_iaajq"]
+[ext_resource type="Material" path="res://materials/eyes_black.tres" id="6_vhl0o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jc63e"]
+size = Vector3(0.6, 1.7, 0.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vi2g0"]
+material = ExtResource("2_108sf")
+top_radius = 0.17
+bottom_radius = 0.26
+height = 0.85
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r0val"]
+material = ExtResource("3_57nye")
+top_radius = 0.07
+bottom_radius = 0.06
+height = 0.6
+radial_segments = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qixsn"]
+material = ExtResource("2_108sf")
+radius = 0.055
+height = 0.62
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sxuhc"]
+material = ExtResource("4_nvpxo")
+top_radius = 0.045
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_8xisj"]
+material = ExtResource("4_nvpxo")
+radius = 0.11
+height = 0.25
+radial_segments = 8
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_ynh5k"]
+material = ExtResource("5_iaajq")
+radius = 0.125
+height = 0.22
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_2x3g1"]
+material = ExtResource("5_iaajq")
+size = Vector3(0.22, 0.26, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lbx2o"]
+material = ExtResource("6_vhl0o")
+size = Vector3(0.03, 0.015, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8wlh6"]
+material = ExtResource("6_vhl0o")
+size = Vector3(0.03, 0.015, 0.01)
+
+[node name="Mara" type="StaticBody3D" unique_id=1672395970]
+script = ExtResource("1_8e86n")
+prompt = "Falar com a Mara"
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1930429083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_jc63e")
+
+[node name="Coat" type="MeshInstance3D" parent="." unique_id=1255746180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("CylinderMesh_vi2g0")
+
+[node name="LegL" type="MeshInstance3D" parent="." unique_id=2021639539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.3, 0)
+mesh = SubResource("CylinderMesh_r0val")
+
+[node name="LegR" type="MeshInstance3D" parent="." unique_id=372720603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.3, 0)
+mesh = SubResource("CylinderMesh_r0val")
+
+[node name="ArmL" type="MeshInstance3D" parent="." unique_id=22766848]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17195824, 0.97522366, -0.1391731, 0.024167156, 0.13705875, 0.99026805, -0.24, 1.1, 0.03)
+mesh = SubResource("CapsuleMesh_qixsn")
+
+[node name="ArmR" type="MeshInstance3D" parent="." unique_id=344749589]
+transform = Transform3D(0.9848077, 0.17364818, 0, -0.17195824, 0.97522366, -0.1391731, -0.024167156, 0.13705875, 0.99026805, 0.24, 1.1, 0.03)
+mesh = SubResource("CapsuleMesh_qixsn")
+
+[node name="Neck" type="MeshInstance3D" parent="." unique_id=797708773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+mesh = SubResource("CylinderMesh_sxuhc")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=712484905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("SphereMesh_8xisj")
+
+[node name="Hair" type="MeshInstance3D" parent="." unique_id=173128008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0.03)
+mesh = SubResource("SphereMesh_ynh5k")
+
+[node name="HairBack" type="MeshInstance3D" parent="." unique_id=678792485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.09)
+mesh = SubResource("BoxMesh_2x3g1")
+
+[node name="EyeL" type="MeshInstance3D" parent="." unique_id=1824125758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 1.62, -0.105)
+mesh = SubResource("BoxMesh_lbx2o")
+
+[node name="EyeR" type="MeshInstance3D" parent="." unique_id=1526468634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 1.62, -0.105)
+mesh = SubResource("BoxMesh_8wlh6")

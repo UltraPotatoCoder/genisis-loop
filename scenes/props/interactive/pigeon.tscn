@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pigeon.gd" id="1_yekc7"]
+[ext_resource type="Material" path="res://materials/feathers_pigeon.tres" id="2_8a5ik"]
+[ext_resource type="Material" path="res://materials/feathers_pigeon_head.tres" id="3_c1e4o"]
+[ext_resource type="Material" path="res://materials/pigeon_beak.tres" id="4_uebmq"]
+[ext_resource type="Material" path="res://materials/pigeon_legs.tres" id="5_7vjfc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vk342"]
+material = ExtResource("2_8a5ik")
+radius = 0.075
+height = 0.28
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_qmoh1"]
+material = ExtResource("3_c1e4o")
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ho5l7"]
+material = ExtResource("4_uebmq")
+top_radius = 0.0
+bottom_radius = 0.012
+height = 0.04
+radial_segments = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpe0g"]
+material = ExtResource("2_8a5ik")
+size = Vector3(0.12, 0.015, 0.08)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_382xe"]
+material = ExtResource("5_7vjfc")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.07
+radial_segments = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_of42y"]
+size = Vector3(0.5, 0.25, 0.3)
+
+[node name="Pigeon" type="StaticBody3D" unique_id=1463659232]
+script = ExtResource("1_yekc7")
+prompt = "Apanhar o pombo"
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=336977325]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("CapsuleMesh_vk342")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=609777348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.04, 0.02)
+mesh = SubResource("SphereMesh_qmoh1")
+
+[node name="Beak" type="MeshInstance3D" parent="." unique_id=1801690270]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.22, 0.04, 0.02)
+mesh = SubResource("CylinderMesh_ho5l7")
+
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=672545602]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, -0.18, 0.04, 0)
+mesh = SubResource("BoxMesh_qpe0g")
+
+[node name="LegA" type="MeshInstance3D" parent="." unique_id=225442573]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, 0, 0.14, 0.03)
+mesh = SubResource("CylinderMesh_382xe")
+
+[node name="LegB" type="MeshInstance3D" parent="." unique_id=712609084]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0.02, 0.14, -0.03)
+mesh = SubResource("CylinderMesh_382xe")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=107286363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_of42y")
