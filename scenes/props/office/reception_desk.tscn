@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/reception_desk.res" id="1_6vl6k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dmh1o"]
+size = Vector3(3.1, 1.12, 0.84)
+
+[node name="ReceptionDesk" type="StaticBody3D" unique_id=990562748]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=558726026]
+mesh = ExtResource("1_6vl6k")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=2141507525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_dmh1o")

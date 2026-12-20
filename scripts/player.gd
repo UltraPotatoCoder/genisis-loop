@@ -20,6 +20,8 @@ const STEPS := {
 		preload("res://audio/steps/step_road_2.wav"), preload("res://audio/steps/step_road_3.wav")],
 	"wood": [preload("res://audio/steps/step_wood_0.wav"), preload("res://audio/steps/step_wood_1.wav"),
 		preload("res://audio/steps/step_wood_2.wav"), preload("res://audio/steps/step_wood_3.wav")],
+	"carpet": [preload("res://audio/steps/step_carpet_0.wav"), preload("res://audio/steps/step_carpet_1.wav"),
+		preload("res://audio/steps/step_carpet_2.wav"), preload("res://audio/steps/step_carpet_3.wav")],
 	"metal": [preload("res://audio/steps/step_metal_0.wav"), preload("res://audio/steps/step_metal_1.wav"),
 		preload("res://audio/steps/step_metal_2.wav"), preload("res://audio/steps/step_metal_3.wav")],
 }
@@ -162,6 +164,8 @@ func _surface() -> String:
 				break
 	if m is Resource:
 		var path: String = (m as Resource).resource_path
+		if "carpet" in path:
+			return "carpet"
 		if "asphalt" in path or "road" in path:
 			return "road"
 		if "wood" in path or "floor" in path:

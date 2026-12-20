@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/desk_clutter.res" id="1_a4oim"]
+
+[node name="DeskClutter" type="Node3D" unique_id=1770059340]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=693696949]
+mesh = ExtResource("1_a4oim")

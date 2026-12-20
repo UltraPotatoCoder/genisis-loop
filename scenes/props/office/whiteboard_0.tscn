@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/whiteboard_0.res" id="1_pkh36"]
+
+[node name="Whiteboard0" type="Node3D" unique_id=1324949633]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=280791211]
+mesh = ExtResource("1_pkh36")

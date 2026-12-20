@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_ni03c"]
+[ext_resource type="ArrayMesh" path="res://models/office/glass_door.res" id="2_y4tbf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chde7"]
+size = Vector3(0.06, 2.15, 1)
+
+[node name="GlassDoor" type="AnimatableBody3D" unique_id=718225198]
+script = ExtResource("1_ni03c")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1500132872]
+mesh = ExtResource("2_y4tbf")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1100339444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, -0.5)
+shape = SubResource("BoxShape3D_chde7")

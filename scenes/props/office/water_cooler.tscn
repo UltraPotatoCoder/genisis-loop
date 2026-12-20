@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water_cooler.gd" id="1_e5rjc"]
+[ext_resource type="ArrayMesh" path="res://models/office/water_cooler.res" id="2_syti4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oqhra"]
+size = Vector3(0.34, 1.4, 0.34)
+
+[node name="WaterCooler" type="StaticBody3D" unique_id=836844929]
+script = ExtResource("1_e5rjc")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=827416857]
+mesh = ExtResource("2_syti4")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=855418680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_oqhra")

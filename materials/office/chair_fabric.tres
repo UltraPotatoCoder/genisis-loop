@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/clothes/fabric_plain.png" id="1_lbp00"]
+
+[resource]
+albedo_color = Color(0.16, 0.2, 0.32, 1)
+albedo_texture = ExtResource("1_lbp00")
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true

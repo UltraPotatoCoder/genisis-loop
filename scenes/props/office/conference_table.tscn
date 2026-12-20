@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/conference_table.res" id="1_cr167"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_po3fy"]
+size = Vector3(3.6, 0.78, 1.3)
+
+[node name="ConferenceTable" type="StaticBody3D" unique_id=1542740273]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1821625657]
+mesh = ExtResource("1_cr167")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1302622061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_po3fy")

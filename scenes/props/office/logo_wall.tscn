@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/logo_wall.res" id="1_5jttl"]
+
+[node name="LogoWall" type="Node3D" unique_id=699377109]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=26765593]
+mesh = ExtResource("1_5jttl")

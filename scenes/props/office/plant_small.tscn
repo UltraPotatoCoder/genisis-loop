@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/plant_small.res" id="1_6rg1o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ewn0m"]
+size = Vector3(0.26, 0.24, 0.26)
+
+[node name="PlantSmall" type="StaticBody3D" unique_id=80060573]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=566831054]
+mesh = ExtResource("1_6rg1o")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=283970083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_ewn0m")

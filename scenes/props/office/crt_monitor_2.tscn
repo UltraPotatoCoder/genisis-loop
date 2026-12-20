@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/crt_monitor_2.res" id="1_qkbfo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ae1ht"]
+size = Vector3(0.44, 0.46, 0.6)
+
+[node name="CrtMonitor2" type="Node3D" unique_id=335345129]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1813741679]
+mesh = ExtResource("1_qkbfo")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1476722906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -0.06)
+shape = SubResource("BoxShape3D_ae1ht")

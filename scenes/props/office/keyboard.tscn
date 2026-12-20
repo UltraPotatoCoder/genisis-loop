@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/keyboard.res" id="1_dqw20"]
+
+[node name="Keyboard" type="Node3D" unique_id=2135467032]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1733500094]
+mesh = ExtResource("1_dqw20")

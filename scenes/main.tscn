@@ -25,8 +25,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/ceiling_light.tscn" id="21_o7ddy"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/crt_tv.tscn" id="21_xhfw6"]
 [ext_resource type="PackedScene" path="res://scenes/props/interactive/note.tscn" id="22_0loja"]
-[ext_resource type="PackedScene" path="res://scenes/props/interactive/notebook_note.tscn" id="22_nbook"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/book_row.tscn" id="22_1epgm"]
+[ext_resource type="PackedScene" path="res://scenes/props/interactive/notebook_note.tscn" id="22_nbook"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/game_console.tscn" id="23_152kg"]
 [ext_resource type="Script" path="res://scripts/note.gd" id="23_ids8r"]
 [ext_resource type="PackedScene" path="res://scenes/props/interactive/pigeon.tscn" id="24_dnhof"]
@@ -70,6 +70,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/street/facade_garage.tscn" id="57_fjhjs"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_lit.tscn" id="58_r4e17"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/dumpster.tscn" id="59_bfu41"]
+[ext_resource type="Script" path="res://scripts/facade_door.gd" id="60_esrwe"]
 [ext_resource type="Material" path="res://materials/wall_mixed_brick.tres" id="60_y57op"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_tall.tscn" id="61_r4ag1"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_tall_lit.tscn" id="62_v0wtd"]
@@ -89,6 +90,42 @@
 [ext_resource type="PackedScene" path="res://scenes/props/street/neon/neon_lavandaria.tscn" id="78_xmrkg"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/neon/neon_tabacaria.tscn" id="79_wvlrk"]
 [ext_resource type="PackedScene" path="res://scenes/props/street/neon/neon_relojoaria.tscn" id="80_engxj"]
+[ext_resource type="Material" path="res://materials/office/lobby_tiles.tres" id="84_4b36k"]
+[ext_resource type="Material" path="res://materials/office/carpet.tres" id="85_1v8b0"]
+[ext_resource type="Material" path="res://materials/office/ceiling_tiles.tres" id="86_683hg"]
+[ext_resource type="Material" path="res://materials/office/wall.tres" id="87_ow8of"]
+[ext_resource type="Material" path="res://materials/office/glass.tres" id="88_hj4tt"]
+[ext_resource type="Material" path="res://materials/office/metal_grey.tres" id="89_kqx4a"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/glass_door.tscn" id="90_pfcs8"]
+[ext_resource type="Material" path="res://materials/office/black_plastic.tres" id="91_50d7c"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/logo_wall.tscn" id="92_ruytr"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/reception_desk.tscn" id="93_la3dr"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/office_chair.tscn" id="94_hcsi8"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/crt_monitor_0.tscn" id="95_wi1le"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/sofa.tscn" id="96_o7pr5"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/plant_tall.tscn" id="97_hyj2l"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/plant_small.tscn" id="98_vuqay"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/water_cooler.tscn" id="99_wfmv0"]
+[ext_resource type="Script" path="res://scripts/water_cooler.gd" id="100_wxrqn"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/poster_memory_0.tscn" id="101_n756u"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/poster_memory_2.tscn" id="102_k33j2"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/wastebasket.tscn" id="103_2cjf7"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/desk.tscn" id="104_4e8e3"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/keyboard.tscn" id="105_5gihh"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/desk_clutter.tscn" id="106_407df"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/crt_monitor_1.tscn" id="107_4sqen"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/crt_monitor_2.tscn" id="108_w6a6y"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/crt_monitor_3.tscn" id="109_knlx5"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/server_rack.tscn" id="110_pes4l"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/filing_cabinet.tscn" id="111_s5e0g"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/whiteboard_0.tscn" id="112_uya8e"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/whiteboard_1.tscn" id="113_2tiby"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/whiteboard_2.tscn" id="114_1m7le"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/poster_memory_1.tscn" id="115_qqwal"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/poster_memory_3.tscn" id="116_qr8e4"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/conference_table.tscn" id="117_d7502"]
+[ext_resource type="PackedScene" path="res://scenes/props/office/ceiling_panel.tscn" id="118_avynn"]
+[ext_resource type="Script" path="res://scripts/light_flicker.gd" id="119_eo1ke"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_akjxb"]
 material = ExtResource("7_c6pm6")
@@ -356,22 +393,6 @@ size = Vector3(8.882416, 0.35, 8.3)
 material = ExtResource("5_fuf3a")
 size = Vector3(8.682416, 0.15, 0.15)
 
-[sub_resource type="BoxMesh" id="BoxMesh_pes4l"]
-material = ExtResource("5_fuf3a")
-size = Vector3(6.4845967, 0.35, 8.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_s5e0g"]
-material = ExtResource("5_fuf3a")
-size = Vector3(6.2845964, 0.15, 0.15)
-
-[sub_resource type="BoxMesh" id="BoxMesh_uya8e"]
-material = ExtResource("5_fuf3a")
-size = Vector3(6.9017973, 0.35, 8.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2tiby"]
-material = ExtResource("5_fuf3a")
-size = Vector3(6.701797, 0.15, 0.15)
-
 [sub_resource type="BoxMesh" id="BoxMesh_1m7le"]
 material = ExtResource("5_fuf3a")
 size = Vector3(8.75136, 0.35, 8.3)
@@ -591,6 +612,10 @@ size = Vector3(5.6678534, 0.35, 8.3)
 [sub_resource type="BoxMesh" id="BoxMesh_2yqmv"]
 material = ExtResource("5_fuf3a")
 size = Vector3(5.467853, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pes4l"]
+material = ExtResource("91_50d7c")
+size = Vector3(6.2, 1.35, 0.14)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2cjf7"]
 emission_shape = 3
@@ -1187,12 +1212,6 @@ script = ExtResource("27_5poiv")
 size = Vector3(38, 10, 16)
 material = ExtResource("5_fuf3a")
 
-[node name="BlockCore4" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=164843965 instance=ExtResource("26_5he1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.15, 0)
-script = ExtResource("27_5poiv")
-size = Vector3(38, 10, 54)
-material = ExtResource("5_fuf3a")
-
 [node name="BlockCore5" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=103784701 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.15, 65)
 script = ExtResource("27_5poiv")
@@ -1216,6 +1235,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_0/Decor" unique_id=1949803186 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6835024, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueW_-84_0/Decor" unique_id=750669008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19465, 0)
@@ -1286,6 +1306,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.096442, 0.7, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_1/Decor" unique_id=430753557 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@17" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_1/Decor" unique_id=126568036 instance=ExtResource("61_r4ag1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.096442, 0.7, 4.005)
@@ -1327,6 +1348,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-84_2/Decor" unique_id=244976789 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueW_-84_2/Decor" unique_id=918832868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.703485, 0)
@@ -1366,6 +1388,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.680322, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=1358819052 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.680322, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-84_0/Decor" unique_id=668700370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.938615, 0)
@@ -1403,6 +1426,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.181977, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=55996657 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.181977, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-84_1/Decor" unique_id=366878391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.063713, 0)
@@ -1459,6 +1483,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.447214, 15.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=234370722 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.447214, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@33" type="Node3D" parent="Level/Street/Buildings/AvenueE_-84_2/Decor" unique_id=1870643593 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.447214, 0.9, 4.005)
@@ -2052,6 +2077,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_-38_5/Decor" unique_id=2035358964 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueW_-38_5/Decor" unique_id=1401740758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.320686, 0)
@@ -2118,6 +2144,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1806114, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_0/Decor" unique_id=2014288199 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@97" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_0/Decor" unique_id=2130326443 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1806114, 0.9, 4.005)
@@ -2374,82 +2401,6 @@ transform = Transform3D(0.062126666, 0, -0.9980683, 0, 1, 0, 0.9980683, 0, 0.062
 [node name="@StaticBody3D@236" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_2/Decor" unique_id=1278164674 instance=ExtResource("59_bfu41")]
 transform = Transform3D(-0.02350494, 0, -0.99972373, 0, 1, 0, 0.99972373, 0, -0.02350494, 4.9112077, 0, -0.4)
 
-[node name="AvenueE_-38_3" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1761271365 instance=ExtResource("26_5he1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 5.959621)
-script = ExtResource("27_5poiv")
-size = Vector3(8, 11.2431, 6.1845965)
-material = ExtResource("60_y57op")
-
-[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3" unique_id=668847411]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-
-[node name="FacadeWindow" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1719539209 instance=ExtResource("57_152kg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
-
-[node name="@Node3D@110" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=1120259639 instance=ExtResource("57_152kg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
-
-[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=572066479 instance=ExtResource("56_1epgm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
-
-[node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=252356189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.0731, 0)
-mesh = SubResource("BoxMesh_pes4l")
-
-[node name="Band" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=716627976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 4.07)
-mesh = SubResource("BoxMesh_s5e0g")
-
-[node name="FireEscape" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=713526543 instance=ExtResource("63_sgvw8")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.0922983, 0, -2.4)
-script = ExtResource("64_6nfnn")
-levels = 2
-material = ExtResource("65_4ue30")
-
-[node name="@StaticBody3D@237" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_3/Decor" unique_id=513277941 instance=ExtResource("63_sgvw8")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.0922983, 0, 3.6)
-script = ExtResource("64_6nfnn")
-levels = 2
-material = ExtResource("65_4ue30")
-
-[node name="AvenueE_-38_4" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=269137678 instance=ExtResource("26_5he1u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 16.952818)
-script = ExtResource("27_5poiv")
-size = Vector3(8, 12.692132, 6.601797)
-material = ExtResource("56_r4e17")
-
-[node name="Decor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4" unique_id=625145271]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-
-[node name="FacadeWindowWide" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1492450181 instance=ExtResource("66_k42av")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
-
-[node name="@Node3D@111" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=748134816 instance=ExtResource("66_k42av")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
-
-[node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1391028942 instance=ExtResource("56_1epgm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
-
-[node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1093998474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.522132, 0)
-mesh = SubResource("BoxMesh_uya8e")
-
-[node name="Band" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=2101681397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 4.07)
-mesh = SubResource("BoxMesh_2tiby")
-
-[node name="Dumpster" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1526903001 instance=ExtResource("59_bfu41")]
-transform = Transform3D(-0.028292023, 0, 0.9995997, 0, 1, 0, -0.9995997, 0, -0.028292023, -3.9208984, 0, 1.8)
-
-[node name="@StaticBody3D@238" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=1014895134 instance=ExtResource("59_bfu41")]
-transform = Transform3D(-0.050573625, 0, 0.99872035, 0, 1, 0, -0.99872035, 0, -0.050573625, -3.9208984, 0, -0.4)
-
-[node name="FireEscape" type="StaticBody3D" parent="Level/Street/Buildings/AvenueE_-38_4/Decor" unique_id=783604541 instance=ExtResource("63_sgvw8")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.3008986, 0, 3.6)
-script = ExtResource("64_6nfnn")
-levels = 2
-material = ExtResource("65_4ue30")
-
 [node name="AvenueE_-38_5" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1008285451 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.15, 29.079397)
 script = ExtResource("27_5poiv")
@@ -2470,6 +2421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7628399, 0.7, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=846188176 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7628399, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_-38_5/Decor" unique_id=1592178412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3522, 0)
@@ -2523,6 +2475,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1462398, 9.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_0/Decor" unique_id=452346783 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1462398, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@119" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_0/Decor" unique_id=992750942 instance=ExtResource("66_k42av")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1462398, 0.9, 4.005)
@@ -2582,6 +2535,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4764116, 3.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=599435173 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4764116, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@126" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_1/Decor" unique_id=2137375819 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -2620,6 +2574,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueW_46_2/Decor" unique_id=725499704 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueW_46_2/Decor" unique_id=989724668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.339215, 0)
@@ -2664,6 +2619,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.299794, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=735959730 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@133" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_0/Decor" unique_id=641040314 instance=ExtResource("66_k42av")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.299794, 0.9, 4.005)
@@ -2718,6 +2674,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/AvenueE_46_1/Decor" unique_id=581758241 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2147565, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/AvenueE_46_1/Decor" unique_id=62275619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.499807, 0)
@@ -2742,6 +2699,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=334900353 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.852201, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_N_-64_0/Decor" unique_id=153871314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.414094, 0)
@@ -2760,6 +2718,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.618385, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=841807509 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.618385, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_N_-64_1/Decor" unique_id=221685509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4426327, 0)
@@ -2808,6 +2767,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6370409, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_2/Decor" unique_id=281677892 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@143" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_-64_2/Decor" unique_id=1937545861 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6370409, 0.9, 4.005)
@@ -2846,6 +2806,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=502492601 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8337328, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_S_-64_0/Decor" unique_id=1669441795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.350523, 0)
@@ -2899,6 +2860,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5294586, 15.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_1/Decor" unique_id=662011870 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5294586, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@153" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_1/Decor" unique_id=2118166964 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5294586, 0.9, 4.005)
@@ -2949,6 +2911,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72534, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=498410610 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24178, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@158" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_-64_2/Decor" unique_id=1874490851 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.24178, 0.9, 4.005)
@@ -2996,6 +2959,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1127143, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_0/Decor" unique_id=1276480202 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1127143, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@164" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_0/Decor" unique_id=903371387 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -3040,6 +3004,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1565168212 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0267837, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_N_4_1/Decor" unique_id=1135674005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8139277, 0)
@@ -3061,6 +3026,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4453758, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_N_4_2/Decor" unique_id=1039576515 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4453758, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_N_4_2/Decor" unique_id=2038239478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5211835, 0)
@@ -3111,6 +3077,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1324897048 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6329942, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_S_4_0/Decor" unique_id=1494075603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.106981, 0)
@@ -3146,6 +3113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6399684, 3.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=1622095601 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6399684, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@175" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_1/Decor" unique_id=887285463 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -3206,6 +3174,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.010354, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=596331810 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.010354, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross-42_S_4_2/Decor" unique_id=1462029183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.801285, 0)
@@ -3244,6 +3213,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4565513, 3.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=672157294 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4565513, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@183" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_0/Decor" unique_id=1671813169 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -3287,6 +3257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4892477, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_1/Decor" unique_id=1131466684 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4892477, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@187" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_1/Decor" unique_id=966384713 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4892477, 0.9, 4.005)
@@ -3360,6 +3331,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6385361, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1724605611 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6385361, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_N_-64_2/Decor" unique_id=1564401437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.77381, 0)
@@ -3420,6 +3392,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=86999872 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1556838, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_-64_0/Decor" unique_id=1555164848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.900961, 0)
@@ -3462,6 +3435,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6945127, 0.7, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1091104084 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6945127, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_-64_1/Decor" unique_id=1013400131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.455145, 0)
@@ -3528,6 +3502,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5883234, 12.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=1514066815 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5883234, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@216" type="Node3D" parent="Level/Street/Buildings/Cross42_S_-64_2/Decor" unique_id=2056993620 instance=ExtResource("57_152kg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -3574,6 +3549,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3053012, 3.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_0/Decor" unique_id=1816357833 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3053012, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@220" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_0/Decor" unique_id=476411394 instance=ExtResource("66_k42av")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4.005)
@@ -3620,6 +3596,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5972115, 9.7, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_1/Decor" unique_id=1022211221 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5972115, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@226" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_1/Decor" unique_id=1326699136 instance=ExtResource("61_r4ag1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5972115, 0.7, 4.005)
@@ -3664,6 +3641,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0738127, 6.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=98073234 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0738127, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="@Node3D@229" type="Node3D" parent="Level/Street/Buildings/Cross42_N_4_2/Decor" unique_id=1076899865 instance=ExtResource("66_k42av")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0738127, 0.9, 4.005)
@@ -3700,6 +3678,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3606746, 0, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=62270374 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3606746, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Parapet" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_4_0/Decor" unique_id=828023762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.802918, 0)
@@ -3731,6 +3710,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4425846, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_1/Decor" unique_id=964628531 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4425846, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_4_1/Decor" unique_id=1665931312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.321237, 0)
@@ -3772,6 +3752,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5401348, 0.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_2/Decor" unique_id=1733756479 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5401348, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_4_2/Decor" unique_id=143134617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.275781, 0)
@@ -3805,6 +3786,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 4.005)
 
 [node name="FacadeDoor" type="Node3D" parent="Level/Street/Buildings/Cross42_S_4_3/Decor" unique_id=532167686 instance=ExtResource("56_1epgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.005)
+script = ExtResource("60_esrwe")
 
 [node name="Cornice" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_4_3/Decor" unique_id=805440177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.654924, 0)
@@ -3813,6 +3795,36 @@ mesh = SubResource("BoxMesh_mm77e")
 [node name="Band" type="MeshInstance3D" parent="Level/Street/Buildings/Cross42_S_4_3/Decor" unique_id=1499137449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 4.07)
 mesh = SubResource("BoxMesh_2yqmv")
+
+[node name="BlockCore4b" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=930140974 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.15, -12)
+script = ExtResource("27_5poiv")
+size = Vector3(8, 10, 30)
+material = ExtResource("5_fuf3a")
+
+[node name="BlockCore4c" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1458484641 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.15, 23.5)
+script = ExtResource("27_5poiv")
+size = Vector3(8, 10, 7)
+material = ExtResource("5_fuf3a")
+
+[node name="BlockCore4" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1452732468 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0.15, 0)
+script = ExtResource("27_5poiv")
+size = Vector3(30, 10, 54)
+material = ExtResource("5_fuf3a")
+
+[node name="@StaticBody3D@2" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=674910173 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.15, -12)
+script = ExtResource("27_5poiv")
+size = Vector3(8, 10, 30)
+material = ExtResource("5_fuf3a")
+
+[node name="@StaticBody3D@3" type="StaticBody3D" parent="Level/Street/Buildings" unique_id=1539140222 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.15, 23.5)
+script = ExtResource("27_5poiv")
+size = Vector3(8, 10, 7)
+material = ExtResource("5_fuf3a")
 
 [node name="StreetLamps" type="Node3D" parent="Level/Street" unique_id=1830150557]
 
@@ -3926,6 +3938,713 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.5, 0, 0)
 script = ExtResource("27_5poiv")
 size = Vector3(1, 14, 170)
 material = ExtResource("5_fuf3a")
+
+[node name="MeridianOffice" type="Node3D" parent="Level/Street" unique_id=634435810]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0.15, 11.5)
+
+[node name="Structure" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=489640556]
+
+[node name="FloorLobby" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1648813965 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, -2.25)
+script = ExtResource("27_5poiv")
+size = Vector3(17, 0.1, 4.5)
+material = ExtResource("84_4b36k")
+
+[node name="FloorOffice" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1888057954 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, -10.25)
+script = ExtResource("27_5poiv")
+size = Vector3(17, 0.1, 11.5)
+material = ExtResource("85_1v8b0")
+
+[node name="Ceiling" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1645609155 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -8)
+script = ExtResource("27_5poiv")
+size = Vector3(17, 0.12, 16)
+material = ExtResource("86_683hg")
+
+[node name="Upper" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1630601730 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, -8.1)
+script = ExtResource("27_5poiv")
+size = Vector3(17.4, 9.4, 16.2)
+material = ExtResource("5_fuf3a")
+
+[node name="Parapet" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=28847683 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.72, -8.1)
+script = ExtResource("27_5poiv")
+size = Vector3(17.6, 0.35, 16.4)
+material = ExtResource("5_fuf3a")
+
+[node name="BackWall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1679823543 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.1)
+script = ExtResource("27_5poiv")
+size = Vector3(17.2, 3.2, 0.2)
+material = ExtResource("5_fuf3a")
+
+[node name="SideWallL" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1486071329 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, -8.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.2, 3.2, 16.1)
+material = ExtResource("5_fuf3a")
+
+[node name="SideWallR" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1938822499 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -8.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.2, 3.2, 16.1)
+material = ExtResource("5_fuf3a")
+
+[node name="FrontL" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=725879736 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(5.7, 3.2, 0.2)
+material = ExtResource("5_fuf3a")
+
+[node name="FrontR" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1556968252 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(5.7, 3.2, 0.2)
+material = ExtResource("5_fuf3a")
+
+[node name="LiningBack" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1463318285 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.98)
+script = ExtResource("27_5poiv")
+size = Vector3(16.96, 3.2, 0.04)
+material = ExtResource("87_ow8of")
+
+[node name="LiningL" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1075736569 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.48, 0, -7.99)
+script = ExtResource("27_5poiv")
+size = Vector3(0.04, 3.2, 15.98)
+material = ExtResource("87_ow8of")
+
+[node name="LiningR" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1543454853 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.48, 0, -7.99)
+script = ExtResource("27_5poiv")
+size = Vector3(0.04, 3.2, 15.98)
+material = ExtResource("87_ow8of")
+
+[node name="LiningFrontL" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1011461307 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.74, 0, -0.07)
+script = ExtResource("27_5poiv")
+size = Vector3(5.4799995, 3.2, 0.04)
+material = ExtResource("87_ow8of")
+
+[node name="LiningFrontR" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=751118027 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.74, 0, -0.07)
+script = ExtResource("27_5poiv")
+size = Vector3(5.4799995, 3.2, 0.04)
+material = ExtResource("87_ow8of")
+
+[node name="GlassL" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1858254817 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.025, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(1.95, 3.2, 0.04)
+material = ExtResource("88_hj4tt")
+
+[node name="GlassR" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1670937102 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.025, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(1.95, 3.2, 0.04)
+material = ExtResource("88_hj4tt")
+
+[node name="GlassTransom" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=464604857 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(2.1, 1, 0.04)
+material = ExtResource("88_hj4tt")
+
+[node name="Mullion" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1669097744 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.08, 3.2, 0.1)
+material = ExtResource("89_kqx4a")
+
+[node name="@StaticBody3D@4" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=45494044 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.08, 3.2, 0.1)
+material = ExtResource("89_kqx4a")
+
+[node name="@StaticBody3D@5" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1987047027 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.08, 3.2, 0.1)
+material = ExtResource("89_kqx4a")
+
+[node name="@StaticBody3D@6" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1367457160 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(0.08, 3.2, 0.1)
+material = ExtResource("89_kqx4a")
+
+[node name="TransomBar" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1505789903 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0.05)
+script = ExtResource("27_5poiv")
+size = Vector3(2.1, 0.08, 0.1)
+material = ExtResource("89_kqx4a")
+
+[node name="EntranceDoorL" type="AnimatableBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=718225198 instance=ExtResource("90_pfcs8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0.05)
+script = ExtResource("8_od4ux")
+open_angle = 90.0
+prompt_open = "Abrir a porta de vidro"
+prompt_close = "Fechar a porta de vidro"
+
+[node name="EntranceDoorR" type="AnimatableBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=532856808 instance=ExtResource("90_pfcs8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0, 0.05)
+script = ExtResource("8_od4ux")
+open_angle = -90.0
+prompt_open = "Abrir a porta de vidro"
+prompt_close = "Fechar a porta de vidro"
+
+[node name="PartitionA" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1326718402 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0649996, 0, -4.5)
+script = ExtResource("27_5poiv")
+size = Vector3(6.8299994, 3.2, 0.15)
+material = ExtResource("87_ow8of")
+
+[node name="PartitionB" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=966841923 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9699998, 0, -4.5)
+script = ExtResource("27_5poiv")
+size = Vector3(9.0199995, 3.2, 0.15)
+material = ExtResource("87_ow8of")
+
+[node name="PartitionTop" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1769987763 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.095, 2.12, -4.5)
+script = ExtResource("27_5poiv")
+size = Vector3(1.1099999, 1.08, 0.15)
+material = ExtResource("87_ow8of")
+
+[node name="DoorOpenSpace" type="AnimatableBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1447198818 instance=ExtResource("7_ro3en")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.62, 0, -4.5)
+script = ExtResource("8_od4ux")
+open_angle = 90.0
+
+[node name="EastA" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1029640353 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -5.36)
+script = ExtResource("27_5poiv")
+size = Vector3(0.15, 3.2, 1.5799999)
+material = ExtResource("87_ow8of")
+
+[node name="EastB" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1992491183 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -8.855)
+script = ExtResource("27_5poiv")
+size = Vector3(0.15, 3.2, 3.1899996)
+material = ExtResource("87_ow8of")
+
+[node name="EastC" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=838902454 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -13.77)
+script = ExtResource("27_5poiv")
+size = Vector3(0.15, 3.2, 4.419999)
+material = ExtResource("87_ow8of")
+
+[node name="EastTop1" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=560549464 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.12, -6.705)
+script = ExtResource("27_5poiv")
+size = Vector3(0.15, 1.08, 1.1100001)
+material = ExtResource("87_ow8of")
+
+[node name="EastTop2" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=991436977 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.12, -11.005)
+script = ExtResource("27_5poiv")
+size = Vector3(0.15, 1.08, 1.1100006)
+material = ExtResource("87_ow8of")
+
+[node name="SupervisorConf" type="StaticBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=1423339346 instance=ExtResource("26_5he1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5299997, 0, -9)
+script = ExtResource("27_5poiv")
+size = Vector3(5.8999996, 3.2, 0.15)
+material = ExtResource("87_ow8of")
+
+[node name="DoorSupervisor" type="AnimatableBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=58769210 instance=ExtResource("7_ro3en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -6.18)
+script = ExtResource("8_od4ux")
+open_angle = -90.0
+
+[node name="DoorConference" type="AnimatableBody3D" parent="Level/Street/MeridianOffice/Structure" unique_id=87353719 instance=ExtResource("7_ro3en")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -10.48)
+script = ExtResource("8_od4ux")
+open_angle = -90.0
+
+[node name="RainBlock" type="GPUParticlesCollisionBox3D" parent="Level/Street/MeridianOffice/Structure" unique_id=515664390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -8.1)
+size = Vector3(17.6, 14, 16.6)
+
+[node name="Facade" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=1681536554]
+
+[node name="SignBoard" type="MeshInstance3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1419607325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, 0.12)
+mesh = SubResource("BoxMesh_pes4l")
+
+[node name="SignLogo" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=699377109 instance=ExtResource("92_ruytr")]
+transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 3.95, 0.2)
+
+[node name="SignLight" type="OmniLight3D" parent="Level/Street/MeridianOffice/Facade" unique_id=2100271765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 1.4)
+light_color = Color(0.8, 0.9, 1, 1)
+light_energy = 1.4
+omni_range = 5.5
+
+[node name="FacadeWindow" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=662081391 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 4.9, 0.005)
+
+[node name="@Node3D@7" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1612527839 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.9, 0.005)
+
+[node name="@Node3D@8" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1047227113 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, 0.005)
+
+[node name="@Node3D@9" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1243770196 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.9, 0.005)
+
+[node name="@Node3D@10" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=746779132 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.9, 0.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=234244035 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7.9, 0.005)
+
+[node name="@Node3D@11" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=2097470137 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 7.9, 0.005)
+
+[node name="@Node3D@12" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1476537490 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, 0.005)
+
+[node name="@Node3D@13" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=266243552 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 7.9, 0.005)
+
+[node name="@Node3D@14" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1648565551 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 7.9, 0.005)
+
+[node name="@Node3D@15" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1953169358 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 10.9, 0.005)
+
+[node name="@Node3D@16" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=2009535030 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 10.9, 0.005)
+
+[node name="@Node3D@17" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=237254762 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.9, 0.005)
+
+[node name="@Node3D@18" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=835985315 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 10.9, 0.005)
+
+[node name="@Node3D@19" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=946166327 instance=ExtResource("57_152kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 10.9, 0.005)
+
+[node name="@Node3D@20" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1570486966 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0.9, 0.155)
+
+[node name="@Node3D@21" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1957544022 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.9, 0.155)
+
+[node name="@Node3D@22" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1715235365 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.9, 0.155)
+
+[node name="@Node3D@23" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=1875590075 instance=ExtResource("58_r4e17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.9, 0.155)
+
+[node name="SecurityCamera" type="Node3D" parent="Level/Street/MeridianOffice/Facade" unique_id=674157081 instance=ExtResource("68_gr8w0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 2.9, 0.25)
+script = ExtResource("69_673bd")
+
+[node name="Lobby" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=72386997]
+
+[node name="ReceptionDesk" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=990562748 instance=ExtResource("93_la3dr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -2.6)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1371088301 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.2, 0, -3.5)
+
+[node name="CrtMonitor0" type="Node3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=290057991 instance=ExtResource("95_wi1le")]
+transform = Transform3D(-0.95533645, 0, -0.29552025, 0, 1, 0, 0.29552025, 0, -0.95533645, 4.8, 0.757, -2.75)
+
+[node name="LogoWall" type="Node3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=2122932315 instance=ExtResource("92_ruytr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.35, -4.41)
+
+[node name="Sofa" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1237501311 instance=ExtResource("96_o7pr5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -3.6)
+
+[node name="PlantTall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=462145700 instance=ExtResource("97_hyj2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0, -3.9)
+
+[node name="@StaticBody3D@24" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1937990410 instance=ExtResource("97_hyj2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0, -0.6)
+
+[node name="PlantSmall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=80060573 instance=ExtResource("98_vuqay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -0.5)
+
+[node name="WaterCooler" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=836844929 instance=ExtResource("99_wfmv0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.15, 0, -1.2)
+script = ExtResource("100_wxrqn")
+
+[node name="PosterMemory0" type="Node3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=655708400 instance=ExtResource("101_n756u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.6, -4.41)
+
+[node name="PosterMemory2" type="Node3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1723813780 instance=ExtResource("102_k33j2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.44, 1.6, -2.4)
+
+[node name="Wastebasket" type="StaticBody3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1052621111 instance=ExtResource("103_2cjf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -3.3)
+
+[node name="LobbyClock" type="Node3D" parent="Level/Street/MeridianOffice/Lobby" unique_id=1721173283 instance=ExtResource("29_kjtvk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.55, -4.41)
+
+[node name="OpenSpace" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=1539076235]
+
+[node name="Workstation0" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=546015285]
+transform = Transform3D(0.9999381, 0, -0.011128103, 0, 1, 0, 0.011128103, 0, 0.9999381, -5.6, 0, -7)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=1101122812 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor0" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=1615185591 instance=ExtResource("95_wi1le")]
+transform = Transform3D(0.9972936, 0, 0.073522106, 0, 1, 0, -0.073522106, 0, 0.9972936, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=2135467032 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.9995616, 0, 0.02960706, 0, 1, 0, -0.02960706, 0, 0.9995616, -0.15, 0.7575, 0.16)
+
+[node name="DeskClutter" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=1770059340 instance=ExtResource("106_407df")]
+transform = Transform3D(0.99552405, 0, 0.09450883, 0, 1, 0, -0.09450883, 0, 0.99552405, 0.42, 0.7575, 0.05)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=1042795908 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.9768779, 0, 0.21379781, 0, 1, 0, -0.21379781, 0, 0.9768779, -0.2373622, 0, 0.95307463)
+
+[node name="Wastebasket" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation0" unique_id=1377123531 instance=ExtResource("103_2cjf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0.1)
+
+[node name="Workstation1" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1107901928]
+transform = Transform3D(0.9999241, 0, -0.0123180775, 0, 1, 0, 0.0123180775, 0, 0.9999241, -1, 0, -7)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation1" unique_id=199245827 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor1" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation1" unique_id=2118488171 instance=ExtResource("107_4sqen")]
+transform = Transform3D(0.9992405, 0, 0.03896698, 0, 1, 0, -0.03896698, 0, 0.9992405, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation1" unique_id=1794686926 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.9999934, 0, -0.0036415376, 0, 1, 0, 0.0036415376, 0, 0.9999934, -0.15, 0.7575, 0.16)
+
+[node name="DeskClutter" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation1" unique_id=447071224 instance=ExtResource("106_407df")]
+transform = Transform3D(0.8373564, 0, -0.5466574, 0, 1, 0, 0.5466574, 0, 0.8373564, 0.42, 0.7575, 0.05)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation1" unique_id=926399900 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.9509202, 0, -0.3094361, 0, 1, 0, 0.3094361, 0, 0.9509202, 0.036035, 0, 0.8581386)
+
+[node name="Workstation2" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=2142837444]
+transform = Transform3D(0.99999714, 0, 0.002380367, 0, 1, 0, -0.002380367, 0, 0.99999714, -5.6, 0, -10)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=728410355 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor2" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=335345129 instance=ExtResource("108_w6a6y")]
+transform = Transform3D(0.9990382, 0, 0.043847267, 0, 1, 0, -0.043847267, 0, 0.9990382, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=909467483 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.9975496, 0, -0.06996283, 0, 1, 0, 0.06996283, 0, 0.9975496, -0.15, 0.7575, 0.16)
+
+[node name="DeskClutter" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=916927194 instance=ExtResource("106_407df")]
+transform = Transform3D(0.9075753, 0, -0.41988927, 0, 1, 0, 0.41988927, 0, 0.9075753, 0.42, 0.7575, 0.05)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=463547243 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.90989083, 0, -0.41484782, 0, 1, 0, 0.41484782, 0, 0.90989083, -0.11072889, 0, 0.79752856)
+
+[node name="Wastebasket" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation2" unique_id=995493452 instance=ExtResource("103_2cjf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0.1)
+
+[node name="Workstation3" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1156567940]
+transform = Transform3D(0.99999994, 0, 0.0003477279, 0, 1, 0, -0.0003477279, 0, 0.99999994, -1, 0, -10)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation3" unique_id=262336985 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor3" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation3" unique_id=837413823 instance=ExtResource("109_knlx5")]
+transform = Transform3D(0.9947009, 0, -0.10281091, 0, 1, 0, 0.10281091, 0, 0.9947009, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation3" unique_id=1644328828 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.99855936, 0, 0.053658206, 0, 1, 0, -0.053658206, 0, 0.99855936, -0.15, 0.7575, 0.16)
+
+[node name="DeskClutter" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation3" unique_id=1507813837 instance=ExtResource("106_407df")]
+transform = Transform3D(0.9827723, 0, -0.18482044, 0, 1, 0, 0.18482044, 0, 0.9827723, 0.42, 0.7575, 0.05)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation3" unique_id=687446969 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.9778602, 0, -0.20925927, 0, 1, 0, 0.20925927, 0, 0.9778602, -0.05258952, 0, 0.93332934)
+
+[node name="Workstation4" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1115729477]
+transform = Transform3D(0.9999999, 0, -0.0005424395, 0, 1, 0, 0.0005424395, 0, 0.9999999, -5.6, 0, -13)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation4" unique_id=1802578038 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor0" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation4" unique_id=1072155540 instance=ExtResource("95_wi1le")]
+transform = Transform3D(0.99177635, 0, 0.12798321, 0, 1, 0, -0.12798321, 0, 0.99177635, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation4" unique_id=142670832 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.99900764, 0, -0.044538718, 0, 1, 0, 0.044538718, 0, 0.99900764, -0.15, 0.7575, 0.16)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation4" unique_id=1786160912 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.993568, 0, 0.11323681, 0, 1, 0, -0.11323681, 0, 0.993568, 0.05859831, 0, 0.76706725)
+
+[node name="Workstation5" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1559320556]
+transform = Transform3D(0.99998504, 0, -0.005468006, 0, 1, 0, 0.005468006, 0, 0.99998504, -1, 0, -13)
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation5" unique_id=418859274 instance=ExtResource("104_4e8e3")]
+
+[node name="CrtMonitor1" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation5" unique_id=105878636 instance=ExtResource("107_4sqen")]
+transform = Transform3D(0.995419, 0, -0.09560848, 0, 1, 0, 0.09560848, 0, 0.995419, -0.2, 0.7575, -0.12)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation5" unique_id=956160918 instance=ExtResource("105_5gihh")]
+transform = Transform3D(0.99798024, 0, 0.06352495, 0, 1, 0, -0.06352495, 0, 0.99798024, -0.15, 0.7575, 0.16)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation5" unique_id=454623452 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.91797847, 0, 0.3966303, 0, 1, 0, -0.3966303, 0, 0.91797847, -0.24375296, 0, 0.85755104)
+
+[node name="Wastebasket" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace/Workstation5" unique_id=1098223490 instance=ExtResource("103_2cjf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0.1)
+
+[node name="ServerRack" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=233763269 instance=ExtResource("110_pes4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0, -15.3)
+
+[node name="@StaticBody3D@25" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=426408164 instance=ExtResource("110_pes4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -15.3)
+
+[node name="FilingCabinet" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1696393074 instance=ExtResource("111_s5e0g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -15.6)
+
+[node name="@StaticBody3D@26" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1914014576 instance=ExtResource("111_s5e0g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, -15.6)
+
+[node name="@StaticBody3D@27" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=553991958 instance=ExtResource("111_s5e0g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -15.6)
+
+[node name="WaterCooler" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1028105398 instance=ExtResource("99_wfmv0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.15, 0, -5.4)
+script = ExtResource("100_wxrqn")
+
+[node name="Whiteboard0" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1324949633 instance=ExtResource("112_uya8e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.43, 1.55, -8.5)
+
+[node name="Whiteboard1" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1749588645 instance=ExtResource("113_2tiby")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.43, 1.55, -12.4)
+
+[node name="Whiteboard2" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1429694932 instance=ExtResource("114_1m7le")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -15.93)
+
+[node name="PosterMemory1" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=149425473 instance=ExtResource("115_qqwal")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 1.6, -4.59)
+
+[node name="PosterMemory3" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=763735412 instance=ExtResource("116_qr8e4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.4, 1.6, -4.59)
+
+[node name="PosterMemory0" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=1792197263 instance=ExtResource("101_n756u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.41, 1.6, -8.6)
+
+[node name="PosterMemory2" type="Node3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=320096020 instance=ExtResource("102_k33j2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.41, 1.6, -13.6)
+
+[node name="PlantTall" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=506146948 instance=ExtResource("97_hyj2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -15.4)
+
+[node name="@StaticBody3D@28" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=438881628 instance=ExtResource("97_hyj2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -13.9)
+
+[node name="PlantSmall" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=456354071 instance=ExtResource("98_vuqay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -5.1)
+
+[node name="@StaticBody3D@29" type="StaticBody3D" parent="Level/Street/MeridianOffice/OpenSpace" unique_id=472181217 instance=ExtResource("98_vuqay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -15.5)
+
+[node name="Supervisor" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=1000692690]
+
+[node name="Desk" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1281218240 instance=ExtResource("104_4e8e3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -7.6)
+
+[node name="CrtMonitor3" type="Node3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1813867292 instance=ExtResource("109_knlx5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.2, 0.7575, -7.48)
+
+[node name="Keyboard" type="Node3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1923820298 instance=ExtResource("105_5gihh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.15, 0.7575, -7.76)
+
+[node name="DeskClutter" type="Node3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1975552635 instance=ExtResource("106_407df")]
+transform = Transform3D(-0.41614684, 0, 0.9092974, 0, 1, 0, -0.9092974, 0, -0.41614684, 5.5, 0.7575, -7.6)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=320042901 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -8.4)
+
+[node name="@StaticBody3D@30" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1809166431 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 5.6, 0, -6.4)
+
+[node name="FilingCabinet" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1518132696 instance=ExtResource("111_s5e0g")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.1, 0, -5.2)
+
+[node name="@StaticBody3D@31" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1320328022 instance=ExtResource("111_s5e0g")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.1, 0, -5.75)
+
+[node name="PlantSmall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=566323901 instance=ExtResource("98_vuqay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8.6)
+
+[node name="PosterMemory3" type="Node3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=2147413214 instance=ExtResource("116_qr8e4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.43, 1.6, -7.2)
+
+[node name="NamePlate" type="Label3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=323594547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.8, -7.23)
+pixel_size = 0.0012
+modulate = Color(0.15, 0.12, 0.08, 1)
+text = "A. AUREL
+Supervisor de turno"
+font_size = 22
+outline_size = 0
+
+[node name="DoorSign" type="Label3D" parent="Level/Street/MeridianOffice/Supervisor" unique_id=1957638635]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.41, 2.35, -6.7)
+pixel_size = 0.002
+modulate = Color(0.9, 0.88, 0.8, 1)
+text = "SUPERVISOR"
+font_size = 28
+outline_size = 4
+
+[node name="Conference" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=806947778]
+
+[node name="ConferenceTable" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=1542740273 instance=ExtResource("117_d7502")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5, 0, -12.5)
+
+[node name="OfficeChair" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=622268894 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-0.2491851, 0, -0.96845585, 0, 1, 0, 0.96845585, 0, -0.2491851, 4.55, 0, -11.3)
+
+[node name="@StaticBody3D@32" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=98989471 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.20040867, 0, 0.97971237, 0, 1, 0, -0.97971237, 0, 0.20040867, 6.45, 0, -11.3)
+
+[node name="@StaticBody3D@33" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=30717314 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-0.06310824, 0, -0.9980067, 0, 1, 0, 0.9980067, 0, -0.06310824, 4.55, 0, -12.5)
+
+[node name="@StaticBody3D@34" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=1212779317 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-0.010186302, 0, 0.99994814, 0, 1, 0, -0.99994814, 0, -0.010186302, 6.45, 0, -12.5)
+
+[node name="@StaticBody3D@35" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=1769094503 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-0.27358016, 0, -0.9618492, 0, 1, 0, 0.9618492, 0, -0.27358016, 4.55, 0, -13.7)
+
+[node name="@StaticBody3D@36" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=1499833323 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(0.011995461, 0, 0.99992806, 0, 1, 0, -0.99992806, 0, 0.011995461, 6.45, 0, -13.7)
+
+[node name="@StaticBody3D@37" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=973323807 instance=ExtResource("94_hcsi8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5, 0, -14.75)
+
+[node name="Whiteboard2" type="Node3D" parent="Level/Street/MeridianOffice/Conference" unique_id=274666774 instance=ExtResource("114_1m7le")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.43, 1.55, -12.5)
+
+[node name="PosterMemory1" type="Node3D" parent="Level/Street/MeridianOffice/Conference" unique_id=756593573 instance=ExtResource("115_qqwal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.6, -15.93)
+
+[node name="PlantTall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=1231566387 instance=ExtResource("97_hyj2l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0, -9.6)
+
+[node name="PlantSmall" type="StaticBody3D" parent="Level/Street/MeridianOffice/Conference" unique_id=2042670999 instance=ExtResource("98_vuqay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -15.4)
+
+[node name="ConferenceClock" type="Node3D" parent="Level/Street/MeridianOffice/Conference" unique_id=37862114 instance=ExtResource("29_kjtvk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5, 2.55, -9.09)
+
+[node name="DoorSign" type="Label3D" parent="Level/Street/MeridianOffice/Conference" unique_id=959039731]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.41, 2.35, -11)
+pixel_size = 0.002
+modulate = Color(0.9, 0.88, 0.8, 1)
+text = "SALA DE REUNIÕES"
+font_size = 28
+outline_size = 4
+
+[node name="Lights" type="Node3D" parent="Level/Street/MeridianOffice" unique_id=226769165]
+
+[node name="CeilingPanel" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1245457848 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.2, -6)
+
+[node name="@Node3D@38" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1528344663 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.2, -9)
+
+[node name="@Node3D@39" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1057617855 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.2, -12)
+
+[node name="@Node3D@40" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1924993775 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.2, -15)
+
+[node name="@Node3D@41" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=416798064 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 3.2, -6)
+
+[node name="@Node3D@42" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1529774299 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 3.2, -9)
+
+[node name="@Node3D@43" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=992051094 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 3.2, -12)
+
+[node name="@Node3D@44" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=327161742 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 3.2, -15)
+
+[node name="@Node3D@45" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1149657534 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -6)
+
+[node name="@Node3D@46" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=2143594313 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -9)
+
+[node name="@Node3D@47" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=617958986 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -12)
+
+[node name="@Node3D@48" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=8312010 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -15)
+
+[node name="@Node3D@49" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1258870858 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.2, -2.2)
+
+[node name="@Node3D@50" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1589064218 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.2, -2.2)
+
+[node name="@Node3D@51" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1016808785 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, -2.2)
+
+[node name="@Node3D@52" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1798943585 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.2, -6.8)
+
+[node name="@Node3D@53" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1872833979 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.2, -11)
+
+[node name="@Node3D@54" type="Node3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1531680221 instance=ExtResource("118_avynn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.2, -14)
+
+[node name="LobbyLight" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1134395482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -2.3)
+light_color = Color(0.86, 0.95, 0.9, 1)
+light_energy = 1.1
+omni_range = 7.5
+omni_attenuation = 1.2
+
+[node name="OpenLight1" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=450910490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.9, -7.5)
+light_color = Color(0.86, 0.95, 0.9, 1)
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="OpenLight2" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1938141727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.9, -7.5)
+light_color = Color(0.86, 0.95, 0.9, 1)
+omni_range = 6.0
+omni_attenuation = 1.2
+script = ExtResource("119_eo1ke")
+
+[node name="OpenLight3" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1956973480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.9, -13)
+light_color = Color(0.86, 0.95, 0.9, 1)
+light_energy = 0.9
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="OpenLight4" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=1364834502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.9, -13)
+light_color = Color(0.86, 0.95, 0.9, 1)
+light_energy = 0.9
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="SupervisorLight" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=102102382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.9, -6.8)
+light_color = Color(0.86, 0.95, 0.9, 1)
+light_energy = 0.9
+omni_attenuation = 1.2
+
+[node name="ConferenceLight" type="OmniLight3D" parent="Level/Street/MeridianOffice/Lights" unique_id=422131485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.9, -12.5)
+light_color = Color(0.86, 0.95, 0.9, 1)
+omni_range = 6.0
+omni_attenuation = 1.2
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=897850859 instance=ExtResource("28_kf5aa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, 0.2, 4.6)

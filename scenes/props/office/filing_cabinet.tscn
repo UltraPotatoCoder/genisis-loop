@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/office/filing_cabinet.res" id="1_g8u72"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_esqxi"]
+size = Vector3(0.47, 1.32, 0.62)
+
+[node name="FilingCabinet" type="StaticBody3D" unique_id=1696393074]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1389125533]
+mesh = ExtResource("1_g8u72")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=60952642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("BoxShape3D_esqxi")
