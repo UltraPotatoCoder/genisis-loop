@@ -155,5 +155,5 @@ interact={
 
 [rendering]
 
-scaling_3d/scale=0.5
+scaling_3d/scale=1.0
 environment/defaults/default_clear_color=Color(0.32, 0.29, 0.2, 1)

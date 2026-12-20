@@ -40,4 +40,4 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - O pombo morto pode ser apanhado (fica guardado na flag `took_pigeon`).
 
 ## Estilo visual
-PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. O render 3D corre a metade da resolução para dar o aspeto da época.
+PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. O jogo renderiza a 720p e as texturas são de 1024 px.

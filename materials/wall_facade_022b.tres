@@ -2,15 +2,15 @@
 
 [ext_resource type="Texture2D" path="res://textures/facade_022b/facade_022b_color.png" id="1_myd6i"]
 [ext_resource type="Texture2D" path="res://textures/facade_022b/facade_022b_emission.png" id="2_lfffc"]
-[ext_resource type="Texture2D" path="res://textures/facade_022b/facade_022b_roughness.png" id="3_f46vc"]
 
 [resource]
-albedo_color = Color(0.62, 0.62, 0.62, 1)
+albedo_color = Color(0.85, 0.85, 0.85, 1)
 albedo_texture = ExtResource("1_myd6i")
-roughness_texture = ExtResource("3_f46vc")
+metallic_specular = 0.15
 emission_enabled = true
 emission = Color(1, 0.85, 0.6, 1)
-emission_energy_multiplier = 0.18
+emission_energy_multiplier = 0.5
+emission_operator = 1
 emission_texture = ExtResource("2_lfffc")
 uv1_scale = Vector3(0.033333335, 0.033333335, 0.033333335)
 uv1_triplanar = true
