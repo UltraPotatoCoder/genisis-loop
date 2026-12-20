@@ -52,6 +52,7 @@ func _start_day() -> void:
 			for c in n.get_children():
 				if c is CollisionShape3D:
 					c.disabled = not n.visible
+	get_tree().call_group("loop_reset", "reset_loop")
 	player.global_transform = spawn.global_transform
 	player.velocity = Vector3.ZERO
 	player.get_node("Head").rotation = Vector3.ZERO

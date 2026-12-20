@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1_oj7qf"]
+[ext_resource type="Material" path="res://materials/wall_brick.tres" id="2_qho2g"]
+
+[node name="Block" type="StaticBody3D" unique_id=362913987]
+script = ExtResource("1_oj7qf")
+material = ExtResource("2_qho2g")

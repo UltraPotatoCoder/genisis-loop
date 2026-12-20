@@ -16,9 +16,9 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 
 - `scenes/main.tscn`: o nível de Vesper, que junta tudo
 - `scenes/player.tscn`: o jogador e o HUD
-- `scenes/characters/`: personagens (`mara.tscn`)
+- `scenes/characters/`: personagens (`mara.tscn`, `citizen.tscn` para os transeuntes)
 - `scenes/props/furniture/`: cama, mesa de cabeceira com despertador, secretária, rádio, cadeira, roupeiro, candeeiros, tapete
-- `scenes/props/street/`: candeeiro de rua
+- `scenes/props/street/`: candeeiro de rua e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
 - `scenes/props/interactive/`: nota legível e o pombo
 - `scenes/fx/ps2_filter.tscn`: o filtro PS2 amarelado (põe numa cena qualquer para ter o mesmo look)
 - `materials/`: materiais partilhados (`.tres`); mudar um material muda todos os objetos que o usam
@@ -28,6 +28,8 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - `Planning and Brainstorm/`: documentos de história, lore e referências visuais
 
 ### Reutilizar objetos
+- Prédios, estradas e passeios são instâncias de `block.tscn`: muda `size` e `material` no Inspector e a malha e a colisão atualizam sozinhas.
+- Os transeuntes (`citizen.tscn`) andam entre `point_a` e `point_b`; podes mudar cores, velocidade e frases no Inspector. Repetem o mesmo percurso em cada loop.
 - Arrasta uma cena de `scenes/props/` para o nível no editor para criar outra cópia.
 - A nota (`note.tscn`) tem `text`, `flag` e `prompt` no Inspector: cada cópia pode ter um texto diferente.
 - Para um objeto novo interativo, herda de `scripts/interactable.gd` e implementa `interact(player)`.

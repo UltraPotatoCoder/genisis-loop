@@ -1,9 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://textures/asphalt.png" id="1_0xdjr"]
+[ext_resource type="Texture2D" path="res://textures/road_009c/road_009c_color.png" id="1_ja2hu"]
+[ext_resource type="Texture2D" path="res://textures/road_009c/road_009c_ao.png" id="2_mu7s3"]
+[ext_resource type="Texture2D" path="res://textures/road_009c/road_009c_roughness.png" id="3_vpg8n"]
 
 [resource]
-albedo_texture = ExtResource("1_0xdjr")
-roughness = 0.35
-uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("1_ja2hu")
+roughness_texture = ExtResource("3_vpg8n")
+ao_enabled = true
+ao_texture = ExtResource("2_mu7s3")
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
