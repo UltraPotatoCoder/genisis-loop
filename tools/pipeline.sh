@@ -1,8 +1,12 @@
 #!/bin/bash
+# Regenera scenes/main.tscn a partir da cidade base + scripts de construção (idempotente).
+# Uso: GODOT=/caminho/godot tools/pipeline.sh [pasta_do_projeto]
+# Atenção: apaga alterações feitas à mão em main.tscn que não estejam nestes scripts.
 set -e
-G=/tmp/godot/Godot_v4.8-stable_linux.x86_64
-cp /tmp/main_base_city.tscn /tmp/gl/scenes/main.tscn
+G=${GODOT:-godot}
+P=${1:-$(cd "$(dirname "$0")/.." && pwd)}
+T="$(cd "$(dirname "$0")" && pwd)"
+cp "$T/main_base_city.tscn.txt" "$P/scenes/main.tscn"
 for s in city office world_extra; do
-  [ -f /tmp/build/$s.gd ] || continue
-  $G --headless --path /tmp/gl --script /tmp/build/$s.gd 2>&1 | grep -E "^(main|office|extra)|SCRIPT ERROR|Parse Error|ERROR: .*res://" | head -20
+  "$G" --headless --path "$P" --script "$T/$s.gd" 2>&1 | grep -E "^(main|office|extra)|SCRIPT ERROR|Parse Error|ERROR: .*res://" | head -20
 done

@@ -1,0 +1,137 @@
+# Genisis Loop: contexto do projeto
+
+> **Regra:** depois de **qualquer** alteração ao jogo, venha de que conversa vier, atualiza este ficheiro.
+> Acrescenta uma entrada ao **Registo de alterações**, com a data, o commit e o que mudou, e corrige as secções acima se deixarem de estar certas.
+> Este ficheiro está na raiz da pasta do jogo e do repositório. Para dar contexto a uma conversa nova, partilha-o no início.
+
+## Resumo
+- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado denso, filtro amarelo). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
+- **Motor:** Godot 4.8 (Forward+), GDScript.
+- **Repositório:** https://github.com/UltraPotatoCoder/genisis-loop (público, branch `main`).
+- **Pasta no PC do Tyrone:** `C:\Users\guica\Desktop\Genisis Loop`. É a raiz do projeto, onde está o `project.godot`.
+- **Documentos de história:** em `Planning and Brainstorm/` (Game Pitch, Lore Bible, Story Bible, The Drift, Game Plan e `direcao-de-arte.md`).
+
+## Como trabalhar com o Tyrone
+- Responder sempre em **português de Portugal**.
+- Fazer **um commit para o GitHub a cada atualização média ou grande**. As mensagens de commit são em português.
+- Depois de cada alteração, copiar os ficheiros mudados para a pasta do PC. Não copiar os `.import`, porque o Godot gera-os.
+- Mostrar o resultado com renders ou capturas sempre que a mudança for visual.
+- As texturas que ele envia vão para `textures/new/`, que está no `.gitignore` e tem `.gdignore`. As versões usadas no jogo ficam em `textures/<nome>/`.
+- Usar só fontes locais e livres, nunca descarregadas da web. Para já são Liberation e DejaVu.
+- Publicar uma Release no GitHub só com o OK dele.
+- As notas do god mode estão em `dev_notes/notes.json`, com capturas em `dev_notes/shots/`, na pasta do PC. Quando ele pedir "analisa as notas", lê esses ficheiros, faz as mudanças e põe `"estado": "resolvida"` em cada nota tratada.
+
+## História e lore (resumo)
+- **Eli Marsh**, 34 anos, trabalha no turno da noite como funcionário da **Meridian Records**, uma empresa que arquiva memórias no **Ledger**. Ele é a **iteração 412**.
+- **Outras personagens:** a vizinha **Mara Voss**, o **Supervisor Aurel** e o **Dr. Hollis Reed**.
+- **Motivos recorrentes:**
+  - O despertador das **06:47**.
+  - A chuva que se repete a cada **38 segundos**, com o mesmo trovão.
+  - O erro de escrita **GENISIS**.
+  - **The Drift**.
+  - O slogan "Enquanto alguém estiver a ver, está tudo bem."
+- **Loop do Ato 1:**
+  - O dia dura 300 s reais. A hora do jogo começa às 06:47 e avança 12 vezes mais depressa.
+  - Dormir ou esperar até ao fim do dia reinicia o loop.
+  - A Mara lembra-se de mais em cada loop e no 3.º dá uma nota.
+  - A partir do 2.º loop aparece um papel colado num candeeiro.
+  - O pombo morto ativa a flag `took_pigeon`.
+
+## Controlos
+- **WASD** anda · **Shift** corre · **rato** olha · **E** interage · **Esc** solta o rato · **F11** alterna entre janela e ecrã inteiro.
+- **Manter a roda do rato carregada:** zoom x2.
+- **Comando** (Xbox ou 8BitDo em modo X-input): stick esquerdo anda · stick direito olha · A interage · B fecha · L3 ou LB corre · LT faz zoom.
+- **God mode** (só em builds de debug, ou seja, ao correr a partir do editor):
+  - F1 abre o painel com Tempo, Teleporte, Notas, Mundo e Ajuda.
+  - F2 voar · F3 parar o tempo · F4 info no ecrã · F5 nota com marcador e captura
+  - F6 teleportar para onde olhas · F7 voltar ao sítio anterior · F8 marcadores
+  - Com o painel aberto, um clique direito no mundo teleporta para esse ponto.
+
+## Estrutura técnica
+- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Sair). O nível é `scenes/main.tscn` (nó raiz "Vesper").
+- **Autoloads:** `GameState` (`scripts/game_state.gd`: flags, consciência, `loop_count`) e `GodMode` (`scripts/dev/god_mode.gd`).
+- **Nós principais em `main.tscn`:**
+  - `Level/Apartment`, `Level/NPCs` (Mara e Citizens), `Level/Street` (Roads, Buildings, StreetLamps, MeridianOffice, StreetLife, Ads e Traffic)
+  - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
+- **Objetos modulares:** cada prop é uma cena em `scenes/props/<categoria>/`. Os scripts `@tool` constroem a geometria em código, por exemplo:
+  - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
+  - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
+- **Personagens:** dois corpos low-poly gerados por `scripts/humanoid.gd`. O aspeto vem de um look em `characters/looks/*.tres`, que inclui `face_texture` para pôr uma foto real.
+- **Áudio:**
+  - Os passos dependem da superfície: `audio/steps/step_<superfície>_<n>.wav`, com as superfícies pavement, road, wood, carpet e metal.
+  - A porta range (`audio/door/door_creak.wav`).
+  - O vento ambiente fica entre 5% e 30% na rua e calado dentro dos edifícios.
+  - A chuva fica abafada dentro de casa.
+- **Ferramentas de construção (`tools/`):**
+  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd` e `world_extra.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
+  - `office_props*.gd` geram os props, modelos e materiais do escritório.
+  - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
+  - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
+
+### Coordenadas úteis (mundo)
+- **Avenida principal:**
+  - A estrada fica em x ∈ [-4, 4] e z ∈ [-84, 84], com a superfície em y = 0.
+  - Os passeios ficam em |x| de 4 a 7, com y = 0.15. As fachadas estão em |x| = 7.
+- **Ruas transversais:**
+  - Ficam centradas em z = ±42 (de 38 a 46) e vão de x = -64 a 64.
+  - Os carros circulam pela direita: as faixas da avenida estão em x = ±2 e as das transversais em z = ±40 e ±44.
+- **Escritório da Meridian (`MeridianOffice`):**
+  - Está em (7, 0.15, 11.5), com rotação y = -90°. O mundo corresponde a (7 - z_local, 0.15 + y_local, 11.5 + x_local).
+  - Tem 3 pisos de 3.4 m.
+  - **R/C:** receção, open space, gabinete do supervisor e reuniões.
+  - **1.º andar:** lounge, copa ("COPA") e WCs.
+  - **2.º andar:** salas 2A e 2B e o auditório.
+  - A escada fica em x local ∈ [-8.5, -5.2] e z local ∈ [-11.4, -16].
+- **Cadeiras:** quem se senta olha para -Z local e o encosto fica em +Z. Com yaw θ, a cadeira fica virada para (-sin θ, -cos θ).
+
+## Registo de alterações
+Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
+
+### 2026-12-20
+- `8b8ccf3`: commit inicial com os documentos de planeamento e as referências visuais.
+- `b5a6a47` … `cab42c0`: base Godot 4.8 com o apartamento e a rua de Vesper, o loop das 06:47, objetos modulares e o preset de exportação para Windows.
+- `7e52d92`: o jogador sobe degraus baixos, como os passeios.
+- `8b22efa`, `cadbba0`: fachada Facade022B e calçada PavingStones119, fachada sem brilho branco e texturas a 1024 px.
+- `848042d`: mapa maior, textura de estrada (Road009C) e transeuntes.
+- `3b05b27`: quarto do Eli com parquet (WoodFloor070) e paredes de madeira descascada.
+- `da4bece`: personagens PS2 (homem e mulher) com caras trocáveis, render a 1080p e tecla F11.
+- `c247857`: quarto redecorado com o pack de props retro e a cama nova.
+- `84b7b7b`, `90e1a5b`: a porta do quarto abre com E e tem textura nas duas faces; a chuva fica abafada dentro de casa.
+- `32d5468`, `6f2dd8a`: candeeiro de teto, teto com PaintedPlaster010 e estática do rádio mais baixa.
+- `141ddef`, `1de2b6a`: ecrã inteiro no arranque, janelas e portas nos prédios, os NPCs olham para o jogador e a chuva fica mais baixa.
+- `3286e44`, `2622483`: tijolo mixed e stacked aleatório e candeeiros de rua arqueados.
+- `48fecde` … `601f9f1`:
+  - Prédios variados, garagens, becos com escadas de incêndio e contentores verdes.
+  - Lojas com néon e logótipo próprio, incluindo a cruz da farmácia.
+  - Câmaras de vigilância que seguem o Eli.
+- `7a0aeb2`: escadas de incêndio refeitas.
+- `0d850de`: a nota na secretária passa a ser um caderno de espiral escrito à mão.
+- `4734097`: menos chuva e cruz da farmácia presa à parede.
+- `b48eca3`:
+  - Corpo do Eli e passos que dependem da superfície.
+  - A câmara abana ao andar.
+  - Estrada mais molhada, portas de madeira em tons alternados e limites nas escadas de incêndio.
+- `5ac3a97`: escritório da Meridian Records com receção, open space, gabinete do supervisor e reuniões.
+- `a2ce9b8`, `2b9beac`:
+  - O escritório passa a ter 3 pisos: lounge, copa, WCs, salas 2A e 2B e um auditório com projetor e slides.
+  - Todos os relógios mostram a hora real do jogo.
+  - Sons novos: passos gravados, porta a ranger e vento ambiente em loop.
+  - Árvores, pássaros, gatos, vasos nas escadas de incêndio e publicidade: billboards com luzes, mupis, paragens de autocarro e cartazes nos becos.
+- `6b703f8`:
+  - Carros low-poly (sedan, hatch e carrinha) em 6 faixas, que param para o jogador e nos cruzamentos.
+  - Cadeiras viradas para a mesa e encostos inclinados para trás.
+  - Mesas afastadas da porta do WC no 1.º andar.
+  - Mupis e paragens fora das portas.
+  - Todos os vidros com a textura de gotas de água.
+- `c947811`: ferramenta god mode (F1) com tempo, voo, teleporte e notas com marcadores e capturas.
+- `b0292da`: menu inicial, zoom x2 com a roda do rato e suporte para comando Xbox e 8BitDo.
+- `13a79c2`: menu inicial minimalista no estilo do cartaz "Esqueceu-se de alguém?" (creme, preto e vermelho), com o vento a 5%.
+- *(este commit)*:
+  - Criado este `CONTEXT.md`, com um `CLAUDE.md` que o importa.
+  - A cidade base, `city.gd` e os testes passam a estar em `tools/`, e o `pipeline.sh` funciona a partir do repositório.
+
+## Pendentes e ideias
+- O Tyrone vai enviar texturas para as secretárias do escritório.
+- Faltam as fotos reais para as caras das personagens.
+- A malha do caderno, com 13 MB, pode ser simplificada.
+- Ainda não houve teste com um comando físico. Falta confirmar os botões no PC do Tyrone.

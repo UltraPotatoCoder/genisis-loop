@@ -21,6 +21,8 @@ O jogo abre no menu inicial (`scenes/menu/main_menu.tscn`): Começar ou Sair.
 - Com o painel aberto, clique direito no mundo teleporta para esse ponto.
 
 ## Estrutura
+O contexto completo e o registo de alterações estão em `CONTEXT.md`.
+
 O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e reutilizar. Uma alteração na cena do objeto (por exemplo `street_lamp.tscn`) muda todas as cópias no mapa.
 
 - `scenes/main.tscn`: o nível de Vesper, que junta tudo
