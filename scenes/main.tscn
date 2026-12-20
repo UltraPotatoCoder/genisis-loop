@@ -2552,88 +2552,88 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -72)
 
 [node name="StreetLamp1" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1773548443 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, -60)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, -60)
 
 [node name="StreetLamp2" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1090899484 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -48)
 
 [node name="StreetLamp3" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1284706968 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, -36)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, -36)
 
 [node name="StreetLamp4" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1953892625 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -24)
 
 [node name="StreetLamp5" type="Node3D" parent="Level/Street/StreetLamps" unique_id=663461634 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, -12)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, -12)
 
 [node name="StreetLamp6" type="Node3D" parent="Level/Street/StreetLamps" unique_id=2138993757 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, 0)
 
 [node name="StreetLamp7" type="Node3D" parent="Level/Street/StreetLamps" unique_id=743974458 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, 12)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, 12)
 
 [node name="StreetLamp8" type="Node3D" parent="Level/Street/StreetLamps" unique_id=790484058 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, 24)
 
 [node name="StreetLamp9" type="Node3D" parent="Level/Street/StreetLamps" unique_id=985330883 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, 36)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, 36)
 
 [node name="StreetLamp10" type="Node3D" parent="Level/Street/StreetLamps" unique_id=539598899 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, 48)
 
 [node name="StreetLamp11" type="Node3D" parent="Level/Street/StreetLamps" unique_id=2074903163 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.15, 60)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.4, 0.15, 60)
 
 [node name="StreetLamp12" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1304375377 instance=ExtResource("6_pibwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, 72)
 
 [node name="StreetLamp13" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1596516561 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -56, 0.15, -46.4)
 
 [node name="StreetLamp14" type="Node3D" parent="Level/Street/StreetLamps" unique_id=282914039 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -40, 0.15, -46.4)
 
 [node name="StreetLamp15" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1381763531 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0.15, -46.4)
 
 [node name="StreetLamp16" type="Node3D" parent="Level/Street/StreetLamps" unique_id=277247120 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.15, -37.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, 0.15, -37.6)
 
 [node name="StreetLamp17" type="Node3D" parent="Level/Street/StreetLamps" unique_id=77375333 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.15, -37.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0.15, -37.6)
 
 [node name="StreetLamp18" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1918743528 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24, 0.15, -46.4)
 
 [node name="StreetLamp19" type="Node3D" parent="Level/Street/StreetLamps" unique_id=944380405 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 40, 0.15, -46.4)
 
 [node name="StreetLamp20" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1888982730 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0.15, -46.4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 56, 0.15, -46.4)
 
 [node name="StreetLamp21" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1341810296 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -56, 0.15, 37.6)
 
 [node name="StreetLamp22" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1852669419 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -40, 0.15, 37.6)
 
 [node name="StreetLamp23" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1235897171 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0.15, 37.6)
 
 [node name="StreetLamp24" type="Node3D" parent="Level/Street/StreetLamps" unique_id=861549042 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.15, 46.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, 0.15, 46.4)
 
 [node name="StreetLamp25" type="Node3D" parent="Level/Street/StreetLamps" unique_id=526821436 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.15, 46.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0.15, 46.4)
 
 [node name="StreetLamp26" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1925374226 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24, 0.15, 37.6)
 
 [node name="StreetLamp27" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1484432227 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 40, 0.15, 37.6)
 
 [node name="StreetLamp28" type="Node3D" parent="Level/Street/StreetLamps" unique_id=1380937307 instance=ExtResource("6_pibwh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0.15, 37.6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 56, 0.15, 37.6)
 
 [node name="Boundary" type="StaticBody3D" parent="Level/Street" unique_id=953408800 instance=ExtResource("26_5he1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84.5)
