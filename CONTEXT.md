@@ -167,7 +167,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - O som dos motores está mais alto (-7 dB em vez de -16 dB) e ouve-se de mais longe.
   - O mupi que estava à frente da porta do prédio do Eli passou para a esquina, longe da porta e da janela do quarto.
 
-- `COMMIT_TEX`:
+- `6ca999c`:
   - Seletor de texturas no god mode (F9): miniaturas da pasta `textures/biblioteca/` e das texturas do jogo, pré-visualização ao passar o rato, ajustes de cor, brilho, rugosidade, UV, emissão e opacidade, e edição das luzes perto.
   - Ficheiro de regras `data/regras_texturas.txt` aplicado ao mapa inteiro pelo autoload `TextureOverrides`. As escolhas ficam em `data/texturas_escolhidas.txt`.
 
