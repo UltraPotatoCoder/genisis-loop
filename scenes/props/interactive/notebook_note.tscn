@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/note.gd" id="1_y8bos"]
+[ext_resource type="ArrayMesh" path="res://models/notebook/notebook.res" id="2_d85bd"]
+[ext_resource type="Material" path="res://materials/notebook_page.tres" id="3_h0io4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tujbn"]
+material = ExtResource("3_h0io4")
+size = Vector2(0.2325, 0.3055)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_scu6e"]
+size = Vector3(0.3, 0.08, 0.36)
+
+[node name="Note" type="StaticBody3D" unique_id=2090278596]
+script = ExtResource("1_y8bos")
+prompt = "Ler o caderno"
+
+[node name="Notebook" type="MeshInstance3D" parent="." unique_id=518592840]
+mesh = ExtResource("2_d85bd")
+
+[node name="Page" type="MeshInstance3D" parent="." unique_id=1334464568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0045, 0.0104, 0.0002)
+mesh = SubResource("PlaneMesh_tujbn")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=73723426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("BoxShape3D_scu6e")

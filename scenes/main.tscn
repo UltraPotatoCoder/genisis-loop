@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/furniture/ceiling_light.tscn" id="21_o7ddy"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/crt_tv.tscn" id="21_xhfw6"]
 [ext_resource type="PackedScene" path="res://scenes/props/interactive/note.tscn" id="22_0loja"]
+[ext_resource type="PackedScene" path="res://scenes/props/interactive/notebook_note.tscn" id="22_nbook"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/book_row.tscn" id="22_1epgm"]
 [ext_resource type="PackedScene" path="res://scenes/props/room/game_console.tscn" id="23_152kg"]
 [ext_resource type="Script" path="res://scripts/note.gd" id="23_ids8r"]
@@ -864,7 +865,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.85, 0.15, 7.7)
 [node name="CeilingLight" type="Node3D" parent="Level/Apartment/Furniture" unique_id=1159862666 instance=ExtResource("21_o7ddy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 2.95, 5.5)
 
-[node name="Note_Desk" type="StaticBody3D" parent="Level/Apartment/Furniture" unique_id=68934174 instance=ExtResource("22_0loja")]
+[node name="Note_Desk" type="StaticBody3D" parent="Level/Apartment/Furniture" unique_id=68934174 instance=ExtResource("22_nbook")]
 transform = Transform3D(-0.20791163, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, -0.20791163, -12.55, 0.945, 7.9)
 script = ExtResource("23_ids8r")
 flag = "note_desk"
@@ -875,7 +876,7 @@ A Mara sabe mais do que diz.
 O pombo ainda está lá fora?
 
 (É a tua letra. Não te lembras de a escrever.)"
-prompt = "Ler a nota"
+prompt = "Ler o caderno"
 
 [node name="Wardrobe" type="StaticBody3D" parent="Level/Apartment/Furniture" unique_id=1568978827 instance=ExtResource("19_ro3en")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.15, 2.3)
