@@ -15,6 +15,9 @@ extends AnimatableBody3D
 @export var start_offset := 0.0 ## 0..1, onde começa no percurso
 @export var player_path: NodePath
 @export var headlights := true
+## Volume do motor (dB). O som é um loop baixo de motor e pneus no molhado.
+@export var engine_db := -16.0
+const ENGINE := preload("res://audio/car/car_engine_loop.wav")
 
 static var all_cars: Array = []
 static var crossings: Array[AABB] = [] ## zonas de cruzamento (preenchidas por quem cria os carros)
@@ -27,6 +30,7 @@ var _player: Node3D
 var _wheels: Array = []
 var _len := 4.2
 var _brake_mat: StandardMaterial3D
+var _engine: AudioStreamPlayer3D
 
 func _ready() -> void:
 	_build()
@@ -38,6 +42,9 @@ func _ready() -> void:
 	_t = start_offset * start.distance_to(finish)
 	_speed = cruise
 	_place()
+	if _engine:
+		_engine.finished.connect(_engine.play)
+		_engine.play(randf() * 3.0)
 
 func _exit_tree() -> void:
 	all_cars.erase(self)
@@ -129,6 +136,15 @@ func _build() -> void:
 		_add(sl)
 		var tl := OmniLight3D.new(); tl.light_color = Color(1, 0.1, 0.05); tl.light_energy = 0.4; tl.omni_range = 2.5
 		tl.position = Vector3(0, y0 + 0.45, L / 2.0 + 0.4); _add(tl)
+	_engine = AudioStreamPlayer3D.new()
+	_engine.stream = ENGINE
+	_engine.volume_db = engine_db
+	_engine.unit_size = 4.0
+	_engine.max_distance = 35.0
+	_engine.attenuation_filter_cutoff_hz = 2500.0
+	_engine.position = Vector3(0, 0.5, -_len * 0.3)
+	_engine.bus = &"Efeitos"
+	_add(_engine)
 	var cs := CollisionShape3D.new(); var bs := BoxShape3D.new(); bs.size = Vector3(W, bh + ch + 0.2, L)
 	cs.shape = bs; cs.position = Vector3(0, y0 + (bh + ch) / 2.0, 0); _add(cs)
 
@@ -192,5 +208,10 @@ func _physics_process(delta: float) -> void:
 	if _t > total:
 		_t = 0.0 # volta a aparecer no início, escondido pelo nevoeiro
 	_place()
+	if _engine:
+		# o motor sobe de tom com a velocidade e fica quase calado parado
+		var k := clampf(_speed / maxf(cruise, 0.1), 0.0, 1.0)
+		_engine.pitch_scale = 0.75 + 0.55 * k
+		_engine.volume_db = engine_db - 8.0 * (1.0 - k)
 	for w in _wheels:
 		(w as Node3D).rotation.x -= _speed * delta / 0.32

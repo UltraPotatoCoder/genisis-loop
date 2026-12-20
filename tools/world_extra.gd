@@ -227,9 +227,9 @@ func _initialize() -> void:
 		Color(0.2, 0.3, 0.22), Color(0.55, 0.45, 0.2), Color(0.75, 0.74, 0.7), Color(0.3, 0.12, 0.25)]
 	# [início, fim, número de carros]  (circulação pela direita)
 	var lanes := [
-		[Vector3(-2, 0, -86), Vector3(-2, 0, 86), 3], [Vector3(2, 0, 86), Vector3(2, 0, -86), 3],
-		[Vector3(-64, 0, -40), Vector3(64, 0, -40), 2], [Vector3(64, 0, -44), Vector3(-64, 0, -44), 1],
-		[Vector3(-64, 0, 44), Vector3(64, 0, 44), 2], [Vector3(64, 0, 40), Vector3(-64, 0, 40), 1]]
+		[Vector3(-2, 0, -86), Vector3(-2, 0, 86), 2], [Vector3(2, 0, 86), Vector3(2, 0, -86), 1],
+		[Vector3(-64, 0, -40), Vector3(64, 0, -40), 1], [Vector3(64, 0, -44), Vector3(-64, 0, -44), 0],
+		[Vector3(-64, 0, 44), Vector3(64, 0, 44), 0], [Vector3(64, 0, 40), Vector3(-64, 0, 40), 1]]
 	i = 0
 	for ln in lanes:
 		var n_cars: int = ln[2]

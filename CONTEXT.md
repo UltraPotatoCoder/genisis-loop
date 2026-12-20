@@ -5,7 +5,7 @@
 > Este ficheiro está na raiz da pasta do jogo e do repositório. Para dar contexto a uma conversa nova, partilha-o no início.
 
 ## Resumo
-- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado denso, filtro amarelo). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
+- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `PENDENTE` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
 - **Motor:** Godot 4.8 (Forward+), GDScript.
 - **Repositório:** https://github.com/UltraPotatoCoder/genisis-loop (público, branch `main`).
 - **Pasta no PC do Tyrone:** `C:\Users\guica\Desktop\Genisis Loop`. É a raiz do projeto, onde está o `project.godot`.
@@ -81,7 +81,7 @@
   - Os passeios ficam em |x| de 4 a 7, com y = 0.15. As fachadas estão em |x| = 7.
 - **Ruas transversais:**
   - Ficam centradas em z = ±42 (de 38 a 46) e vão de x = -64 a 64.
-  - Os carros circulam pela direita: as faixas da avenida estão em x = ±2 e as das transversais em z = ±40 e ±44.
+  - Os carros circulam pela direita: as faixas da avenida estão em x = ±2 e as das transversais em z = ±40 e ±44. São 5 carros (definidos em `tools/world_extra.gd`), cada um com um som de motor em loop (`audio/car/car_engine_loop.wav`).
 - **Escritório da Meridian (`MeridianOffice`):**
   - Está em (7, 0.15, 11.5), com rotação y = -90°. O mundo corresponde a (7 - z_local, 0.15 + y_local, 11.5 + x_local).
   - Tem 3 pisos de 3.4 m.
@@ -142,6 +142,11 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - **Gráficos:** ecrã inteiro, resolução 3D, VSync, limite de FPS, sombras, anti-aliasing, nevoeiro volumétrico, filtro PS2, brilho e campo de visão.
   - **Controlos:** sensibilidade do rato e do comando e inverter o eixo Y.
   - O menu inicial ganha o botão Definições.
+- `PENDENTE`:
+  - Os slides claros do auditório ficaram legíveis: o ecrã está abaixo do limiar do bloom, não leva nevoeiro e os slides escuros recebem mais brilho (`scripts/slideshow.gd`).
+  - Há menos carros: passam de 12 para 5.
+  - Os carros têm um som de motor suave, que sobe de tom com a velocidade e vai para o bus Efeitos.
+  - O nevoeiro está a 10%. Agora vêem-se mais longe as pontas das ruas.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.

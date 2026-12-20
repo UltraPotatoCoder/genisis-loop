@@ -9,7 +9,10 @@ extends Node3D
 	set(v): size = v; _rebuild()
 @export var slides: Array[Texture2D] = []
 @export var seconds_per_slide := 7.0
-@export var brightness := 1.6
+## Brilho do ecrã. Fica abaixo do limiar do bloom (0.9) para os slides claros se lerem;
+## os slides escuros recebem um pouco mais (até dark_boost) para não ficarem apagados.
+@export var brightness := 0.78
+@export var dark_boost := 1.6
 @export var light_energy := 0.9
 
 var _mat: StandardMaterial3D
@@ -42,6 +45,7 @@ func _rebuild() -> void:
 	var q := QuadMesh.new(); q.size = size
 	_mat = StandardMaterial3D.new()
 	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_mat.disable_fog = true # o nevoeiro amarelo lavava o texto
 	_mat.albedo_color = Color(1, 1, 1) * brightness
 	q.material = _mat
 	screen.mesh = q; screen.position.z = 0.002
@@ -76,12 +80,19 @@ func _average(t: Texture2D) -> Color:
 			c += img.get_pixel(x, y)
 	return c / 16.0
 
+## Brilho do slide atual: os claros ficam em `brightness`, os escuros sobem até brightness * dark_boost.
+func _gain() -> float:
+	if _i >= _avg.size():
+		return brightness
+	var lum := _avg[_i].get_luminance()
+	return brightness * lerpf(dark_boost, 1.0, clampf(lum, 0.0, 1.0))
+
 func _show(i: int, level: float) -> void:
 	if _mat == null or slides.is_empty():
 		return
 	_i = i % slides.size()
 	_mat.albedo_texture = slides[_i]
-	_mat.albedo_color = Color(1, 1, 1) * brightness * level
+	_mat.albedo_color = Color(1, 1, 1) * _gain() * level
 	if _light and _i < _avg.size():
 		_light.light_color = _avg[_i].lerp(Color.WHITE, 0.3)
 		_light.light_energy = light_energy * level
@@ -100,6 +111,6 @@ func _process(delta: float) -> void:
 		level = _t / fade
 	elif _t > seconds_per_slide - fade:
 		level = (seconds_per_slide - _t) / fade
-	_mat.albedo_color = Color(1, 1, 1) * brightness * clampf(level, 0.0, 1.0)
+	_mat.albedo_color = Color(1, 1, 1) * _gain() * clampf(level, 0.0, 1.0)
 	if _light:
 		_light.light_energy = light_energy * clampf(level, 0.0, 1.0)
