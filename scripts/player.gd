@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Controlo em primeira pessoa: WASD, rato, Shift para correr, E para interagir.
+## Controlo em primeira pessoa: WASD, rato, Shift para correr, E para interagir. Esc abre o menu (autoload Settings).
 ## Clique na roda do rato (ou gatilho esquerdo) mantido = zoom. Também funciona com comando
 ## (Xbox, 8BitDo e outros): stick esquerdo anda, stick direito olha, A interage, L3/LB corre.
 
@@ -74,11 +74,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel"):
 			_reading = false
 			reading_panel.visible = false
+			get_viewport().set_input_as_handled() # o Esc fecha a nota sem abrir o menu
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look(event.relative * mouse_sensitivity * _look_scale())
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("interact"):

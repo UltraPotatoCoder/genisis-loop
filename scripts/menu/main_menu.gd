@@ -1,5 +1,5 @@
 extends Control
-## Menu inicial no estilo dos cartazes da Meridian Records: Começar ou Sair.
+## Menu inicial no estilo dos cartazes da Meridian Records: Começar, Definições ou Sair.
 ## Funciona com rato, teclado (setas + Enter) e comando (D-pad / stick + A).
 
 const GAME_SCENE := "res://scenes/main.tscn"
@@ -34,17 +34,19 @@ func _ready() -> void:
 	tw.tween_property(_bg, "scale", Vector2(1.0, 1.0), 24.0).set_trans(Tween.TRANS_SINE)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(88, 560)
+	box.position = Vector2(88, 535)
 	box.custom_minimum_size = Vector2(300, 0)
-	box.add_theme_constant_override("separation", 6)
+	box.add_theme_constant_override("separation", 4)
 	add_child(box)
 	_buttons.append(_make_button(box, "COMEÇAR", _start_game))
+	_buttons.append(_make_button(box, "DEFINIÇÕES", func() -> void: get_node("/root/Settings").open()))
 	_buttons.append(_make_button(box, "SAIR", _quit))
-	_buttons[0].focus_neighbor_top = _buttons[1].get_path()
-	_buttons[1].focus_neighbor_bottom = _buttons[0].get_path()
+	_buttons[0].focus_neighbor_top = _buttons[-1].get_path()
+	_buttons[-1].focus_neighbor_bottom = _buttons[0].get_path()
+	_buttons[0].add_to_group("menu_focus") # o menu de definições devolve o foco aqui ao fechar
 
 	_status = Label.new()
-	_status.position = Vector2(400, 612)
+	_status.position = Vector2(400, 545)
 	_status.add_theme_font_override("font", load("res://fonts/LiberationSerif-Italic.ttf"))
 	_status.add_theme_font_size_override("font_size", 18)
 	_status.add_theme_color_override("font_color", Color(INK, 0.6))
@@ -70,7 +72,7 @@ func _ready() -> void:
 func _make_button(parent: Node, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(260, 42)
+	b.custom_minimum_size = Vector2(260, 36)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", load("res://fonts/LiberationSans-Bold.ttf"))
 	b.add_theme_font_size_override("font_size", 26)

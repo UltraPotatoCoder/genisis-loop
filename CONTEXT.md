@@ -38,7 +38,8 @@
   - O pombo morto ativa a flag `took_pigeon`.
 
 ## Controlos
-- **WASD** anda · **Shift** corre · **rato** olha · **E** interage · **Esc** solta o rato · **F11** alterna entre janela e ecrã inteiro.
+- **WASD** anda · **Shift** corre · **rato** olha · **E** interage · **F11** alterna entre janela e ecrã inteiro.
+- **Esc** (ou **Start** no comando) abre o menu de definições em qualquer lado. No jogo também pausa e mostra Menu inicial e Sair do jogo.
 - **Manter a roda do rato carregada:** zoom x2.
 - **Comando** (Xbox ou 8BitDo em modo X-input): stick esquerdo anda · stick direito olha · A interage · B fecha · L3 ou LB corre · LT faz zoom.
 - **God mode** (só em builds de debug, ou seja, ao correr a partir do editor):
@@ -48,8 +49,14 @@
   - Com o painel aberto, um clique direito no mundo teleporta para esse ponto.
 
 ## Estrutura técnica
-- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Sair). O nível é `scenes/main.tscn` (nó raiz "Vesper").
-- **Autoloads:** `GameState` (`scripts/game_state.gd`: flags, consciência, `loop_count`) e `GodMode` (`scripts/dev/god_mode.gd`).
+- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Definições / Sair). O nível é `scenes/main.tscn` (nó raiz "Vesper").
+- **Autoloads:**
+  - `GameState` (`scripts/game_state.gd`): flags, consciência e `loop_count`.
+  - `GodMode` (`scripts/dev/god_mode.gd`).
+  - `Settings` (`scripts/settings/settings_menu.gd`): o menu de pausa e definições.
+    - Guarda tudo em `user://settings.cfg`.
+    - Cria os buses de áudio "Ambiente" (chuva e vento, e o bus "Rain" envia para ele) e "Efeitos" (o resto). Atribui o bus a cada som automaticamente.
+    - Aplica ao jogador o FOV e as sensibilidades.
 - **Nós principais em `main.tscn`:**
   - `Level/Apartment`, `Level/NPCs` (Mara e Citizens), `Level/Street` (Roads, Buildings, StreetLamps, MeridianOffice, StreetLife, Ads e Traffic)
   - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
@@ -129,6 +136,12 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 - `d5d7bc2`:
   - Criado este `CONTEXT.md`, com um `CLAUDE.md` que o importa.
   - A cidade base, `city.gd` e os testes passam a estar em `tools/`, e o `pipeline.sh` funciona a partir do repositório.
+- *(este commit)*:
+  - Menu de definições e pausa (Esc ou Start), guardado entre sessões.
+  - **Áudio:** volume geral, ambiente e efeitos.
+  - **Gráficos:** ecrã inteiro, resolução 3D, VSync, limite de FPS, sombras, anti-aliasing, nevoeiro volumétrico, filtro PS2, brilho e campo de visão.
+  - **Controlos:** sensibilidade do rato e do comando e inverter o eixo Y.
+  - O menu inicial ganha o botão Definições.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.

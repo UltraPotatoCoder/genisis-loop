@@ -12,7 +12,7 @@ func setact(name: String, dz: float, extra: Array) -> void:
 	var cur = ProjectSettings.get_setting("input/" + name, {"deadzone": dz, "events": []})
 	var evs: Array = []
 	for e in cur.events:
-		if not (e is InputEventJoypadMotion or e is InputEventJoypadButton or (e is InputEventMouseButton)):
+		if not (e is InputEventJoypadMotion or e is InputEventJoypadButton or (e is InputEventMouseButton) or (name == "pause")):
 			evs.append(e)
 	evs.append_array(extra)
 	ProjectSettings.set_setting("input/" + name, {"deadzone": dz, "events": evs})
@@ -27,6 +27,7 @@ func _initialize() -> void:
 	setact("look_right", 0.15, [axis(JOY_AXIS_RIGHT_X, 1.0)])
 	setact("look_up", 0.15, [axis(JOY_AXIS_RIGHT_Y, -1.0)])
 	setact("look_down", 0.15, [axis(JOY_AXIS_RIGHT_Y, 1.0)])
+	setact("pause", 0.2, [key_ev(KEY_ESCAPE), btn(JOY_BUTTON_START)])
 	setact("zoom", 0.3, [mouse(MOUSE_BUTTON_MIDDLE), axis(JOY_AXIS_TRIGGER_LEFT, 1.0)])
 	print("save ", ProjectSettings.save())
 	quit()
