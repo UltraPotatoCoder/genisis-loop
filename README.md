@@ -9,14 +9,15 @@ Terror psicológico em primeira pessoa, feito em Godot 4.8. Este repositório co
 
 ## Controlos
 - **WASD**: andar · **Shift**: correr · **Rato**: olhar
-- **E**: interagir · **Esc**: soltar o rato (clica para voltar)
+- **E**: interagir · **Esc**: soltar o rato (clica para voltar) · **F11**: ecrã inteiro
 
 ## Estrutura
 O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e reutilizar. Uma alteração na cena do objeto (por exemplo `street_lamp.tscn`) muda todas as cópias no mapa.
 
 - `scenes/main.tscn`: o nível de Vesper, que junta tudo
 - `scenes/player.tscn`: o jogador e o HUD
-- `scenes/characters/`: personagens (`mara.tscn`, `citizen.tscn` para os transeuntes)
+- `scenes/characters/`: personagens (`eli.tscn`, `mara.tscn`, `citizen.tscn` para os transeuntes)
+- `characters/looks/`: o visual de cada personagem (roupa, cabelo, cara), um ficheiro `.tres` por look
 - `scenes/props/furniture/`: cama, mesa de cabeceira com despertador, secretária, rádio, cadeira, roupeiro, candeeiros, tapete
 - `scenes/props/street/`: candeeiro de rua e `block.tscn`, o bloco usado para prédios, estradas e quarteirões
 - `scenes/props/interactive/`: nota legível e o pombo
@@ -29,10 +30,24 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 
 ### Reutilizar objetos
 - Prédios, estradas e passeios são instâncias de `block.tscn`: muda `size` e `material` no Inspector e a malha e a colisão atualizam sozinhas.
-- Os transeuntes (`citizen.tscn`) andam entre `point_a` e `point_b`; podes mudar cores, velocidade e frases no Inspector. Repetem o mesmo percurso em cada loop.
+- Os transeuntes (`citizen.tscn`) andam entre `point_a` e `point_b`; podes mudar o `look`, a velocidade e as frases no Inspector. Repetem o mesmo percurso em cada loop.
 - Arrasta uma cena de `scenes/props/` para o nível no editor para criar outra cópia.
 - A nota (`note.tscn`) tem `text`, `flag` e `prompt` no Inspector: cada cópia pode ter um texto diferente.
 - Para um objeto novo interativo, herda de `scripts/interactable.gd` e implementa `interact(player)`.
+
+## Personagens
+Há dois corpos low-poly (homem e mulher), gerados por `scripts/humanoid.gd`. O que muda entre personagens é só o **look**, um ficheiro em `characters/looks/` com:
+- `body_type` (homem/mulher) e `height`
+- `face_texture`: a imagem da cara
+- `skin_color`, `hair` e `hair_color`
+- `top_texture`/`top_color`, `long_sleeves`, `bottom` (calças ou saia), `bottom_texture`/`bottom_color`, `legwear_color` e `shoe_color`
+
+Vários NPCs podem usar o mesmo look: muda o look e mudam todos.
+
+### Pôr uma cara real
+1. Põe a foto em `textures/faces/` (de frente, cara centrada, olhos a cerca de 45% da altura, recortada perto do queixo e da testa).
+2. Abre o look em `characters/looks/` e arrasta a foto para `face_texture`.
+3. A cara é projetada na frente da cabeça e funde-se com `skin_color` nas bordas. Escolhe uma `skin_color` parecida com a pele da foto.
 
 ## O loop do Ato 1
 - O dia começa às 06:47: despertador, boletim do rádio e chuva que se repete a cada 38 segundos (com o mesmo trovão).
@@ -42,4 +57,4 @@ O jogo é modular: cada objeto é uma cena própria que podes abrir, editar e re
 - O pombo morto pode ser apanhado (fica guardado na flag `took_pigeon`).
 
 ## Estilo visual
-PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. O jogo renderiza a 720p e as texturas são de 1024 px.
+PS2 do início dos anos 2000: low poly com texturas detalhadas, nevoeiro denso, luz quente de candeeiros e filtro amarelado. A janela abre em 1920×1080 (o HUD escala com a janela) e as texturas são de 1024 px.

@@ -8,10 +8,12 @@ extends Interactable
 @export var pause_time := 1.5
 ## Onde começa no percurso (0 = em A, 1 = em B), para não andarem todos em sincronia.
 @export_range(0.0, 1.0) var start_progress := 0.0
-@export var coat_color := Color(0.3, 0.3, 0.35)
-@export var trousers_color := Color(0.15, 0.15, 0.17)
-@export var hair_color := Color(0.2, 0.15, 0.1)
-@export var skin_color := Color(0.85, 0.68, 0.55)
+## Aspeto (corpo, rosto, roupa). Escolhe um .tres de characters/looks/.
+@export var look: CharacterLook:
+	set(v):
+		look = v
+		if is_node_ready():
+			$Body.look = look
 @export var lines: Array[String] = ["Bom dia."]
 
 var _t := 0.0
@@ -23,7 +25,8 @@ var _line := 0
 func _ready() -> void:
 	prompt = "Falar"
 	add_to_group("loop_reset")
-	_apply_colors()
+	if look:
+		$Body.look = look
 	reset_loop()
 
 func reset_loop() -> void:
@@ -32,31 +35,6 @@ func reset_loop() -> void:
 	_pause = 0.0
 	_line = 0
 	_place()
-
-func _apply_colors() -> void:
-	var parts := {
-		"Coat": coat_color, "ArmL": coat_color, "ArmR": coat_color,
-		"LegL": trousers_color, "LegR": trousers_color,
-		"Hair": hair_color, "HairBack": hair_color,
-		"Head": skin_color, "Neck": skin_color,
-	}
-	var cache := {}
-	for path in parts:
-		var n := find_child(path, true, false)
-		var mi := n as MeshInstance3D
-		if mi == null and n != null:
-			for c in n.get_children():
-				if c is MeshInstance3D:
-					mi = c
-		if mi == null:
-			continue
-		var c: Color = parts[path]
-		if not cache.has(c):
-			var m := StandardMaterial3D.new()
-			m.albedo_color = c
-			m.roughness = 0.9
-			cache[c] = m
-		mi.material_override = cache[c]
 
 func _physics_process(delta: float) -> void:
 	var length := point_a.distance_to(point_b)

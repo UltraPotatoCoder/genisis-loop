@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterLook" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/clothes/denim.png" id="1_n2l64"]
+[ext_resource type="Texture2D" path="res://textures/faces/face_male_01.png" id="2_bj8wd"]
+[ext_resource type="Script" path="res://scripts/character_look.gd" id="3_ncaj3"]
+[ext_resource type="Texture2D" path="res://textures/clothes/plaid_brown.png" id="4_m0yu2"]
+
+[resource]
+script = ExtResource("3_ncaj3")
+face_texture = ExtResource("2_bj8wd")
+top_texture = ExtResource("4_m0yu2")
+bottom_texture = ExtResource("1_n2l64")

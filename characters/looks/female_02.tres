@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterLook" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/clothes/plaid_green.png" id="1_mx75q"]
+[ext_resource type="Texture2D" path="res://textures/faces/face_female_03.png" id="2_goq24"]
+[ext_resource type="Script" path="res://scripts/character_look.gd" id="3_qug2u"]
+[ext_resource type="Texture2D" path="res://textures/clothes/fabric_plain.png" id="4_q8kvx"]
+
+[resource]
+script = ExtResource("3_qug2u")
+body_type = 1
+face_texture = ExtResource("2_goq24")
+skin_color = Color(0.62, 0.45, 0.33, 1)
+hair_color = Color(0.08, 0.06, 0.05, 1)
+top_texture = ExtResource("4_q8kvx")
+top_color = Color(0.85, 0.82, 0.72, 1)
+long_sleeves = false
+bottom = 1
+bottom_texture = ExtResource("1_mx75q")
+legwear_color = Color(0.2, 0.18, 0.16, 1)

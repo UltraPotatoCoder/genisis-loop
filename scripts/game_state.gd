@@ -18,3 +18,10 @@ func has_flag(flag: String) -> bool:
 
 func add_awareness(amount: float) -> void:
 	awareness = clamp(awareness + amount, 0.0, 100.0)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# F11: alterna entre janela e ecrã inteiro
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+		var fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
