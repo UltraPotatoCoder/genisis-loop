@@ -76,6 +76,7 @@
   - `office_props*.gd` geram os props, modelos e materiais do escritório.
   - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
+  - `tools/` e `Planning and Brainstorm/` têm `.gdignore`: o editor não os importa e não entram na exportação (os testes continuam a correr com `--script`).
 
 ### Texturas: seletor e regras
 - **Seletor (god mode, F9):** `scripts/dev/texture_picker.gd`. Aponta para qualquer malha (não precisa de colisão) e abre um painel com 4 separadores:
@@ -171,8 +172,17 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Seletor de texturas no god mode (F9): miniaturas da pasta `textures/biblioteca/` e das texturas do jogo, pré-visualização ao passar o rato, ajustes de cor, brilho, rugosidade, UV, emissão e opacidade, e edição das luzes perto.
   - Ficheiro de regras `data/regras_texturas.txt` aplicado ao mapa inteiro pelo autoload `TextureOverrides`. As escolhas ficam em `data/texturas_escolhidas.txt`.
 
+### 2026-12-21
+- `HASH` (otimização e limpeza):
+  - Caderno da secretária simplificado: 294 mil → 37 mil triângulos e 13 MB → 0,7 MB, sem diferença visível.
+  - A chuva já não projeta sombras (obrigava as sombras dos candeeiros a redesenhar todos os frames).
+  - Candeeiros de rua e luzes do quarto desvanecem ao longe (luz a partir de 40-45 m, sombras a partir de 20-22 m).
+  - Resultado nas capturas de teste: menos 57% de triângulos por frame na avenida e menos 80% no quarto.
+  - Apagados ficheiros sem uso: 10 materiais antigos, 8 texturas antigas (asphalt, door, sheet, wallpaper, pavement, plaster, wood_floor, window_night), modelos-fonte `bed.glb`, `PS1RoomAssets.glb` e `SM_Trash.fbx`, as malhas `wall_clock.res` e `trash_b.res`, as cenas `wardrobe.tscn` e `neon_sign.tscn`, o teste `test_step_dbg.gd` e duas funções mortas (`_eff` no seletor e `find_node_by_id` nas regras de texturas).
+  - A exportação deixa de incluir `tools/`.
+
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
 - Faltam as fotos reais para as caras das personagens.
-- A malha do caderno, com 13 MB, pode ser simplificada.
+- Há ~5000 draw calls na avenida (mais de 1000 malhas separadas). Juntar janelas e props repetidos em MultiMesh ou malhas únicas seria a próxima otimização grande.
 - Ainda não houve teste com um comando físico. Falta confirmar os botões no PC do Tyrone.

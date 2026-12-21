@@ -33,3 +33,7 @@ light_color = Color(1, 0.75, 0.42, 1)
 light_energy = 1.6
 shadow_enabled = true
 omni_range = 5.5
+distance_fade_enabled = true
+distance_fade_begin = 40.0
+distance_fade_shadow = 20.0
+distance_fade_length = 8.0

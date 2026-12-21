@@ -6647,6 +6647,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11,
 script = ExtResource("29_t5ykj")
 
 [node name="Rain" type="GPUParticles3D" parent="." unique_id=722425903]
+cast_shadow = 0
 amount = 1500
 preprocess = 1.0
 visibility_aabb = AABB(-15, -12, -15, 30, 14, 30)

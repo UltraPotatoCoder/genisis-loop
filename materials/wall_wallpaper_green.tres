@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[ext_resource type="Texture2D" path="res://textures/wallpaper.png" id="1_tc4lj"]
-
-[resource]
-albedo_texture = ExtResource("1_tc4lj")
-roughness = 0.85
-uv1_scale = Vector3(1.4, 1.4, 1.4)
-uv1_triplanar = true
