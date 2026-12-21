@@ -1,0 +1,91 @@
+# ============================================================================
+#  Regras de texturas do Genisis Loop
+#  Aplicadas ao mapa inteiro sempre que o nível abre (autoload TextureOverrides).
+#  No jogo: F9 > separador Regras > "Recarregar regras" para ver as mudanças logo.
+# ============================================================================
+#
+# Cada regra é um bloco:
+#
+#   [nome da regra]
+#   onde = <filtros>          o que a regra apanha (todos os filtros têm de bater)
+#   <ajuste> = <valor>        o que muda
+#   ativa = sim               (opcional) "nao" desliga a regra sem a apagar
+#
+# As regras aplicam-se pela ordem do ficheiro: se duas apanharem o mesmo objeto,
+# a de baixo ganha. O que escolheres com o F9 ganha a todas.
+# Linhas começadas por # são comentários.
+#
+# ---- Filtros para "onde" (separados por espaços) ----------------------------
+#   material:door_            objetos cujo material original tem "door_" no nome
+#   textura:mixed_brick       objetos cuja textura original tem "mixed_brick" no caminho
+#   nome:FacadeDoor           objetos com "FacadeDoor" no caminho (qualquer nível)
+#   no:Level/Street/Buildings/AvenueW_*/_Mesh     caminho exato, * serve de joker
+#   zona:x1,z1,x2,z2          só o que está dentro deste retângulo do mapa (x e z)
+#   altura:y1,y2              só o que está entre estas alturas
+#   grupo:nome_do_grupo       nós num grupo do Godot
+#   tudo                      todos os objetos
+#   !filtro                   ao contrário (ex.: !nome:MeridianOffice)
+#
+#   Zonas úteis: avenida principal zona:-7,-84,7,84
+#                rua transversal norte zona:-64,-50,64,-34
+#                rua transversal sul   zona:-64,34,64,50
+#
+# ---- Ajustes ----------------------------------------------------------------
+#   textura = doors/door_ebony.png      imagem (caminho dentro de textures/, ou res://...)
+#                                       se houver <nome>_normal / _roughness / _ao na mesma
+#                                       pasta, são usados também (mapas_auto = nao desliga)
+#   material = door_ebony.tres          usa um material de materials/
+#   tom = #c8b8a0                       cor que multiplica a textura
+#   brilho = 0.8                        mais escuro (<1) ou mais claro (>1)
+#   rugosidade = 0.9                    0 = espelhado, 1 = baço
+#   metalico = 0                        0 a 1
+#   especular = 0.5                     0 a 1
+#   relevo = 1.5                        força do normal map
+#   uv_escala = 2, 2                    quantas vezes a textura se repete (x, y)
+#   uv_desvio = 0.5, 0                  deslocar a textura
+#   triplanar = sim                     a textura segue o mundo e não estica
+#   emissao = #ffb060                   cor da luz própria
+#   emissao_energia = 2                 força da luz própria
+#   opacidade = 0.6                     transparência
+#   sem_luz = sim                       ignora as luzes (néons, ecrãs)
+#   sombra = nao                        deixa de projetar sombra
+#   dois_lados = sim                    vê-se dos dois lados
+#   pixelizado = sim                    filtro nearest (mais PS2)
+#   superficie = 1                      só esta parte do objeto (0, 1, 2…)
+#
+# ---- Luzes ------------------------------------------------------------------
+#   [candeeiro mais quente]
+#   luz = Level/Street/StreetLamps/StreetLamp0/Light   (caminho que o F9 > Luz mostra)
+#   cor = #ffaa55
+#   energia = 2
+#   alcance = 12
+#   sombras = nao
+#   ligada = sim
+#
+# As regras abaixo são exemplos e estão desligadas (ativa = nao).
+# Liga-as aqui ou no F9 > Regras para experimentar.
+# ============================================================================
+
+[portas todas em madeira escura]
+ativa = nao
+onde = material:door_
+material = door_ebony.tres
+
+[paredes da rua transversal norte em tijolo misto]
+ativa = nao
+onde = zona:-64,-50,64,-34 nome:_Mesh material:wall_
+textura = mixed_brick_wall/mixed_brick_wall_color.png
+triplanar = sim
+uv_escala = 0.25, 0.25
+
+[passeios mais escuros e molhados]
+ativa = nao
+onde = material:street_pavement
+brilho = 0.75
+rugosidade = 0.35
+
+[janelas acesas mais quentes]
+ativa = nao
+onde = material:facade_glass_lit
+emissao = #ffb35c
+emissao_energia = 1.6

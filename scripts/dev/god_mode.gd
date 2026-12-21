@@ -4,6 +4,7 @@ extends CanvasLayer
 ## F1  painel          F2  voar (noclip)          F3  parar / retomar o tempo
 ## F4  info no ecrã    F5  nova nota aqui         F6  teleportar para onde estou a olhar
 ## F7  voltar ao sítio anterior                   F8  mostrar / esconder marcadores
+## F9  seletor de texturas: aponta para uma superfície (ver scripts/dev/texture_picker.gd)
 ## Com o painel aberto: clique direito no mundo teleporta para esse ponto.
 ##
 ## As notas ficam em res://dev_notes/notes.json (com capturas em dev_notes/shots/)
@@ -39,6 +40,7 @@ var _frozen := false
 var _back: Array = [] # [posição, yaw, pitch]
 var _last_us := 0
 var _unshaded := false
+var picker: Control # seletor de texturas (F9)
 
 # controlos que se actualizam a cada frame
 var _time_label: Label
@@ -68,6 +70,9 @@ func _ready() -> void:
 		FileAccess.open(notes_dir + "/.gdignore", FileAccess.WRITE).store_string("")
 	_load_files()
 	_build_ui()
+	picker = preload("res://scripts/dev/texture_picker.gd").new()
+	picker.gm = self
+	add_child(picker)
 	_last_us = Time.get_ticks_usec()
 
 # ---------------------------------------------------------------- ficheiros
@@ -211,7 +216,7 @@ func set_noclip(on: bool) -> void:
 	toast("A voar: WASD, Espaço sobe, Ctrl desce, Shift rápido, roda do rato muda a velocidade" if on else "Voo desligado")
 
 func _panel_open() -> bool:
-	return (_panel and _panel.visible) or (_dialog and _dialog.visible)
+	return (_panel and _panel.visible) or (_dialog and _dialog.visible) or (picker and picker.visible)
 
 func _apply_input_lock() -> void:
 	var open := _panel_open()
@@ -221,6 +226,8 @@ func _apply_input_lock() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
 
 func toggle_panel() -> void:
+	if picker and picker.visible:
+		picker.close()
 	_panel.visible = not _panel.visible
 	if _panel.visible:
 		_refresh_lists()
@@ -247,6 +254,7 @@ func _input(event: InputEvent) -> void:
 				if _find_player(): teleport_to_hit(_look_hit())
 			KEY_F7: go_back()
 			KEY_F8: set_markers_visible(not _markers_visible)
+			KEY_F9: picker.toggle()
 			_: handled = false
 		if handled:
 			get_viewport().set_input_as_handled()
@@ -748,7 +756,7 @@ func _build_ui() -> void:
 
 	# --- Ajuda ---
 	var hp := _tab(tabs, "Ajuda")
-	_label(hp, "F1  abrir/fechar este painel\nF2  voar e atravessar paredes (Espaço sobe, Ctrl desce, Shift rápido, roda do rato muda a velocidade)\nF3  parar/retomar o tempo do mundo\nF4  info no ecrã (FPS, posição, chão, objeto que estás a olhar, hora)\nF5  nova nota com marcador e captura de ecrã\nF6  teleportar para onde estás a olhar\nF7  voltar ao sítio anterior\nF8  mostrar/esconder marcadores\nF11 ecrã inteiro / janela\n\nCom o painel aberto o jogador fica parado. Clique direito no mundo teleporta para esse ponto.\n\nQuando tiveres notas, pede ao Claude para analisar as notas do god mode: ele lê dev_notes/notes.json e as capturas, faz as mudanças e marca cada nota como resolvida.")
+	_label(hp, "F1  abrir/fechar este painel\nF2  voar e atravessar paredes (Espaço sobe, Ctrl desce, Shift rápido, roda do rato muda a velocidade)\nF3  parar/retomar o tempo do mundo\nF4  info no ecrã (FPS, posição, chão, objeto que estás a olhar, hora)\nF5  nova nota com marcador e captura de ecrã\nF6  teleportar para onde estás a olhar\nF7  voltar ao sítio anterior\nF8  mostrar/esconder marcadores\nF9  seletor de texturas: aponta para uma superfície e escolhe a textura, a cor, o brilho, a repetição (UV), a emissão e as luzes perto. Fica guardado em data/texturas_escolhidas.txt. Regras para o mapa inteiro em data/regras_texturas.txt (pasta das texturas novas: textures/biblioteca)\nF11 ecrã inteiro / janela\n\nCom o painel aberto o jogador fica parado. Clique direito no mundo teleporta para esse ponto.\n\nQuando tiveres notas, pede ao Claude para analisar as notas do god mode: ele lê dev_notes/notes.json e as capturas, faz as mudanças e marca cada nota como resolvida.")
 
 	_style_sliders(_panel)
 
