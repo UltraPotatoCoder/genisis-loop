@@ -173,7 +173,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Ficheiro de regras `data/regras_texturas.txt` aplicado ao mapa inteiro pelo autoload `TextureOverrides`. As escolhas ficam em `data/texturas_escolhidas.txt`.
 
 ### 2026-12-21
-- `HASH` (otimização e limpeza):
+- `4f3b1f7` (otimização e limpeza):
   - Caderno da secretária simplificado: 294 mil → 37 mil triângulos e 13 MB → 0,7 MB, sem diferença visível.
   - A chuva já não projeta sombras (obrigava as sombras dos candeeiros a redesenhar todos os frames).
   - Candeeiros de rua e luzes do quarto desvanecem ao longe (luz a partir de 40-45 m, sombras a partir de 20-22 m).
