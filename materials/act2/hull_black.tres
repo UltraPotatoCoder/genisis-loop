@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act2/rust.png" id="1_5p4cp"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.24, 0.25, 0.28, 1)
+albedo_texture = ExtResource("1_5p4cp")
+roughness = 0.6
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

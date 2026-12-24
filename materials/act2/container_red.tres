@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act2/container.png" id="1_njc7x"]
+
+[resource]
+albedo_color = Color(0.93, 0.3, 0.22500001, 1.5)
+albedo_texture = ExtResource("1_njc7x")
+roughness = 0.6
+uv1_scale = Vector3(0.55, 0.4, 0.55)
+uv1_triplanar = true

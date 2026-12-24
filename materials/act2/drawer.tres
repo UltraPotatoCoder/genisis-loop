@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act2/drawer.png" id="1_wk6m3"]
+
+[resource]
+albedo_texture = ExtResource("1_wk6m3")
+metallic = 0.25
+roughness = 0.42

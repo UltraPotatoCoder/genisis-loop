@@ -72,6 +72,7 @@ func _initialize() -> void:
 	doors.append([Vector3(7.0, 0.15, 11.5), 2.2]) # entrada do escritório
 	doors.append([Vector3(-7.0, 0.15, 7.9), 1.3]) # porta do prédio do Eli (Level/Apartment/Structure/Door)
 	doors.append([Vector3(-7.0, 0.15, 4.2), 1.0]) # janela do quarto do Eli
+	doors.append([Vector3(7.0, 0.15, 34.0), 1.8]) # entrada do metro (tools/act2_gate.gd)
 	for l in street.get_node("StreetLamps").get_children():
 		taken.append([gpos(l), 0.3])
 	print("extra doors ", doors.size())

@@ -142,14 +142,19 @@ func _places(delta: float, on: bool) -> void:
 	if not on or _day < BLACK_TIME + 1.0:
 		return
 	var p := Vector2(player.global_position.x, player.global_position.z)
-	for place in PLACES:
-		if (place[1] as Rect2).has_point(p):
+	# os níveis do Ato 2 trazem a sua própria lista, em metadados na raiz da cena
+	for place in owner_places():
+		if (place[1] as Rect2).has_point(p) and (place.size() < 4 or (player.global_position.y > place[2] and player.global_position.y < place[3])):
 			if not _seen.has(place[0]):
 				_seen[place[0]] = true
 				_title.text = String(place[0]).to_upper()
 				_subtitle.text = _hour()
 				_title_time = 0.0
 			return
+
+func owner_places() -> Array:
+	var level := get_parent()
+	return level.get_meta("places") if level and level.has_meta("places") else PLACES
 
 func _hour() -> String:
 	var m := get_tree().get_first_node_in_group("loop_manager")

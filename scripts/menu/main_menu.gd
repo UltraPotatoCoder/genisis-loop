@@ -3,6 +3,7 @@ extends Control
 ## Funciona com rato, teclado (setas + Enter) e comando (D-pad / stick + A).
 
 const GAME_SCENE := "res://scenes/main.tscn"
+const ACT_2_SCENE := "res://scenes/act2/porto.tscn"
 const INK := Color(0.08, 0.08, 0.08)
 const RED := Color(0.667, 0.157, 0.141)
 const CREAM := Color(0.91, 0.886, 0.816)
@@ -34,11 +35,12 @@ func _ready() -> void:
 	tw.tween_property(_bg, "scale", Vector2(1.0, 1.0), 24.0).set_trans(Tween.TRANS_SINE)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(88, 535)
+	box.position = Vector2(88, 505)
 	box.custom_minimum_size = Vector2(300, 0)
 	box.add_theme_constant_override("separation", 4)
 	add_child(box)
 	_buttons.append(_make_button(box, "COMEÇAR", _start_game))
+	_buttons.append(_make_button(box, "ATO 2", _start_act_2))
 	_buttons.append(_make_button(box, "DEFINIÇÕES", func() -> void: get_node("/root/Settings").open()))
 	_buttons.append(_make_button(box, "SAIR", _quit))
 	_buttons[0].focus_neighbor_top = _buttons[-1].get_path()
@@ -103,20 +105,31 @@ func _style(active: bool) -> StyleBoxFlat:
 	return s
 
 func _start_game() -> void:
-	if _starting:
-		return
+	if not _starting:
+		get_node("/root/GameState").reset()
+		_open(GAME_SCENE)
+
+## Entra logo no Ato 2, como se a Mara já tivesse dado a nota no 3.º loop.
+func _start_act_2() -> void:
+	if not _starting:
+		var gs := get_node("/root/GameState")
+		gs.reset(3)
+		gs.set_flag("mara_note")
+		_open(ACT_2_SCENE)
+
+func _open(path: String) -> void:
 	_starting = true
 	for b in _buttons:
 		b.disabled = true
 	_status.text = "A abrir o arquivo…"
-	ResourceLoader.load_threaded_request(GAME_SCENE)
+	ResourceLoader.load_threaded_request(path)
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_fade, "color:a", 1.0, 1.4)
 	tw.tween_property(_wind, "volume_db", -60.0, 1.4)
 	await tw.finished
-	while ResourceLoader.load_threaded_get_status(GAME_SCENE) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
-	var scene := ResourceLoader.load_threaded_get(GAME_SCENE) as PackedScene
+	var scene := ResourceLoader.load_threaded_get(path) as PackedScene
 	if scene == null:
 		_status.text = "Não foi possível abrir o jogo."
 		_starting = false

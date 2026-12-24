@@ -60,7 +60,7 @@ func _initialize() -> void:
 	make("fisherman", M, 0.96, 3, PALE, H.CAP, Color(0.16, 0.2, 0.28), "knit", Color(0.62, 0.56, 0.36), p, Color(0.24, 0.26, 0.22), O.CASUAL, BLACK)
 	make("sailor", M, 1.03, 2, TAN, H.SHORT, GREY_HAIR, "knit", Color(0.14, 0.18, 0.28), p, Color(0.13, 0.13, 0.16), O.CASUAL, BLACK)
 	# hospital
-	make("reed", M, 1.05, 2, Color(0.88, 0.74, 0.64), H.SHORT, Color(0.42, 0.4, 0.38), p, Color(0.24, 0.3, 0.36), p, Color(0.12, 0.12, 0.15), O.COAT, Color(0.9, 0.9, 0.88))
+	make("reed", M, 1.05, 2, Color(0.88, 0.74, 0.64), H.SHORT, Color(0.42, 0.4, 0.38), p, Color(0.88, 0.88, 0.86), p, Color(0.12, 0.12, 0.15), O.COAT, Color(0.9, 0.9, 0.88))
 	make("nurse_1", F, 1.0, 1, LIGHT, H.SHORT, BROWN, p, Color(0.62, 0.78, 0.78), p, Color(0.62, 0.78, 0.78), O.COAT, Color(0.74, 0.86, 0.85))
 	make("nurse_2", F, 1.02, 3, DARK, H.SHORT, BLACK, p, Color(0.62, 0.78, 0.78), p, Color(0.62, 0.78, 0.78), O.COAT, Color(0.74, 0.86, 0.85))
 	make("patient_1", M, 0.98, 3, PALE, H.BALD, GREY_HAIR, p, Color(0.7, 0.76, 0.74), p, Color(0.6, 0.66, 0.66), O.GOWN, Color(0.66, 0.74, 0.72), false)

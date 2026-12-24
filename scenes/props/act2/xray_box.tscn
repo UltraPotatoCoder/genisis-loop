@@ -1,0 +1,34 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://materials/office/white_plastic.tres" id="1_duj00"]
+[ext_resource type="Material" path="res://materials/act2/xray.tres" id="2_quelv"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ruyt0"]
+_surfaces = [{
+"aabb": AABB(-0.65, -0.36, 0, 1.3, 0.72, 0.08),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqqo+AAAAAAAAAAAAAAA/q6qqPgAAAD+rqio/AAAAAAAAgD8AAAAAq6oqPwAAAD8AAIA/AAAAP6uqqj4AAAAAq6oqPwAAAACrqqo+AAAAP6uqKj8AAAA/AAAAAAAAAD+rqqo+AAAAPwAAAAAAAIA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6qqPgAAgD+rqio/AACAP6uqKj8AAAA/AACAPwAAAD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("1_duj00"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ZmYmv+xRuD4K16M9ZmYmP+xRuD4K16M9ZmYmv+xRuL4K16M9ZmYmP+xRuL4K16M9ZmYmP+xRuD4AAAAAZmYmv+xRuD4AAAAAZmYmP+xRuL4AAAAAZmYmv+xRuL4AAAAAZmYmP+xRuD4K16M9ZmYmP+xRuD4AAAAAZmYmP+xRuL4K16M9ZmYmP+xRuL4AAAAAZmYmv+xRuD4AAAAAZmYmv+xRuD4K16M9ZmYmv+xRuL4AAAAAZmYmv+xRuL4K16M9ZmYmP+xRuD4K16M9ZmYmv+xRuD4K16M9ZmYmP+xRuD4AAAAAZmYmv+xRuD4AAAAAZmYmv+xRuL4K16M9ZmYmP+xRuL4K16M9ZmYmv+xRuL4AAAAAZmYmP+xRuL4AAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.6, -0.31, 0.082, 1.2, 0.62, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAIA/AAAAAAAAgD8AAIA/AAAAAAAAAAA="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": ExtResource("2_quelv"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("mpkZv1K4nr6e76c9mpkZP1K4nj6e76c9mpkZP1K4nr6e76c9mpkZv1K4nj6e76c9/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
+}]
+
+[node name="XrayBox" type="Node3D" unique_id=1299180094]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=161263883]
+mesh = SubResource("ArrayMesh_ruyt0")

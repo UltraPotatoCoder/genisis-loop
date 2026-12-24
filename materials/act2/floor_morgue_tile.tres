@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act2/floor_morgue.png" id="1_7yqjx"]
+
+[resource]
+albedo_texture = ExtResource("1_7yqjx")
+roughness = 0.3
+uv1_scale = Vector3(0.625, 0.625, 0.625)
+uv1_triplanar = true

@@ -7,12 +7,13 @@ var MOD := ""
 var SC := ""
 var M := {}
 var parts := {} # nome do material -> SurfaceTool
+var embed := false ## guarda a malha dentro da cena, em vez de um .res à parte (menos ficheiros)
 
 func setup(folder: String) -> void:
 	MAT = "res://materials/%s/" % folder
 	MOD = "res://models/%s/" % folder
 	SC = "res://scenes/props/%s/" % folder
-	for d in [MAT, MOD, SC]:
+	for d in [MAT, SC] if embed else [MAT, MOD, SC]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
 
 func office(names: Array) -> void:
@@ -97,6 +98,28 @@ func quad(m: String, o: Vector3, u: Vector3, v: Vector3, uv0 := Vector2.ZERO, uv
 		st.set_uv(t[k])
 		st.add_vertex(p[k])
 
+## Casco: liga secções seguidas com o mesmo número de pontos (cada secção é um Array de Vector3).
+## v cresce de secção para secção e u ao longo da secção; a frente fica à direita de quem percorre as secções.
+func loft(m: String, sections: Array, uv_scale := 0.25) -> void:
+	var st := _st(m)
+	var v0 := 0.0
+	for s in sections.size() - 1:
+		var a: Array = sections[s]
+		var b: Array = sections[s + 1]
+		var v1: float = v0 + (a[0] as Vector3).distance_to(b[0]) * uv_scale
+		var u0 := 0.0
+		for i in a.size() - 1:
+			var u1: float = u0 + (a[i] as Vector3).distance_to(a[i + 1]) * uv_scale
+			var p := [a[i], a[i + 1], b[i + 1], b[i]]
+			var t := [Vector2(v0, u0), Vector2(v0, u1), Vector2(v1, u1), Vector2(v1, u0)]
+			var n: Vector3 = ((p[2] - p[0]) as Vector3).cross(p[1] - p[3]).normalized()
+			for k in [0, 1, 2, 0, 2, 3]:
+				st.set_normal(n)
+				st.set_uv(t[k])
+				st.add_vertex(p[k])
+			u0 = u1
+		v0 = v1
+
 ## Caixa com a célula (c, r) de um atlas de cols × rows em todas as faces.
 func cell_box(m: String, size: Vector3, pos: Vector3, c: int, r: int, b := Basis(), cols := 8, rows := 8) -> void:
 	var h := size * 0.5
@@ -123,7 +146,10 @@ func commit(name: String) -> ArrayMesh:
 	for m in parts:
 		var st: SurfaceTool = parts[m]
 		st.set_material(M[m])
+		st.index()
 		st.commit(am)
+	if embed:
+		return am
 	ResourceSaver.save(am, MOD + name + ".res", ResourceSaver.FLAG_COMPRESS)
 	return load(MOD + name + ".res")
 

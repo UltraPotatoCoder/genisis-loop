@@ -19,6 +19,12 @@ func has_flag(flag: String) -> bool:
 func add_awareness(amount: float) -> void:
 	awareness = clamp(awareness + amount, 0.0, 100.0)
 
+## Partida nova: esquece tudo o que ficou da anterior.
+func reset(first_loop := 1) -> void:
+	flags.clear()
+	awareness = 0.0
+	loop_count = first_loop
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	# F11: alterna entre ecrã inteiro (arranque) e janela 1920x1080

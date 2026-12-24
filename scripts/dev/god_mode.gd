@@ -50,6 +50,7 @@ var _loop_spin: SpinBox
 var _flags_label: Label
 var _notes_box: VBoxContainer
 var _spots_box: VBoxContainer
+var _spots: GridContainer
 var _coords: LineEdit
 var _find: LineEdit
 var _spot_name: LineEdit
@@ -117,6 +118,7 @@ func _find_player() -> bool:
 	_markers = Node3D.new()
 	_markers.name = "DevMarkers"
 	_scene.add_child(_markers)
+	_fill_spots()
 	_rebuild_markers()
 	return true
 
@@ -653,15 +655,14 @@ func _build_ui() -> void:
 	_label(tp, "Sítios:", 14)
 	var grid := GridContainer.new(); grid.columns = 2
 	tp.add_child(grid)
-	for p in _presets():
-		_btn(grid, p[0], func() -> void:
-			if p[1] is NodePath:
-				var n := get_tree().current_scene.get_node_or_null(p[1]) as Node3D
-				if n and n is Marker3D: teleport(n.global_position, n.global_rotation.y, 0.0)
-				elif n: teleport_near(n)
-			else:
-				teleport_look(p[2], p[1])
-			if p.size() > 3 and p[3]: set_noclip(true))
+	_spots = grid
+	_fill_spots()
+	_label(tp, "Mudar de nível:", 14)
+	var levels := _row(tp)
+	for lv in [["Ato 1: Vesper", "res://scenes/main.tscn"], ["Ato 2: Porto", "res://scenes/act2/porto.tscn"], ["Ato 2: A Fenda", "res://scenes/act2/fenda.tscn"]]:
+		_btn(levels, lv[0], func() -> void:
+			if _panel_open(): toggle_panel()
+			get_tree().change_scene_to_file(lv[1]))
 	_label(tp, "Coordenadas (x, y, z):", 14)
 	r = _row(tp)
 	_coords = LineEdit.new(); _coords.placeholder_text = "ex.: 0, 0.2, -42"
@@ -785,8 +786,27 @@ func _build_ui() -> void:
 	_btn(r, "Guardar (Ctrl+Enter)", _save_note)
 	_btn(r, "Cancelar (Esc)", _close_dialog)
 
+## Os botões de teleporte são os do nível em que se está.
+func _fill_spots() -> void:
+	for c in _spots.get_children():
+		_spots.remove_child(c)
+		c.queue_free()
+	for p in _presets():
+		_btn(_spots, p[0], func() -> void:
+			if p[1] is NodePath:
+				var n := get_tree().current_scene.get_node_or_null(p[1]) as Node3D
+				if n and n is Marker3D: teleport(n.global_position, n.global_rotation.y, 0.0)
+				elif n: teleport_near(n)
+			else:
+				teleport_look(p[2], p[1])
+			if p.size() > 3 and p[3]: set_noclip(true))
+
 func _presets() -> Array:
 	# [nome, posição dos pés ou NodePath, ponto para onde olha, começa a voar]
+	# os níveis do Ato 2 trazem a sua lista em metadados na raiz da cena
+	var scn := get_tree().current_scene
+	if scn and scn.has_meta("spots"):
+		return scn.get_meta("spots")
 	return [
 		["Quarto do Eli (acordar)", NodePath("WakeSpawn")],
 		["Porta do prédio do Eli", Vector3(-5.4, 0.2, 5.5), Vector3(0, 1.4, 5.5)],

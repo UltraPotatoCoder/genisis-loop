@@ -5,7 +5,7 @@
 > Este ficheiro está na raiz da pasta do jogo e do repositório. Para dar contexto a uma conversa nova, partilha-o no início.
 
 ## Resumo
-- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `f42a6b2` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento é o MVP do Ato 1, passado na cidade de Vesper.
+- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `f42a6b2` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento tem o Ato 1 (a avenida de Vesper) e o Ato 2 (o porto, o hospital e A Fenda).
 - **Motor:** Godot 4.8 (Forward+), GDScript.
 - **Repositório:** https://github.com/UltraPotatoCoder/genisis-loop (público, branch `main`).
 - **Pasta no PC do Tyrone:** `C:\Users\guica\Desktop\Genisis Loop`. É a raiz do projeto, onde está o `project.godot`.
@@ -35,7 +35,16 @@
   - Dormir ou esperar até ao fim do dia reinicia o loop.
   - A Mara lembra-se de mais em cada loop e no 3.º dá uma nota.
   - A partir do 2.º loop aparece um papel colado num candeeiro.
-  - O pombo morto ativa a flag `took_pigeon`.
+  - O pombo morto ativa a flag `took_pigeon`. Tem de sobreviver a todas as passagens de nível (o `test_act2.gd` confirma).
+- **Ato 2** (o dia não recomeça, os relógios engasgam-se):
+  1. Com a nota da Mara do 3.º loop (`mara_note`) abre o metro da avenida, que dá ao **porto**.
+  2. O telefone público 0647 toca: é uma voz igual à do Eli, uns segundos adiantada (`e0_called`).
+  3. No **Hospital Central**, o Dr. Reed chega-se demais (com o pombo, guarda distância). O elevador só abre com o código **0647** (`lift_unlocked`).
+  4. Na **morgue** há 411 gavetas com MARSH, ELI. A 412 está aberta e quente. À segunda vez o Eli deita-se: ecrã de carregamento falso e ficha de entrada com o nome de utilizador do PC (só se mostra, não se guarda nem se envia).
+  5. Acorda como doente (`act2_awake`): toda a gente tem a cara do Eli menos a Mara, e a rua inteira vira-se ao mesmo tempo. O metro abre para a Linha 3.
+  6. **A Fenda**: metro inundado com a gravação do Elias (`elias_voicemail`), corredor que só acaba para quem volta para trás, o quarto do Eli com cada vez mais portas (`extra_door_choice`) e o **E-0** (`met_e0`).
+  7. Escolha: sentar-se (`sat_with_e0`, volta ao Ato 1 com mais um loop) ou abrir a porta para a **sala de controlo** (`act2_reveal`), onde os monitores mostram o jogador em direto. Tocar no ecrã acaba o ato (`act2_done`).
+- **Regras da história:** o jogo nunca confirma nenhuma versão dos factos, e nada visível no jogo deve dar pistas sobre o final verdadeiro.
 
 ## Controlos
 - **WASD** anda · **Shift** corre · **rato** olha · **E** interage · **F11** alterna entre janela e ecrã inteiro.
@@ -50,7 +59,7 @@
   - F9 abre o **seletor de texturas** para a superfície para onde estás a olhar (ver "Texturas: seletor e regras").
 
 ## Estrutura técnica
-- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Definições / Sair). O nível é `scenes/main.tscn` (nó raiz "Vesper").
+- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Ato 2 / Definições / Sair). O Ato 1 é `scenes/main.tscn` (nó raiz "Vesper") e o Ato 2 está em `scenes/act2/porto.tscn` e `scenes/act2/fenda.tscn`. "Começar" e "Ato 2" limpam sempre a partida anterior (`GameState.reset()`).
 - **Autoloads:**
   - `GameState` (`scripts/game_state.gd`): flags, consciência e `loop_count`.
   - `GodMode` (`scripts/dev/god_mode.gd`).
@@ -62,6 +71,13 @@
 - **Nós principais em `main.tscn`:**
   - `Level/Apartment`, `Level/NPCs` (Mara e Citizens), `Level/Street` (Roads, Buildings, StreetLamps, MeridianOffice, StreetLife, Ads e Traffic)
   - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `Cinematics`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
+- **Ato 2:**
+  - Os níveis são construídos por `tools/act2_harbour.gd` e `tools/act2_seam.gd` (base comum em `tools/act2_lib.gd`). O jogador, a chuva, o filtro e o ambiente são copiados de `main.tscn`: se mudarem lá, corre outra vez os dois construtores. **Cuidado:** apagam o que tiver sido mexido à mão em `porto.tscn` e `fenda.tscn`.
+  - `tools/act2_gate.gd` põe a entrada do metro na avenida (`Level/Street/Metro`, em (6.35, 0.15, 34)) e corre no fim do `pipeline.sh`.
+  - Os 38 objetos estão em `scenes/props/act2/` (feitos por `tools/act2_props.gd`), as texturas em `textures/act2/` (`tools/act2_tex.py`; `signs_atlas.png` tem os 32 letreiros) e os sons em `audio/act2/` (`tools/act2_audio.py`).
+  - Scripts em `scripts/act2/`: `act2_level.gd` faz de `LoopManager` (hora, ecrã preto, falas, viagens), `harbour_story.gd` e `seam_story.gd` conduzem a história, e há um por mecânica (`payphone`, `keypad`, `lift`, `drawer_wall`, `drawer_412`, `intake`, `reed`, `corridor`, `extra_doors`, `seam_door`, `live_wall`, `travel_door`).
+  - O nome dos sítios e os teleportes do god mode de cada nível vêm dos metadados `places` e `spots` da cena. O god mode tem botões para saltar entre níveis.
+  - `player.locked` prende o jogador (teclado do elevador, ficha, fim do ato); ao contrário de uma nota, o E não o solta.
 - **Objetos modulares:** cada prop é uma cena em `scenes/props/<categoria>/`. Os scripts `@tool` constroem a geometria em código, por exemplo:
   - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
   - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
@@ -87,12 +103,13 @@
   - A chuva fica abafada dentro de casa.
   - Escritório (`audio/office/`): teclados, vozes indistintas de quem tem a palavra e um telefone que toca sempre às mesmas horas e ninguém atende.
 - **Ferramentas de construção (`tools/`):**
-  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd`, `world_extra.gd`, `office_people.gd` e `shops.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
+  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd`, `world_extra.gd`, `office_people.gd`, `shops.gd` e `act2_gate.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
   - `office_props*.gd` geram os props, modelos e materiais do escritório.
   - `office_looks.gd` cria os looks `office_*.tres` e `office_audio.py` os sons de `audio/office/`.
   - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
   - `tools/` e `Planning and Brainstorm/` têm `.gdignore`: o editor não os importa e não entram na exportação (os testes continuam a correr com `--script`).
+  - `test_act2.gd` joga o Ato 2 a andar e a carregar em E: `-- gate`, `porto`, `hospital`, `fenda` ou `cadeira`, com `--fixed-fps 60`.
 
 ### Texturas: seletor e regras
 - **Seletor (god mode, F9):** `scripts/dev/texture_picker.gd`. Aponta para qualquer malha (não precisa de colisão) e abre um painel com 4 separadores:
@@ -108,6 +125,8 @@
 - **Teste:** `tools/tests/test_texture_picker.gd`.
 
 ### Coordenadas úteis (mundo)
+- **Porto (`porto.tscn`):** a Rua do Cais vai de z = -65 a 65 em x ∈ [-7, 7], as docas ficam em x > 8, o Armazém 14 em x ∈ [9, 23] e z ∈ [38, 60], o hospital em x ∈ [-31.2, -7.2] e z ∈ [-6, 22] e a morgue por baixo, em y = -30.
+- **A Fenda (`fenda.tscn`):** estação em z = 100, corredor em z = -100, quarto nas coordenadas do Ato 1, sala do E-0 em x = 200 e sala de controlo em x = 300.
 - **Avenida principal:**
   - A estrada fica em x ∈ [-4, 4] e z ∈ [-84, 84], com a superfície em y = 0.
   - Os passeios ficam em |x| de 4 a 7, com y = 0.15. As fachadas estão em |x| = 7.
@@ -213,9 +232,15 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - 49 móveis novos em `scenes/props/shops/`, roupa nova nas personagens (avental, bata, colete refletor e bata de doente) e nomes das lojas nos títulos e no teleporte do god mode.
   - A chuva fica abafada dentro das lojas e as gotas já não furam o teto delas.
   - Novo teste `tools/tests/test_shops.gd`.
+- `PENDENTE`:
+  - **Ato 2 jogável do princípio ao fim:** porto com docas, navio, grua, contentores e armazém, Hospital Central com receção, enfermaria, gabinete, sala de calma e morgue, e A Fenda (metro inundado, corredor, quarto com portas a mais, E-0 e sala de controlo).
+  - 38 objetos, 11 texturas, 10 sons e 30 pessoas novas no porto e no hospital.
+  - Entrada do metro na avenida do Ato 1 e botão "ATO 2" no menu inicial. "Começar" passa a limpar a partida anterior.
+  - Novo teste `tools/tests/test_act2.gd`.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
 - Faltam as fotos reais para as caras das personagens.
 - Há ~5000 draw calls na avenida (mais de 1000 malhas separadas). Juntar janelas e props repetidos em MultiMesh ou malhas únicas seria a próxima otimização grande.
+- O Ato 2 foi testado sem placa gráfica: falta ver os FPS e ouvir os volumes no PC do Tyrone.
 - Ainda não houve teste com um comando físico. Falta confirmar os botões no PC do Tyrone.

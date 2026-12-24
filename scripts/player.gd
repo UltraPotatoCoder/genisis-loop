@@ -29,6 +29,8 @@ static var STEPS := {}
 var _bob_time := 0.0
 var _head_height := 0.0
 var _reading := false
+## Preso no sítio (teclado do elevador, ficha do hospital, fim do ato). Ao contrário de uma nota, o E não o solta.
+var locked := false
 var _message_time := 0.0
 var _step_index := 0
 var _last_step := -1
@@ -75,6 +77,8 @@ func _ready() -> void:
 			STEPS[surf] = list
 
 func _unhandled_input(event: InputEvent) -> void:
+	if locked:
+		return
 	if _reading:
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel"):
 			_reading = false
@@ -99,7 +103,7 @@ func _look(rel: Vector2) -> void:
 
 func _process(delta: float) -> void:
 	# stick direito do comando
-	if not _reading:
+	if not (_reading or locked):
 		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 		if stick.length() > 0.0:
 			stick = stick * pow(stick.length(), 0.8) # curva suave: precisão perto do centro
@@ -107,14 +111,14 @@ func _process(delta: float) -> void:
 				stick.y = -stick.y
 			_look(stick * stick_look_speed * delta * _look_scale())
 	# zoom enquanto o botão estiver carregado
-	var want := 1.0 if Input.is_action_pressed("zoom") and not _reading else 0.0
+	var want := 1.0 if Input.is_action_pressed("zoom") and not (_reading or locked) else 0.0
 	_zoom = move_toward(_zoom, want, delta * 7.0)
 	var z := _zoom * _zoom * (3.0 - 2.0 * _zoom)
 	var zoom_fov := rad_to_deg(2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) / zoom_factor))
 	camera.fov = lerpf(base_fov, zoom_fov, z) * (1.0 - 0.12 * focus * (1.0 - z))
 	head.position.y = move_toward(head.position.y, _head_height - 0.75 * waking, delta * 2.5)
 	var target := _current_target()
-	prompt_label.text = "[E] " + target.prompt if target and not _reading else ""
+	prompt_label.text = "[E] " + target.prompt if target and not (_reading or locked) else ""
 	if _message_time > 0.0:
 		_message_time -= delta
 		if _message_time <= 0.0:
@@ -123,7 +127,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	var input := Vector2.ZERO if _reading else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO if _reading or locked else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	velocity.x = move_toward(velocity.x, dir.x * speed, speed * 8.0 * delta)

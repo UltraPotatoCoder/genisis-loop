@@ -79,6 +79,7 @@ var _leg := 0
 var _step := 1
 var _wait := 0.0
 var _lean := 0.0
+var _stare := 0.0 # segundos parado a olhar para o jogador, com a rua inteira
 var _hands := {} # posição atual de cada mão, no espaço do corpo
 
 func _ready() -> void:
@@ -300,6 +301,9 @@ func _loop() -> int:
 
 ## Repara em quem se aproxima. No 1.º loop dá só uma olhadela; a partir do 3.º não tira os olhos do jogador.
 func _notice(delta: float) -> void:
+	_stare = maxf(_stare - delta, 0.0)
+	if _stare > 0.0:
+		_attention = maxf(_attention, 0.2)
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_attention = maxf(_attention - delta, 0.0)
 	var p := _find_player()
@@ -346,7 +350,7 @@ func _yaw_to(dir: Vector3) -> float:
 
 func _walk_route(delta: float) -> void:
 	var moving := false
-	if route.size() > 1 and _talk <= 0.0:
+	if route.size() > 1 and _talk <= 0.0 and _stare <= 0.0:
 		if _wait > 0.0:
 			_wait -= delta
 		else:
@@ -373,7 +377,7 @@ func _walk_route(delta: float) -> void:
 ## Volta fechada: anda até à paragem, vira-se para o que lá está, mexe-lhe e segue.
 func _browse(delta: float) -> void:
 	var moving := false
-	if route.size() > 1 and _talk <= 0.0:
+	if route.size() > 1 and _talk <= 0.0 and _stare <= 0.0:
 		var goal := route[_leg]
 		var to := goal - position
 		if _wait > 0.0:
@@ -704,6 +708,8 @@ func _animate(delta: float) -> void:
 		var parent := get_parent() as Node3D
 		var dir := parent.to_local(_listener.global_position) - position
 		rotation.y = lerp_angle(rotation.y, _yaw_to(dir), _ease(delta, 4.0))
+	elif _stare > 0.0 and seat_height <= 0.0 and activity != Activity.LIE:
+		rotation.y = lerp_angle(rotation.y, _yaw_to((get_parent() as Node3D).to_local(_find_player().global_position) - position), _ease(delta, 9.0))
 	elif not activity in [Activity.WALK, Activity.BROWSE, Activity.SERVE]:
 		rotation.y = lerp_angle(rotation.y, _home.basis.get_euler().y, _ease(delta, 3.0))
 	_gaze(gaze, delta, 5.0 if watching else 3.0)
@@ -793,6 +799,22 @@ func _place_prop() -> void:
 				_prop.position = a
 
 # ---------------------------------------------------------------- falar
+
+## Larga o que está a fazer e fica virado para o jogador durante uns segundos.
+func stare(seconds: float) -> void:
+	_stare = seconds
+
+## Troca de cara e de cabelo, mas mantém a roupa.
+func wear_face(other: CharacterLook) -> void:
+	var l: CharacterLook = look.duplicate()
+	l.body_type = other.body_type
+	l.face_texture = other.face_texture
+	l.skin_color = other.skin_color
+	l.hair = other.hair
+	l.hair_color = other.hair_color
+	if l.bottom == CharacterLook.Bottom.SKIRT:
+		l.bottom = CharacterLook.Bottom.TROUSERS
+	look = l
 
 func interact(player: Node) -> void:
 	_listener = player as Node3D
