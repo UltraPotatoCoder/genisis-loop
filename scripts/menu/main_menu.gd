@@ -35,7 +35,7 @@ func _ready() -> void:
 	tw.tween_property(_bg, "scale", Vector2(1.0, 1.0), 24.0).set_trans(Tween.TRANS_SINE)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(88, 505)
+	box.position = Vector2(88, 535)
 	box.custom_minimum_size = Vector2(300, 0)
 	box.add_theme_constant_override("separation", 4)
 	add_child(box)
