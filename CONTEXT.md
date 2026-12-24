@@ -183,7 +183,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Ficheiro de regras `data/regras_texturas.txt` aplicado ao mapa inteiro pelo autoload `TextureOverrides`. As escolhas ficam em `data/texturas_escolhidas.txt`.
 
 ### 2026-12-24
-- `PENDENTE`:
+- `3e775ac`:
   - 47 funcionários no escritório da Meridian, nos 3 pisos: ao computador, na receção, em reuniões, no lounge, na copa, no auditório, ao telefone, no arquivo e a andar com pastas. O Supervisor Aurel está no gabinete. Todos falam com E e as falas mudam com os loops.
   - Corpo das personagens com joelhos, cotovelos e cabeça que roda. Corrigidas as faces viradas para dentro nos braços, pernas e cabelo, e a pele que furava o cabelo (vale também para os transeuntes e a Mara).
   - Sons do escritório: teclados, vozes ao longe e telefone.
