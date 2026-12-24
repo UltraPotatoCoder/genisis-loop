@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/pendant_warm.res" id="1_6bbt8"]
+
+[node name="PendantWarm" type="Node3D" unique_id=724291369]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2114947879]
+mesh = ExtResource("1_6bbt8")

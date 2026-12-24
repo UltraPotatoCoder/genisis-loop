@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/bar_counter.res" id="1_bfi3o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fb06o"]
+size = Vector3(1.2, 1.1, 0.64)
+
+[node name="BarCounter" type="StaticBody3D" unique_id=611543743]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=311234518]
+mesh = ExtResource("1_bfi3o")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1678370480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.02)
+shape = SubResource("BoxShape3D_fb06o")

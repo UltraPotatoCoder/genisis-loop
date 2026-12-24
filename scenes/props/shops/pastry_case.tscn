@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/pastry_case.res" id="1_d6j4c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dodq4"]
+size = Vector3(1.2, 1.2, 0.6)
+
+[node name="PastryCase" type="StaticBody3D" unique_id=1824266690]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1787422021]
+mesh = ExtResource("1_d6j4c")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=305839096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_dodq4")

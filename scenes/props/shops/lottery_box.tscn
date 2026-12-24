@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/lottery_box.res" id="1_k55nm"]
+
+[node name="LotteryBox" type="Node3D" unique_id=651249450]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1353851914]
+mesh = ExtResource("1_k55nm")

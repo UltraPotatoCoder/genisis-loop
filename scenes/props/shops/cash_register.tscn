@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/cash_register.res" id="1_adwpb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qs5hj"]
+size = Vector3(0.38, 0.32, 0.4)
+
+[node name="CashRegister" type="StaticBody3D" unique_id=37504750]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1965244324]
+mesh = ExtResource("1_adwpb")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1544144908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+shape = SubResource("BoxShape3D_qs5hj")

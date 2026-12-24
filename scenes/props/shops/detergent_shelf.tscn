@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/detergent_shelf.res" id="1_tush8"]
+
+[node name="DetergentShelf" type="Node3D" unique_id=1713328171]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1949484422]
+mesh = ExtResource("1_tush8")

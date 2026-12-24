@@ -1,11 +1,12 @@
 extends Interactable
-## Funcionário da Meridian Records. Cada um tem uma atividade (escrever ao computador, reunião,
-## apresentação, sofá, café, telefone, arquivo, auditório, andar pelo piso) e repete-a em cada loop.
+## Figurante com uma ocupação: funcionários da Meridian, quem trabalha e quem está nas lojas, estivadores e
+## gente do hospital. Cada um tem uma atividade e repete-a em cada loop.
 ## A origem do nó fica no chão, por baixo da anca; quem está sentado ou de pé olha para -Z.
 ## Os pontos (work_point, look_point) são no espaço do próprio funcionário.
 
-enum Activity { TYPE, MEETING, PRESENT, LOUNGE, COFFEE, CHAT, PHONE, READ, AUDIENCE, FILE, WALK }
-enum Held { NONE, MUG, PAPER, FOLDER, PHONE }
+enum Activity { TYPE, MEETING, PRESENT, LOUNGE, COFFEE, CHAT, PHONE, READ, AUDIENCE, FILE, WALK,
+	WIPE, SERVE, BROWSE, CUE, SLEEP, LIE, MOP, FISH, REPAIR, FOLD, STAND }
+enum Held { NONE, MUG, PAPER, FOLDER, PHONE, BEER, CLOTH, BAG, BOX, CUE, MOP, ROD, CIGARETTE, CRATE }
 
 @export var activity: Activity = Activity.TYPE
 ## Aspeto (corpo, rosto, roupa). Escolhe um .tres de characters/looks/.
@@ -18,17 +19,27 @@ enum Held { NONE, MUG, PAPER, FOLDER, PHONE }
 @export var held: Held = Held.NONE
 ## Altura do topo do assento (0 = de pé).
 @export var seat_height := 0.0
+## Altura do apoio dos pés de quem está sentado (o aro de um banco de bar).
+@export var foot_height := 0.0
 ## Onde as mãos trabalham: teclado, mesa, gaveta.
 @export var work_point := Vector3(0, 0.8, -0.45)
 ## Para onde olha quando está concentrado: monitor, quadro, ecrã.
 @export var look_point := Vector3(0, 1.0, -1.0)
 ## Conversas e reuniões: quem partilha o mesmo nome fala à vez e olha para quem fala.
 @export var talk_group := ""
-@export_group("Percurso (WALK)")
+## 0 = escritório da Meridian (só aparece o piso do jogador). Fora de lá: distância a que deixa de se ver.
+@export var view_distance := 0.0
+@export_group("Percurso (WALK e BROWSE)")
 ## Pontos no espaço do nó pai; anda de um para o outro, espera e volta para trás.
 @export var route: PackedVector3Array = []
 @export var speed := 1.15
 @export var wait_time := 5.0
+## BROWSE dá a volta aos pontos da rota: o que se vê em cada paragem (no espaço do pai) e quanto tempo fica.
+@export var stop_look: PackedVector3Array = []
+@export var stop_wait: PackedFloat32Array = []
+## Só leva o objeto entre estas duas paragens (-1 = leva-o sempre).
+@export var carry_from := -1
+@export var carry_to := -1
 @export_group("Falas")
 @export var lines: Array[String] = []
 @export var lines_loop_2: Array[String] = [] ## a partir do 2.º loop
@@ -73,7 +84,7 @@ var _hands := {} # posição atual de cada mão, no espaço do corpo
 func _ready() -> void:
 	prompt = "Falar"
 	add_to_group("loop_reset")
-	add_to_group("office_workers")
+	add_to_group("office_workers" if view_distance <= 0.0 else "town_people")
 	if talk_group != "":
 		add_to_group("talk_" + talk_group)
 	_home = transform
@@ -97,7 +108,7 @@ func reset_loop() -> void:
 	_wait = 0.0
 	_walk = 0.0
 	_hands.clear()
-	if activity == Activity.WALK and route.size() > 1:
+	if activity in [Activity.WALK, Activity.BROWSE] and route.size() > 1:
 		position = route[0]
 		rotation.y = _yaw_to(route[1] - route[0])
 	if is_inside_tree():
@@ -120,6 +131,15 @@ func _box(size: Vector3, color: Color, pos := Vector3.ZERO) -> MeshInstance3D:
 	var b := BoxMesh.new()
 	b.size = size
 	return _part(b, color, pos)
+
+func _stick(radius: float, length: float, color: Color, center: float) -> void:
+	var c := CylinderMesh.new()
+	c.top_radius = radius * 0.5
+	c.bottom_radius = radius
+	c.height = length
+	c.radial_segments = 6
+	c.rings = 0
+	_part(c, color, Vector3(0, center, 0), 0.6)
 
 func _build_prop() -> void:
 	if held == Held.NONE:
@@ -149,6 +169,42 @@ func _build_prop() -> void:
 			_box(Vector3(0.035, 0.2, 0.035), Color(0.1, 0.1, 0.1))
 			_box(Vector3(0.05, 0.045, 0.055), Color(0.1, 0.1, 0.1), Vector3(0, 0.085, -0.02))
 			_box(Vector3(0.05, 0.045, 0.055), Color(0.1, 0.1, 0.1), Vector3(0, -0.085, -0.02))
+		Held.BEER:
+			var g := CylinderMesh.new()
+			g.top_radius = 0.037; g.bottom_radius = 0.031; g.height = 0.12
+			g.radial_segments = 8; g.rings = 0
+			_part(g, Color(0.75, 0.82, 0.8) if activity == Activity.WIPE else Color(0.82, 0.48, 0.1), Vector3.ZERO, 0.15)
+			if activity != Activity.WIPE:
+				var foam := CylinderMesh.new()
+				foam.top_radius = 0.039; foam.bottom_radius = 0.038; foam.height = 0.022
+				foam.radial_segments = 8; foam.rings = 0
+				_part(foam, Color(0.94, 0.9, 0.8), Vector3(0, 0.07, 0))
+		Held.CLOTH:
+			_box(Vector3(0.17, 0.018, 0.14), Color(0.78, 0.74, 0.64))
+		Held.BAG:
+			_box(Vector3(0.1, 0.26, 0.22), Color(0.84, 0.82, 0.74), Vector3(0, -0.16, 0))
+			_box(Vector3(0.104, 0.07, 0.224), Color(0.16, 0.46, 0.3), Vector3(0, -0.16, 0))
+			_box(Vector3(0.012, 0.05, 0.1), Color(0.7, 0.68, 0.6), Vector3(0, -0.01, 0))
+		Held.BOX:
+			_box(Vector3(0.1, 0.06, 0.06), Color(0.86, 0.85, 0.8))
+			_box(Vector3(0.102, 0.02, 0.062), Color(0.66, 0.16, 0.14))
+		Held.CIGARETTE:
+			_box(Vector3(0.008, 0.008, 0.06), Color(0.9, 0.88, 0.8))
+			var tip := _box(Vector3(0.009, 0.009, 0.01), Color(1, 0.35, 0.1), Vector3(0, 0, -0.034))
+			(tip.material_override as StandardMaterial3D).emission_enabled = true
+			(tip.material_override as StandardMaterial3D).emission = Color(1, 0.3, 0.05)
+			(tip.material_override as StandardMaterial3D).emission_energy_multiplier = 3.0
+		Held.CRATE:
+			_box(Vector3(0.46, 0.3, 0.32), Color(0.5, 0.36, 0.2))
+			for y in [-0.09, 0.0, 0.09]:
+				_box(Vector3(0.47, 0.014, 0.33), Color(0.25, 0.17, 0.09), Vector3(0, y, 0))
+		Held.CUE: # origem na mão direita, ao longo de +Y
+			_stick(0.012, 1.45, Color(0.72, 0.5, 0.26), 0.35)
+		Held.MOP: # origem na mão de cima, para baixo ao longo de +Y
+			_stick(0.012, 1.4, Color(0.6, 0.48, 0.3), 0.55)
+			_box(Vector3(0.3, 0.07, 0.16), Color(0.75, 0.74, 0.68), Vector3(0, 1.22, 0))
+		Held.ROD:
+			_stick(0.011, 2.6, Color(0.16, 0.14, 0.12), 1.15)
 
 ## As luzes do escritório não fazem sombras: sem isto, só pesava nos candeeiros da rua.
 func _no_shadows() -> void:
@@ -203,6 +259,8 @@ func _process(delta: float) -> void:
 	_notice(delta)
 	if activity == Activity.WALK:
 		_walk_route(delta)
+	elif activity == Activity.BROWSE:
+		_browse(delta)
 	_animate(delta)
 
 func _find_player() -> Node3D:
@@ -217,6 +275,12 @@ func _update_visibility() -> void:
 	if p == null:
 		return
 	var d := global_position.distance_to(p.global_position)
+	if view_distance > 0.0:
+		visible = d < view_distance
+		_active = visible and is_visible_in_tree()
+		if not _active:
+			_play(false)
+		return
 	var show := d < VIEW_DISTANCE
 	var parent := get_parent() as Node3D
 	if show and parent:
@@ -239,7 +303,7 @@ func _notice(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_attention = maxf(_attention - delta, 0.0)
 	var p := _find_player()
-	if p == null or activity == Activity.AUDIENCE:
+	if p == null or activity in [Activity.AUDIENCE, Activity.SLEEP, Activity.LIE]:
 		return
 	var l := to_local(p.global_position)
 	var near := Vector2(l.x, l.z).length() < NOTICE_DISTANCE and absf(l.y) < 1.5
@@ -306,6 +370,42 @@ func _walk_route(delta: float) -> void:
 	if moving:
 		_walk += delta * speed * 5.0
 
+## Volta fechada: anda até à paragem, vira-se para o que lá está, mexe-lhe e segue.
+func _browse(delta: float) -> void:
+	var moving := false
+	if route.size() > 1 and _talk <= 0.0:
+		var goal := route[_leg]
+		var to := goal - position
+		if _wait > 0.0:
+			_wait -= delta
+			if _leg < stop_look.size():
+				var face := stop_look[_leg] - position
+				rotation.y = lerp_angle(rotation.y, _yaw_to(face), _ease(delta, 4.0))
+			if _wait <= 0.0:
+				_leg = (_leg + 1) % route.size()
+		elif to.length() < 0.06:
+			_wait = stop_wait[_leg] if _leg < stop_wait.size() else 0.0
+			if _wait <= 0.0:
+				_leg = (_leg + 1) % route.size()
+		elif _blocked(to.normalized()):
+			_attention = maxf(_attention, 0.5)
+		else:
+			var yaw := _yaw_to(to)
+			rotation.y = rotate_toward(rotation.y, yaw, delta * 4.5)
+			if absf(angle_difference(rotation.y, yaw)) < 0.7:
+				position += to.normalized() * minf(speed * delta, to.length())
+				moving = true
+	_walk_amount = move_toward(_walk_amount, 1.0 if moving else 0.0, delta * 4.0)
+	if moving:
+		_walk += delta * speed * 5.0
+
+func _carrying() -> bool:
+	if carry_from < 0:
+		return true
+	if carry_from <= carry_to:
+		return _leg > carry_from and _leg <= carry_to
+	return _leg > carry_from or _leg <= carry_to
+
 func _blocked(dir: Vector3) -> bool:
 	var p := _find_player()
 	if p == null:
@@ -333,11 +433,12 @@ func _ease(delta: float, rate: float) -> float:
 func _sit(delta: float, lean: float, shin := 0.0, splay := 0.12) -> void:
 	_lean = lerpf(_lean, lean, _ease(delta, 3.0))
 	var hip := seat_height + HIP_ABOVE_SEAT
+	var knee := hip - foot_height
 	body.basis = Basis(Vector3.RIGHT, -_lean)
 	body.position = Vector3(0, hip, 0.06) - body.basis * Vector3(0, body.hip_y, 0)
 	for side in ["L", "R"]:
 		var sh: float = shin + (0.12 if side == "R" else -0.06)
-		var thigh := acos(clampf((hip - body.shin_len * cos(sh)) / body.thigh_len, -0.2, 1.0))
+		var thigh := acos(clampf((knee - body.shin_len * cos(sh)) / body.thigh_len, -0.2, 1.0))
 		body.pose_leg(side, thigh + _lean, sh + _lean, splay)
 
 func _stand(delta: float) -> void:
@@ -387,7 +488,7 @@ func _animate(delta: float) -> void:
 	var breath := 0.008 * _wave(3.8)
 	if seat_height > 0.0:
 		pass
-	elif activity != Activity.WALK:
+	elif not activity in [Activity.WALK, Activity.BROWSE, Activity.LIE]:
 		_stand(delta)
 	match activity:
 		Activity.TYPE:
@@ -468,8 +569,11 @@ func _animate(delta: float) -> void:
 				_hand("L", Vector3(-0.2, 1.0 + (0.08 * _wave(1.5) if speaking else 0.0), -0.24), delta, 5.0)
 			gaze = look_point + Vector3(0.6 * _wave(11.0), 0.2 * _wave(8.0), 0)
 		Activity.READ:
-			_read(delta, Vector3(0, 1.16, -0.33))
-			gaze = Vector3(0, 1.12, -0.38)
+			var at := Vector3(0, (seat_height + 0.52) if seat_height > 0.0 else 1.16, -0.33)
+			if seat_height > 0.0:
+				_sit(delta, -0.06 + breath, 0.1)
+			_read(delta, at)
+			gaze = at + Vector3(0, -0.04, -0.05)
 			if _pulse(14.0, 0.75, 0.95) > 0.5:
 				gaze = look_point
 		Activity.AUDIENCE:
@@ -490,6 +594,104 @@ func _animate(delta: float) -> void:
 			_hand("L", work_point + Vector3(-0.11 + dig, 0.02, 0), delta)
 			_hand("R", work_point + Vector3(0.11 - dig * 0.6, 0.02 + 0.04 * maxf(_wave(1.7), 0.0), dig), delta)
 			gaze = work_point
+		Activity.WIPE:
+			# limpa o copo ou o balcão em círculos; de vez em quando passa para outro sítio
+			var spot := 0.22 * _wave(23.0)
+			var c := work_point + Vector3(spot, 0.03, 0)
+			if held == Held.BEER:
+				_hand("L", Vector3(-0.07, 1.08, -0.3), delta)
+				_hand("R", Vector3(0.05 + 0.02 * _wave(0.8), 1.12 + 0.03 * _wave(0.8, 1.5), -0.3), delta, 12.0)
+				gaze = Vector3(0, 1.05, -0.4) if _pulse(11.0, 0.0, 0.5) > 0.5 else look_point
+			else:
+				_hand("R", c + Vector3(0.12 * _wave(1.5), 0, 0.07 * _wave(1.5, PI / 2)), delta, 12.0)
+				_hand("L", work_point + Vector3(-0.3, 0.02, 0.04), delta)
+				gaze = c if _pulse(9.0, 0.0, 0.6) > 0.5 else look_point
+		Activity.SERVE:
+			# vira-se para a prateleira, tira uma coisa e pousa-a no balcão
+			var fetch := _pulse(19.0, 0.15, 0.45, 0.08)
+			if _talk <= 0.0 and _attention <= 0.0:
+				rotation.y = _home.basis.get_euler().y + PI * fetch
+			if fetch > 0.5:
+				_hand("R", Vector3(0.12, 1.45 + 0.12 * _wave(6.0), -0.42), delta, 5.0)
+				_hand("L", Vector3(-0.12, 1.3, -0.36), delta, 5.0)
+				gaze = Vector3(0.05, 1.45, -0.7)
+			else:
+				_hand("L", work_point + Vector3(-0.2, 0.02, 0.02), delta, 5.0)
+				_hand("R", work_point + Vector3(0.12 + 0.04 * _wave(2.1), 0.03 + 0.04 * maxf(_wave(1.7), 0.0), 0), delta, 5.0)
+				gaze = gaze if _pulse(8.0, 0.0, 0.55) > 0.5 else work_point
+		Activity.BROWSE:
+			_animate_walk(delta)
+			gaze = Vector3(0.3 * _wave(9.0), 1.45, -2.0)
+			if _walk_amount < 0.3 and _wait > 0.0 and _leg < stop_look.size():
+				var thing := to_local((get_parent() as Node3D).to_global(stop_look[_leg]))
+				gaze = thing
+				if Vector2(thing.x, thing.z).length() < 1.1 and _pulse(7.0, 0.15, 0.7, 0.12) > 0.4:
+					_hand("R", thing.limit_length(1.6) + Vector3(0.03 * _wave(2.3), 0.02 * _wave(1.9), 0.1), delta, 4.0)
+				else:
+					_hands.erase("R")
+			else:
+				_hands.erase("R")
+		Activity.CUE:
+			# debruça-se, mede a tacada e volta a endireitar-se
+			var aim := _pulse(15.0, 0.2, 0.75, 0.08)
+			_lean = 0.75 * aim
+			body.basis = Basis(Vector3.RIGHT, -_lean)
+			body.position = Vector3(0, body.hip_y, 0.1 * aim) - body.basis * Vector3(0, body.hip_y, 0)
+			body.pose_leg("L", 0.16 * aim + _lean, _lean, 0.1)
+			body.pose_leg("R", -0.2 * aim + _lean, -0.26 * aim + _lean, 0.1)
+			var stroke := 0.07 * _wave(1.4) * smoothstep(0.8, 1.0, aim)
+			_hand("L", Vector3(-0.2, 1.2, -0.2).lerp(Vector3(-0.04, 0.93, -0.62), aim), delta, 8.0)
+			_hand("R", Vector3(0.1, 0.85, -0.16).lerp(Vector3(0.18, 1.0, 0.08 + stroke), aim), delta, 12.0)
+			gaze = Vector3(0, 0.9, -1.6)
+		Activity.SLEEP:
+			_sit(delta, 0.62 + breath, 0.0)
+			_hand("L", work_point + Vector3(-0.18, 0.05, 0.02), delta)
+			_hand("R", work_point + Vector3(0.16, 0.05, -0.03), delta)
+			gaze = Vector3(0.5, work_point.y - 0.2, -0.35)
+		Activity.LIE:
+			_lie(breath)
+			gaze = Vector3(look_point.x, 3.0, 0.4)
+		Activity.MOP:
+			var push := _wave(1.9)
+			_lean = 0.16 + 0.05 * push
+			body.basis = Basis(Vector3.RIGHT, -_lean)
+			body.position = Vector3(0, body.hip_y, 0) - body.basis * Vector3(0, body.hip_y, 0)
+			body.pose_leg("L", 0.16 + _lean, 0.1 + _lean, 0.08)
+			body.pose_leg("R", -0.14 + _lean, -0.2 + _lean, 0.08)
+			_hand("L", Vector3(-0.02, 1.12, -0.26 - 0.05 * push), delta, 12.0)
+			_hand("R", Vector3(0.1, 0.82, -0.34 - 0.1 * push), delta, 12.0)
+			gaze = Vector3(0, 0, -1.0)
+		Activity.FISH:
+			if seat_height > 0.0:
+				_sit(delta, 0.05 + breath, -0.1)
+			var base := (seat_height + 0.3) if seat_height > 0.0 else 1.02
+			var tug := 0.05 * maxf(_wave(0.7), 0.0) * _pulse(21.0, 0.6, 0.75)
+			_hand("L", Vector3(-0.03, base + 0.08 + tug, -0.4), delta)
+			_hand("R", Vector3(0.05, base, -0.24), delta)
+			gaze = Vector3(0.6 * _wave(17.0), 0.0, -4.0)
+		Activity.REPAIR:
+			_sit(delta, 0.34 + breath, 0.0)
+			_hand("L", work_point + Vector3(-0.07, 0.03, 0.02), delta)
+			_hand("R", work_point + Vector3(0.07 + 0.012 * _wave(0.7), 0.05 + 0.012 * _wave(0.43), 0.012 * _wave(0.9)), delta, 12.0)
+			gaze = work_point
+		Activity.FOLD:
+			var t := fposmod((_time + seed_offset) / 5.0, 1.0)
+			var open := 0.24 - 0.16 * smoothstep(0.2, 0.5, t) + 0.16 * smoothstep(0.85, 1.0, t)
+			var lift := 0.22 * sin(PI * clampf(t / 0.6, 0.0, 1.0))
+			_lean = 0.12
+			_hand("L", work_point + Vector3(-open, 0.04 + lift, 0), delta, 9.0)
+			_hand("R", work_point + Vector3(open, 0.04 + lift, 0), delta, 9.0)
+			gaze = work_point
+		Activity.STAND:
+			if held == Held.CIGARETTE:
+				var puff := _pulse(12.0, 0.3, 0.5, 0.08)
+				var mouth := to_local(body.joint("HeadPivot").global_transform * Vector3(0.02, 0.0, -0.14))
+				_hand("R", Vector3(0.2, 1.0, -0.24).lerp(mouth, puff), delta, 6.0)
+			elif held == Held.CUE:
+				_hand("R", Vector3(0.24, 1.1, -0.24), delta)
+			else:
+				body.swing_arm("R", 0.03 * _wave(6.0), 0.2, _ease(delta, 5.0))
+			body.swing_arm("L", 0.03 * _wave(7.0), 0.22, _ease(delta, 5.0))
 		Activity.WALK:
 			_animate_walk(delta)
 			gaze = Vector3(0.5 * _wave(9.0) * (1.0 - _walk_amount), 1.5, -2.0)
@@ -498,17 +700,26 @@ func _animate(delta: float) -> void:
 	if watching:
 		var cam := _find_player().get_node_or_null("Head") as Node3D
 		gaze = to_local(cam.global_position if cam else _find_player().global_position + Vector3.UP * 1.6)
-	if _talk > 0.0 and seat_height <= 0.0 and is_instance_valid(_listener):
+	if _talk > 0.0 and seat_height <= 0.0 and activity != Activity.LIE and is_instance_valid(_listener):
 		var parent := get_parent() as Node3D
 		var dir := parent.to_local(_listener.global_position) - position
 		rotation.y = lerp_angle(rotation.y, _yaw_to(dir), _ease(delta, 4.0))
-	elif activity != Activity.WALK:
+	elif not activity in [Activity.WALK, Activity.BROWSE, Activity.SERVE]:
 		rotation.y = lerp_angle(rotation.y, _home.basis.get_euler().y, _ease(delta, 3.0))
 	_gaze(gaze, delta, 5.0 if watching else 3.0)
 	_place_prop()
 
+## Deitado de costas, com a cabeça para +Z e à altura de seat_height.
+func _lie(breath: float) -> void:
+	body.basis = Basis(Vector3.RIGHT, PI / 2)
+	body.position = Vector3(0, seat_height + 0.11 + breath * 0.5, -0.85)
+	body.pose_leg("L", 0.0, 0.0, 0.05)
+	body.pose_leg("R", 0.0, 0.0, 0.05)
+	body.swing_arm("L", 0.12, 0.1)
+	body.swing_arm("R", 0.12, 0.1)
+
 func _drink(side: String, rest: Vector3, delta: float) -> void:
-	var sip := _pulse(16.0, 0.4, 0.58, 0.07) if held == Held.MUG and _talk <= 0.0 else 0.0
+	var sip := _pulse(16.0, 0.4, 0.58, 0.07) if held in [Held.MUG, Held.BEER] and _talk <= 0.0 else 0.0
 	var mouth := to_local(body.joint("HeadPivot").global_transform * Vector3(0.02, 0.0, -0.16))
 	_hand(side, rest.lerp(mouth + Vector3(0.03, -0.02, -0.02), sip), delta, 6.0)
 
@@ -528,12 +739,20 @@ func _animate_walk(delta: float) -> void:
 			_hand("L", Vector3(-0.12, 1.02, -0.17), delta)
 		Held.PAPER:
 			_read(delta, Vector3(0, 1.12, -0.33))
+		Held.CRATE:
+			if _carrying():
+				_hand("L", Vector3(-0.2, 1.02, -0.32), delta, 12.0)
+				_hand("R", Vector3(0.2, 1.02, -0.32), delta, 12.0)
+			else:
+				_hands.clear()
 
 func _place_prop() -> void:
 	if _prop == null:
 		return
+	if carry_from >= 0:
+		_prop.visible = _carrying()
 	match held:
-		Held.MUG:
+		Held.MUG, Held.BEER when activity != Activity.WIPE:
 			_prop.position = _hand_pos("R") + Vector3(-0.045, 0.02, -0.01)
 			var lift := clampf((_prop.position.y - _head_height() + 0.2) * 6.0, 0.0, 1.0)
 			_prop.basis = Basis(Vector3.RIGHT, 0.5 * lift)
@@ -546,6 +765,32 @@ func _place_prop() -> void:
 		Held.PHONE:
 			var pivot := body.joint("HeadPivot")
 			_prop.global_transform = pivot.global_transform * Transform3D(Basis(Vector3.RIGHT, 0.35) * Basis(Vector3.UP, PI / 2), Vector3(0.125, 0.05, -0.02))
+		Held.BEER: # o copo que o empregado seca
+			_prop.position = _hand_pos("L") + Vector3(0.05, 0.05, -0.02)
+		Held.CLOTH:
+			_prop.position = _hand_pos("R") + Vector3(0, -0.045, -0.03)
+		Held.BAG:
+			_prop.position = _hand_pos("L") + Vector3(0, -0.06, 0)
+			_prop.basis = Basis(Vector3.RIGHT, 0.06 * sin(_walk) * _walk_amount)
+		Held.BOX:
+			_prop.position = _hand_pos("R") + Vector3(-0.05, 0.01, -0.03)
+		Held.CIGARETTE:
+			_prop.position = _hand_pos("R") + Vector3(-0.03, 0.02, -0.05)
+		Held.CRATE:
+			_prop.position = (_hand_pos("L") + _hand_pos("R")) * 0.5 + Vector3(0, 0.02, -0.04)
+		Held.CUE, Held.MOP, Held.ROD:
+			var a := _hand_pos("R")
+			var b := _hand_pos("L")
+			if held == Held.CUE and activity != Activity.CUE:
+				b = a + Vector3(0.0, 1.0, 0.0)
+			elif held == Held.MOP:
+				a = _hand_pos("L")
+				b = _hand_pos("R")
+			var dir := (b - a).normalized()
+			if dir.length() > 0.5:
+				var side := dir.cross(Vector3.BACK if absf(dir.z) < 0.9 else Vector3.UP).normalized()
+				_prop.basis = Basis(side, dir, side.cross(dir))
+				_prop.position = a
 
 # ---------------------------------------------------------------- falar
 

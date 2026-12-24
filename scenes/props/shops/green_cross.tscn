@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/green_cross.res" id="1_g2fot"]
+
+[node name="GreenCross" type="Node3D" unique_id=2022084644]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=609646275]
+mesh = ExtResource("1_g2fot")

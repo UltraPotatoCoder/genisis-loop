@@ -15,6 +15,12 @@ extends CanvasLayer
 const PLACES := [
 	["Apartamento do Eli", Rect2(-16.0, -2.0, 8.9, 12.0)],
 	["Meridian Records", Rect2(7.1, 2.9, 16.2, 17.2)],
+	["Café", Rect2(-14.8, -34.8, 7.6, 6.7)],
+	["Farmácia", Rect2(-14.8, -23.1, 7.6, 9.1)],
+	["Bar O Último Turno", Rect2(-14.8, -9.1, 7.6, 9.2)],
+	["Lavandaria", Rect2(-14.8, 15.7, 7.6, 11.7)],
+	["Tabacaria", Rect2(7.2, -19.3, 7.6, 6.2)],
+	["Relojoaria A Hora Certa", Rect2(7.2, -10.1, 7.6, 8.2)],
 	["Vesper", Rect2(-7.0, -84.0, 14.0, 168.0)],
 ]
 const BLACK_TIME := 2.6 ## o LoopManager mantém o ecrã preto durante 2.5 s

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/tobacco_counter.res" id="1_neoye"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5b5p"]
+size = Vector3(1.2, 1.05, 0.64)
+
+[node name="TobaccoCounter" type="StaticBody3D" unique_id=1524662439]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1126419906]
+mesh = ExtResource("1_neoye")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=562469448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0.02)
+shape = SubResource("BoxShape3D_f5b5p")

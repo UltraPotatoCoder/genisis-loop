@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/shops/floor_bar.png" id="1_yeioe"]
+
+[resource]
+albedo_texture = ExtResource("1_yeioe")
+roughness = 0.45
+uv1_scale = Vector3(0.625, 0.625, 0.625)
+uv1_triplanar = true

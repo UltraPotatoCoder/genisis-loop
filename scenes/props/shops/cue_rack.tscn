@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/cue_rack.res" id="1_rxrbq"]
+
+[node name="CueRack" type="Node3D" unique_id=1637523424]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2008207350]
+mesh = ExtResource("1_rxrbq")

@@ -790,6 +790,12 @@ func _presets() -> Array:
 	return [
 		["Quarto do Eli (acordar)", NodePath("WakeSpawn")],
 		["Porta do prédio do Eli", Vector3(-5.4, 0.2, 5.5), Vector3(0, 1.4, 5.5)],
+		["Café", Vector3(-8.0, 0.2, -31.4), Vector3(-13, 1.2, -31.4)],
+		["Farmácia", Vector3(-8.0, 0.2, -18.5), Vector3(-13, 1.2, -18.5)],
+		["Bar", Vector3(-8.0, 0.2, -4.5), Vector3(-13, 1.2, -4.5)],
+		["Lavandaria", Vector3(-8.0, 0.2, 21.6), Vector3(-13, 1.2, 21.6)],
+		["Tabacaria", Vector3(8.0, 0.2, -16.2), Vector3(13, 1.2, -16.2)],
+		["Relojoaria", Vector3(8.0, 0.2, -6.0), Vector3(13, 1.2, -6.0)],
 		["Escritório: entrada", Vector3(4.6, 0.2, 11.5), Vector3(8, 1.6, 11.5)],
 		["Escritório: open space", Vector3(10.0, 0.2, 11.5), Vector3(14, 1.4, 8)],
 		["Escritório: 1º andar", Vector3(13.1, 3.6, 12.0), Vector3(19, 4.4, 12)],

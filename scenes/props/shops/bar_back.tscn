@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/bar_back.res" id="1_jmw2e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_usvj1"]
+size = Vector3(2.44, 2.5, 0.4)
+
+[node name="BarBack" type="StaticBody3D" unique_id=1220543248]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=797363533]
+mesh = ExtResource("1_jmw2e")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1991998038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_usvj1")

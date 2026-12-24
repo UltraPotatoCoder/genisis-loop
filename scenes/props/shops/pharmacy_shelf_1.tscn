@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/pharmacy_shelf_1.res" id="1_pn8ti"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rt8yx"]
+size = Vector3(1.2, 2.2, 0.32)
+
+[node name="PharmacyShelf1" type="StaticBody3D" unique_id=1579790332]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=157077974]
+mesh = ExtResource("1_pn8ti")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=532911880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_rt8yx")

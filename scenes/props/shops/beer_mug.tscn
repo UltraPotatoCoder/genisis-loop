@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/beer_mug.res" id="1_eaqot"]
+
+[node name="BeerMug" type="Node3D" unique_id=1565168488]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1170873277]
+mesh = ExtResource("1_eaqot")

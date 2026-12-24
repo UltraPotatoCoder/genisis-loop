@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/shops/wall_bar.png" id="1_to0a7"]
+
+[resource]
+albedo_texture = ExtResource("1_to0a7")
+roughness = 0.95
+uv1_scale = Vector3(0.71428573, 0.71428573, 0.71428573)
+uv1_triplanar = true

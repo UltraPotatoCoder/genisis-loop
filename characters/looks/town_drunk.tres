@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterLook" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/clothes/denim.png" id="1_0j3om"]
+[ext_resource type="Texture2D" path="res://textures/faces/face_male_03.png" id="2_qapbm"]
+[ext_resource type="Script" path="res://scripts/character_look.gd" id="3_itdxe"]
+[ext_resource type="Texture2D" path="res://textures/clothes/plaid_green.png" id="4_r6h03"]
+
+[resource]
+script = ExtResource("3_itdxe")
+height = 1.01
+face_texture = ExtResource("2_qapbm")
+hair_color = Color(0.24, 0.15, 0.09, 1)
+top_texture = ExtResource("4_r6h03")
+top_color = Color(0.7, 0.7, 0.66, 1)
+bottom_texture = ExtResource("1_0j3om")
+bottom_color = Color(0.4, 0.42, 0.5, 1)
+accent_color = Color(0.07, 0.06, 0.05, 1)

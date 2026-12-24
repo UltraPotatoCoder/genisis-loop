@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/waiting_chairs.res" id="1_cg01x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5gyjo"]
+size = Vector3(1.66, 0.46, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh3yp"]
+size = Vector3(1.66, 0.5, 0.08)
+
+[node name="WaitingChairs" type="StaticBody3D" unique_id=169248342]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1397288882]
+mesh = ExtResource("1_cg01x")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1144716330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("BoxShape3D_5gyjo")
+
+[node name="Shape1" type="CollisionShape3D" parent="." unique_id=905340270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.24)
+shape = SubResource("BoxShape3D_jh3yp")

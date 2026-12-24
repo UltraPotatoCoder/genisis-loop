@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shops/pendulum.gd" id="1_6bceo"]
+[ext_resource type="ArrayMesh" path="res://models/shops/grandfather_clock.res" id="2_6n8qb"]
+[ext_resource type="Script" path="res://scripts/clocks/analog_clock.gd" id="3_0t0xx"]
+[ext_resource type="Material" path="res://materials/shops/brass.tres" id="4_md361"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_as0n7"]
+size = Vector3(0.56, 2.05, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24voe"]
+material = ExtResource("4_md361")
+size = Vector3(0.012, 0.62, 0.006)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xdbd1"]
+material = ExtResource("4_md361")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.015
+radial_segments = 14
+
+[node name="GrandfatherClock" type="StaticBody3D" unique_id=368457519]
+script = ExtResource("1_6bceo")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=630811246]
+mesh = ExtResource("2_6n8qb")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=1444869130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+shape = SubResource("BoxShape3D_as0n7")
+
+[node name="Clock" type="Node3D" parent="." unique_id=835185523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.16)
+script = ExtResource("3_0t0xx")
+radius = 0.2
+depth = 0.02
+rim_color = Color(0.5, 0.36, 0.15, 1)
+tick_sound = true
+
+[node name="Pendulum" type="Node3D" parent="." unique_id=699990599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.16)
+
+[node name="Rod" type="MeshInstance3D" parent="Pendulum" unique_id=416513864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.31, 0)
+mesh = SubResource("BoxMesh_24voe")
+
+[node name="Disc" type="MeshInstance3D" parent="Pendulum" unique_id=1115124687]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.64, 0)
+mesh = SubResource("CylinderMesh_xdbd1")

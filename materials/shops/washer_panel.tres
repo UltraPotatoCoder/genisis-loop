@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/shops/washer_panel.png" id="1_uwt12"]
+
+[resource]
+albedo_texture = ExtResource("1_uwt12")
+roughness = 0.4

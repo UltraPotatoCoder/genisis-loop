@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/bar_stool.res" id="1_43yd0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jtap1"]
+size = Vector3(0.36, 0.75, 0.36)
+
+[node name="BarStool" type="StaticBody3D" unique_id=2044399251]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=249036087]
+mesh = ExtResource("1_43yd0")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=546692389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_jtap1")

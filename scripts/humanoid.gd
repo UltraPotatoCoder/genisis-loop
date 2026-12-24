@@ -344,6 +344,9 @@ func _strip(name_: String, rings: Array, pts: Array, mat: Material, off: float) 
 func _build_outfit(L: CharacterLook, rings: Array, s: float, f: bool) -> void:
 	if L.outfit == CharacterLook.Outfit.CASUAL:
 		return
+	if L.outfit >= CharacterLook.Outfit.APRON:
+		_build_workwear(L, rings, s, f)
+		return
 	var plain := preload("res://textures/clothes/fabric_plain.png")
 	var neck: float = rings[rings.size() - 1][0]
 	var flat := func(c: Color) -> StandardMaterial3D:
@@ -373,6 +376,50 @@ func _build_outfit(L: CharacterLook, rings: Array, s: float, f: bool) -> void:
 	var mi := _mesh(self, "Badge", card, cm, Vector3(badge_x, badge_y, _front(rings, badge_y, badge_x) - 0.014))
 	if badge_x != 0.0:
 		mi.rotation.y = 0.27
+
+## Avental, bata, colete refletor e bata de doente: uma casca por cima do tronco.
+func _build_workwear(L: CharacterLook, rings: Array, s: float, f: bool) -> void:
+	var m := _mat(preload("res://textures/clothes/fabric_plain.png"), L.accent_color, Vector2(2, 2))
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var neck: float = rings[rings.size() - 1][0]
+	var hem := 0.1 if f else 0.075
+	if L.outfit == CharacterLook.Outfit.APRON:
+		_strip("Bib", rings, [[1.32 * s, 0.0, 0.085], [1.1 * s, 0.0, 0.125], [0.92 * s, 0.0, 0.135]], m, 0.008)
+		for sx in [-1.0, 1.0]:
+			_strip("Strap", rings, [[neck - 0.004, sx * 0.05, 0.009], [1.31 * s, sx * 0.075, 0.009]], m, 0.008)
+		var skirt := BoxMesh.new()
+		skirt.size = Vector3(0.29, 0.34 * s, 0.012)
+		_mesh(self, "Apron", skirt, m, Vector3(0, 0.77 * s, -0.128)).rotation.x = 0.06
+		_mesh(self, "Belt", loft([[0.99 * s, 0.178, 0.118], [1.03 * s, 0.174, 0.115]], SEG, false, false), m)
+		return
+	var shell := []
+	for r in rings:
+		var cz: float = r[3] if r.size() > 3 else 0.0
+		if r[0] < neck - 0.001:
+			shell.append([r[0], r[1] + 0.014, r[2] + 0.014, cz])
+	if L.outfit == CharacterLook.Outfit.VEST:
+		_mesh(self, "Vest", loft(shell, SEG, false, false, 2.0), m)
+		var band := _mat(null, Color(0.85, 0.87, 0.82))
+		band.emission_enabled = true
+		band.emission = Color(0.6, 0.62, 0.56)
+		band.emission_energy_multiplier = 0.35
+		for y in [1.06, 1.2]:
+			var ry := 0.0
+			for i in range(1, shell.size()):
+				if shell[i][0] >= y * s:
+					ry = lerpf(shell[i - 1][1], shell[i][1], (y * s - shell[i - 1][0]) / (shell[i][0] - shell[i - 1][0]))
+					break
+			_mesh(self, "Band", loft([[y * s - 0.02, ry + 0.006, 0.137], [y * s + 0.02, ry + 0.006, 0.137]], SEG, false, false), band)
+		return
+	# bata comprida, aberta em baixo
+	var low := 0.5 * s if L.outfit == CharacterLook.Outfit.COAT else 0.55 * s
+	shell.push_front([low, 0.2 + hem, 0.16 + hem, 0.0])
+	_mesh(self, "Coat", loft(shell, SEG, false, false, 2.0), m)
+	if L.outfit == CharacterLook.Outfit.COAT:
+		_strip("Shirt", rings, [[neck, 0.0, 0.05], [1.3 * s, 0.0, 0.035], [1.14 * s, 0.0, 0.004]], _mat(preload("res://textures/clothes/fabric_plain.png"), L.shirt_color), 0.02)
+		var pocket := BoxMesh.new()
+		pocket.size = Vector3(0.07, 0.07, 0.006)
+		_mesh(self, "Pocket", pocket, m, Vector3(-0.08, 1.26 * s, _front(rings, 1.26 * s, -0.08) - 0.018)).rotation.y = 0.27
 
 func _build_hair(parent: Node3D, hair: CharacterLook.Hair, c: Vector3, hr: Vector3, m: Material) -> void:
 	if hair == CharacterLook.Hair.BALD:

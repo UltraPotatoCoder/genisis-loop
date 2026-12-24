@@ -72,6 +72,11 @@
   - As falas mudam no 2.º e no 3.º loop (`lines`, `lines_loop_2`, `lines_loop_3`). No 1.º loop dão uma olhadela ao jogador; a partir do 3.º não tiram os olhos dele.
   - Dentro do edifício só existe o piso do jogador; da rua só quem está perto dos vidros. Não fazem sombra (as luzes do escritório também não).
   - São colocados por `tools/office_people.gd` (lugares, looks e falas estão todos aí). A secretária `Workstation3` está vazia de propósito: é a do Eli.
+- **Lojas da avenida (6):** café, farmácia, bar, lavandaria, tabacaria e relojoaria. Estão em `Level/Street/Buildings/<prédio>/Decor/Shop/Interior` (móveis, luzes, sons e `People`).
+  - `tools/shops.gd` coloca tudo (móveis, pessoas e falas). Os móveis são cenas em `scenes/props/shops/`, feitas por `tools/shop_props.gd` (que usa `tools/prop_lib.gd`) com as texturas de `tools/shop_tex.py`. Os sons vêm de `tools/shop_audio.py` e os aspetos `town_*.tres` de `tools/town_looks.gd`.
+  - São 28 pessoas, com o mesmo script dos funcionários (`worker.gd`, com `view_distance` > 0). Atividades novas: WIPE, SERVE, BROWSE (dá a volta: entra, mexe, paga, sai), CUE, SLEEP, LIE, MOP, FISH, REPAIR, FOLD e STAND.
+  - `scripts/shops/interior.gd` esconde o interior e pára as pessoas quando o jogador está a mais de 30 m.
+  - Na tabacaria há dois recortes da história: tempestade solar (`clipping_solar`) e primeiro caso no Bloco 14 (`clipping_first_case`).
 - **Cinema (nó `Cinematics`, `scripts/fx/cinematics.gd`):** barras pretas ao acordar e nas conversas, plano mais fechado em quem fala, desfoque ao longe, levantar da cama e nome do sítio com a hora. Desliga-se em Definições > Gráficos > Modo cinematográfico.
   - A cor está em `shaders/ps2_post.gdshader`: sombras frias e luzes âmbar, halo nas luzes, dithering de 16 bits e aberração nos cantos.
   - Os candeeiros da rua têm um feixe de luz falso (`scripts/street/light_cone.gd`).
@@ -82,7 +87,7 @@
   - A chuva fica abafada dentro de casa.
   - Escritório (`audio/office/`): teclados, vozes indistintas de quem tem a palavra e um telefone que toca sempre às mesmas horas e ninguém atende.
 - **Ferramentas de construção (`tools/`):**
-  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd`, `world_extra.gd` e `office_people.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
+  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd`, `world_extra.gd`, `office_people.gd` e `shops.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
   - `office_props*.gd` geram os props, modelos e materiais do escritório.
   - `office_looks.gd` cria os looks `office_*.tres` e `office_audio.py` os sons de `audio/office/`.
   - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
@@ -203,6 +208,11 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 
 ### 2026-12-24
 - PR 2 (otimização e limpeza) atualizado com o `main` (trabalhadores do escritório e aspeto cinematográfico). O `textures/wood_floor.png` volta a ficar no jogo, porque a escolha F9 da mesa de cabeceira do quarto o usa.
+- `PENDENTE`:
+  - As 6 lojas da avenida têm mobília, luz própria, sons e 28 pessoas: barman e clientes ao balcão, bilhar, farmacêutico a aviar, clientes que entram, compram e saem, roupa a lavar, relojoeiro à bancada. Todos falam com E e as falas mudam no 2.º e no 3.º loop.
+  - 49 móveis novos em `scenes/props/shops/`, roupa nova nas personagens (avental, bata, colete refletor e bata de doente) e nomes das lojas nos títulos e no teleporte do god mode.
+  - A chuva fica abafada dentro das lojas e as gotas já não furam o teto delas.
+  - Novo teste `tools/tests/test_shops.gd`.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.

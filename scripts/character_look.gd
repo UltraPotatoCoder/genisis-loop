@@ -8,7 +8,7 @@ extends Resource
 enum BodyType { MALE, FEMALE }
 enum Hair { SHORT, CAP, LONG, BALD }
 enum Bottom { TROUSERS, SKIRT }
-enum Outfit { CASUAL, LANYARD, TIE, SUIT }
+enum Outfit { CASUAL, LANYARD, TIE, SUIT, APRON, COAT, VEST, GOWN }
 
 @export var body_type: BodyType = BodyType.MALE:
 	set(v): body_type = v; emit_changed()
@@ -43,7 +43,8 @@ enum Outfit { CASUAL, LANYARD, TIE, SUIT }
 @export var shoe_color := Color(0.12, 0.09, 0.07):
 	set(v): shoe_color = v; emit_changed()
 @export_group("Escritório")
-## Roupa de trabalho: cartão ao pescoço, gravata, ou casaco com camisa e gravata (todas com cartão da Meridian).
+## Roupa de trabalho: cartão ao pescoço, gravata, ou casaco com camisa e gravata (com cartão da Meridian);
+## avental, bata branca, colete refletor ou bata de doente (accent_color é a cor da peça).
 @export var outfit: Outfit = Outfit.CASUAL:
 	set(v): outfit = v; emit_changed()
 ## Cor da gravata ou da fita do cartão.

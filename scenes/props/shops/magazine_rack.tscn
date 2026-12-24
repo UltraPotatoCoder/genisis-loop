@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/magazine_rack.res" id="1_r8w55"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gug1w"]
+size = Vector3(1.4, 1.75, 0.42)
+
+[node name="MagazineRack" type="StaticBody3D" unique_id=973002540]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1487567060]
+mesh = ExtResource("1_r8w55")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=830135321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("BoxShape3D_gug1w")

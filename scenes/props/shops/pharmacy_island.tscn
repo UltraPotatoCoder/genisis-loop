@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/pharmacy_island.res" id="1_ptews"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26v1s"]
+size = Vector3(1.3, 1.4, 0.7)
+
+[node name="PharmacyIsland" type="StaticBody3D" unique_id=477193915]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1855122804]
+mesh = ExtResource("1_ptews")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=608169306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_26v1s")

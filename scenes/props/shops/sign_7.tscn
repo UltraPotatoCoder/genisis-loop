@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/sign_7.res" id="1_j76fo"]
+
+[node name="Sign7" type="Node3D" unique_id=349703143]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1158806863]
+mesh = ExtResource("1_j76fo")

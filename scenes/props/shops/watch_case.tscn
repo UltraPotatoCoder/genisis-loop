@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/watch_case.res" id="1_tbf82"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sry1v"]
+size = Vector3(1.4, 1.03, 0.55)
+
+[node name="WatchCase" type="StaticBody3D" unique_id=642017027]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=28219751]
+mesh = ExtResource("1_tbf82")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=126817816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)
+shape = SubResource("BoxShape3D_sry1v")

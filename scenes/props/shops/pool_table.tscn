@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/pool_table.res" id="1_gfran"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdk2a"]
+size = Vector3(2.1, 0.88, 1.2)
+
+[node name="PoolTable" type="StaticBody3D" unique_id=2093911658]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1128717475]
+mesh = ExtResource("1_gfran")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=2136320266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("BoxShape3D_bdk2a")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/tobacco_wall.res" id="1_o3l2j"]
+
+[node name="TobaccoWall" type="Node3D" unique_id=1560156114]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=957967514]
+mesh = ExtResource("1_o3l2j")

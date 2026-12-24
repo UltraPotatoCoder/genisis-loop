@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/shops/cafe_shelf.res" id="1_yasm5"]
+
+[node name="CafeShelf" type="Node3D" unique_id=721862516]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=95318119]
+mesh = ExtResource("1_yasm5")

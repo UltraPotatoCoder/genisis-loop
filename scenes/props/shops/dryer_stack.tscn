@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shops/washer.gd" id="1_7bib4"]
+[ext_resource type="ArrayMesh" path="res://models/shops/dryer_stack.res" id="2_p0uwy"]
+[ext_resource type="ArrayMesh" path="res://models/shops/washer_drum.res" id="3_ubm6j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hptkk"]
+size = Vector3(0.7, 1.95, 0.7)
+
+[node name="DryerStack" type="StaticBody3D" unique_id=39806234]
+script = ExtResource("1_7bib4")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=103695555]
+mesh = ExtResource("2_p0uwy")
+
+[node name="Shape0" type="CollisionShape3D" parent="." unique_id=63519513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("BoxShape3D_hptkk")
+
+[node name="Drum0" type="MeshInstance3D" parent="." unique_id=1360983208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.27)
+mesh = ExtResource("3_ubm6j")
+
+[node name="Drum1" type="MeshInstance3D" parent="." unique_id=1280752246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.41, 0.27)
+mesh = ExtResource("3_ubm6j")

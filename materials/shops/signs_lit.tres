@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/shops/signs_atlas.png" id="1_nebfu"]
+
+[resource]
+albedo_texture = ExtResource("1_nebfu")
+emission_enabled = true
+emission_energy_multiplier = 0.55
+emission_texture = ExtResource("1_nebfu")
