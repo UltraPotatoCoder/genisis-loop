@@ -232,7 +232,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - 49 móveis novos em `scenes/props/shops/`, roupa nova nas personagens (avental, bata, colete refletor e bata de doente) e nomes das lojas nos títulos e no teleporte do god mode.
   - A chuva fica abafada dentro das lojas e as gotas já não furam o teto delas.
   - Novo teste `tools/tests/test_shops.gd`.
-- `PENDENTE`:
+- `d9eb194`:
   - **Ato 2 jogável do princípio ao fim:** porto com docas, navio, grua, contentores e armazém, Hospital Central com receção, enfermaria, gabinete, sala de calma e morgue, e A Fenda (metro inundado, corredor, quarto com portas a mais, E-0 e sala de controlo).
   - 38 objetos, 11 texturas, 10 sons e 30 pessoas novas no porto e no hospital.
   - Entrada do metro na avenida do Ato 1 e botão "ATO 2" no menu inicial. "Começar" passa a limpar a partida anterior.
