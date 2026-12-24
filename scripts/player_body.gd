@@ -3,12 +3,12 @@ extends Humanoid
 ## Corpo do Eli visto na primeira pessoa: tronco e pernas aparecem ao olhar para baixo.
 ## A cabeça e os braços não se veem, mas continuam a fazer sombra.
 
-const SHADOW_ONLY := ["Torso", "Head", "Ear", "Neck", "Hair", "HairLong", "HairBack", "CapBrim", "ArmL", "ArmR"]
+const SHADOW_ONLY := ["Torso", "HeadPivot", "Neck", "ArmL", "ArmR", "Shirt", "Tie", "Lanyard", "Collar", "Badge"]
 
 func _build() -> void:
 	super._build()
 	for c in get_children(true):
-		if c.name in SHADOW_ONLY or String(c.name).begins_with("Ear"):
+		if c.name in SHADOW_ONLY or String(c.name).begins_with("Lanyard"):
 			_shadow_only(c)
 	# o peito ficaria colado à câmara: mostra só a barriga (da anca à cintura), com tampa em cima
 	var torso := get_node_or_null("Torso") as MeshInstance3D
@@ -28,7 +28,5 @@ func walk_pose(phase: float, amount: float) -> void:
 	# parado, os pés ficam um pouco à frente da barriga para se verem ao olhar para baixo
 	var s := sin(phase) * 0.45 * amount
 	var base := 0.14
-	var leg_l := get_node_or_null("LegL") as Node3D
-	var leg_r := get_node_or_null("LegR") as Node3D
-	if leg_l: leg_l.rotation.x = base + s
-	if leg_r: leg_r.rotation.x = base - s
+	pose_leg("L", base + s, base + s - maxf(cos(phase), 0.0) * 0.5 * amount)
+	pose_leg("R", base - s, base - s - maxf(-cos(phase), 0.0) * 0.5 * amount)

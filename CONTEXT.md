@@ -61,19 +61,30 @@
   - `TextureOverrides` (`scripts/texture_overrides.gd`): aplica as regras e as escolhas de texturas sempre que o nível abre.
 - **Nós principais em `main.tscn`:**
   - `Level/Apartment`, `Level/NPCs` (Mara e Citizens), `Level/Street` (Roads, Buildings, StreetLamps, MeridianOffice, StreetLife, Ads e Traffic)
-  - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
+  - `Player`, `Rain`, `RainSound`, `WindSound`, `LoopManager`, `PS2Filter`, `Cinematics`, `WorldEnvironment` (`environments/vesper_dusk.tres`)
 - **Objetos modulares:** cada prop é uma cena em `scenes/props/<categoria>/`. Os scripts `@tool` constroem a geometria em código, por exemplo:
   - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
   - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
-- **Personagens:** dois corpos low-poly gerados por `scripts/humanoid.gd`. O aspeto vem de um look em `characters/looks/*.tres`, que inclui `face_texture` para pôr uma foto real.
+- **Personagens:** dois corpos low-poly gerados por `scripts/humanoid.gd`. O aspeto vem de um look em `characters/looks/*.tres`, que inclui `face_texture` para pôr uma foto real e `outfit` (casual, cartão ao pescoço, gravata ou fato).
+  - Articulações: `HeadPivot`, `LegL/R` + `Knee`, `ArmL/R` + `Elbow` (+ `Hand`). Poses com `pose_leg()`, `reach()` (leva a mão a um ponto), `swing_arm()` e `walk_pose()`.
+- **Funcionários do escritório:** 47, em `Level/Street/MeridianOffice/People` (cena `scenes/characters/office_worker.tscn`, script `scripts/office/worker.gd`).
+  - Atividades: TYPE, MEETING, PRESENT, LOUNGE, COFFEE, CHAT, PHONE, READ, AUDIENCE, FILE, WALK. Quem tem o mesmo `talk_group` fala à vez.
+  - As falas mudam no 2.º e no 3.º loop (`lines`, `lines_loop_2`, `lines_loop_3`). No 1.º loop dão uma olhadela ao jogador; a partir do 3.º não tiram os olhos dele.
+  - Dentro do edifício só existe o piso do jogador; da rua só quem está perto dos vidros. Não fazem sombra (as luzes do escritório também não).
+  - São colocados por `tools/office_people.gd` (lugares, looks e falas estão todos aí). A secretária `Workstation3` está vazia de propósito: é a do Eli.
+- **Cinema (nó `Cinematics`, `scripts/fx/cinematics.gd`):** barras pretas ao acordar e nas conversas, plano mais fechado em quem fala, desfoque ao longe, levantar da cama e nome do sítio com a hora. Desliga-se em Definições > Gráficos > Modo cinematográfico.
+  - A cor está em `shaders/ps2_post.gdshader`: sombras frias e luzes âmbar, halo nas luzes, dithering de 16 bits e aberração nos cantos.
+  - Os candeeiros da rua têm um feixe de luz falso (`scripts/street/light_cone.gd`).
 - **Áudio:**
   - Os passos dependem da superfície: `audio/steps/step_<superfície>_<n>.wav`, com as superfícies pavement, road, wood, carpet e metal.
   - A porta range (`audio/door/door_creak.wav`).
   - O vento ambiente fica entre 5% e 30% na rua e calado dentro dos edifícios.
   - A chuva fica abafada dentro de casa.
+  - Escritório (`audio/office/`): teclados, vozes indistintas de quem tem a palavra e um telefone que toca sempre às mesmas horas e ninguém atende.
 - **Ferramentas de construção (`tools/`):**
-  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd` e `world_extra.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
+  - `pipeline.sh` regenera `main.tscn` a partir de `main_base_city.tscn.txt` e corre `city.gd`, `office.gd`, `world_extra.gd` e `office_people.gd`. **Cuidado:** apaga o que tiver sido mexido à mão em `main.tscn` e não esteja nesses scripts.
   - `office_props*.gd` geram os props, modelos e materiais do escritório.
+  - `office_looks.gd` cria os looks `office_*.tres` e `office_audio.py` os sons de `audio/office/`.
   - `*.py` geram texturas: posters, anúncios, slides, mostradores de relógio e o fundo do menu.
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
   - `tools/` e `Planning and Brainstorm/` têm `.gdignore`: o editor não os importa e não entram na exportação (os testes continuam a correr com `--script`).
@@ -178,8 +189,20 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - A chuva já não projeta sombras (obrigava as sombras dos candeeiros a redesenhar todos os frames).
   - Candeeiros de rua e luzes do quarto desvanecem ao longe (luz a partir de 40-45 m, sombras a partir de 20-22 m).
   - Resultado nas capturas de teste: menos 57% de triângulos por frame na avenida e menos 80% no quarto.
-  - Apagados ficheiros sem uso: 10 materiais antigos, 8 texturas antigas (asphalt, door, sheet, wallpaper, pavement, plaster, wood_floor, window_night), modelos-fonte `bed.glb`, `PS1RoomAssets.glb` e `SM_Trash.fbx`, as malhas `wall_clock.res` e `trash_b.res`, as cenas `wardrobe.tscn` e `neon_sign.tscn`, o teste `test_step_dbg.gd` e duas funções mortas (`_eff` no seletor e `find_node_by_id` nas regras de texturas).
+  - Apagados ficheiros sem uso: 10 materiais antigos, 7 texturas antigas (asphalt, door, sheet, wallpaper, pavement, plaster, window_night), modelos-fonte `bed.glb`, `PS1RoomAssets.glb` e `SM_Trash.fbx`, as malhas `wall_clock.res` e `trash_b.res`, as cenas `wardrobe.tscn` e `neon_sign.tscn`, o teste `test_step_dbg.gd` e duas funções mortas (`_eff` no seletor e `find_node_by_id` nas regras de texturas).
   - A exportação deixa de incluir `tools/`.
+
+### 2026-12-24
+- `3e775ac`:
+  - 47 funcionários no escritório da Meridian, nos 3 pisos: ao computador, na receção, em reuniões, no lounge, na copa, no auditório, ao telefone, no arquivo e a andar com pastas. O Supervisor Aurel está no gabinete. Todos falam com E e as falas mudam com os loops.
+  - Corpo das personagens com joelhos, cotovelos e cabeça que roda. Corrigidas as faces viradas para dentro nos braços, pernas e cabelo, e a pele que furava o cabelo (vale também para os transeuntes e a Mara).
+  - Sons do escritório: teclados, vozes ao longe e telefone.
+  - Aspeto mais cinematográfico: nova cor e dithering no filtro PS2, feixes de luz nos candeeiros, SSAO, desfoque ao longe, barras, plano fechado nas conversas, acordar na cama, câmara que respira e títulos dos sítios. Nova opção "Modo cinematográfico" nas definições.
+  - `Rain` com `cast_shadow = 0` passou para a cidade base (vinha da pasta do PC).
+  - Novo teste `tools/tests/test_workers.gd`.
+
+### 2026-12-24
+- PR 2 (otimização e limpeza) atualizado com o `main` (trabalhadores do escritório e aspeto cinematográfico). O `textures/wood_floor.png` volta a ficar no jogo, porque a escolha F9 da mesa de cabeceira do quarto o usa.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.

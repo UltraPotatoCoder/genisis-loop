@@ -39,6 +39,11 @@ var _rng := RandomNumberGenerator.new()
 ## Campo de visão sem zoom (o god mode muda este valor).
 var base_fov := 70.0
 var _zoom := 0.0 # 0 = normal, 1 = zoom completo
+## Plano mais fechado durante uma conversa, de 0 a 1 (controlado pelo nó Cinematics).
+var focus := 0.0
+## Levantar da cama, de 1 (deitado, a olhar para o teto) a 0 (de pé).
+var waking := 0.0
+var _breath := 0.0
 @onready var body: Node3D = get_node_or_null("Body")
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -106,8 +111,8 @@ func _process(delta: float) -> void:
 	_zoom = move_toward(_zoom, want, delta * 7.0)
 	var z := _zoom * _zoom * (3.0 - 2.0 * _zoom)
 	var zoom_fov := rad_to_deg(2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) / zoom_factor))
-	camera.fov = lerpf(base_fov, zoom_fov, z)
-	head.position.y = move_toward(head.position.y, _head_height, delta * 2.5)
+	camera.fov = lerpf(base_fov, zoom_fov, z) * (1.0 - 0.12 * focus * (1.0 - z))
+	head.position.y = move_toward(head.position.y, _head_height - 0.75 * waking, delta * 2.5)
 	var target := _current_target()
 	prompt_label.text = "[E] " + target.prompt if target and not _reading else ""
 	if _message_time > 0.0:
@@ -173,8 +178,15 @@ func _head_bob(delta: float, moving: bool, speed: float) -> void:
 	var k := _walk_amount * (speed / walk_speed)
 	var roll := sin(_bob_time * 0.5) * deg_to_rad(sway_roll_deg) * k - _strafe * deg_to_rad(1.2)
 	var pitch := -absf(sin(_bob_time)) * deg_to_rad(sway_pitch_deg) * k
+	# parado, a câmara respira; ao acordar, começa a olhar para o teto com a cabeça de lado
+	_breath += delta
+	var still := 1.0 - _walk_amount
+	pitch += deg_to_rad(0.22) * sin(_breath * 1.3) * still + deg_to_rad(38.0) * waking
+	roll += deg_to_rad(0.16) * sin(_breath * 0.7 + 1.0) * still + deg_to_rad(16.0) * waking
 	camera.rotation.z = lerpf(camera.rotation.z, roll, minf(1.0, delta * 10.0))
 	camera.rotation.x = lerpf(camera.rotation.x, pitch, minf(1.0, delta * 10.0))
+	if body:
+		body.visible = waking < 0.35 # deitado, a câmara está ao nível da barriga
 	if body and body.has_method("walk_pose"):
 		body.walk_pose(_bob_time * 0.5, _walk_amount)
 
@@ -232,6 +244,8 @@ func _try_interact() -> void:
 	var target := _current_target()
 	if target:
 		target.interact(self)
+		if "talk_time" in target:
+			get_tree().call_group("cinematics", "focus_on", target, float(target.talk_time))
 
 func show_reading(text: String) -> void:
 	reading_text.text = text

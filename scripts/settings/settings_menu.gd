@@ -12,7 +12,7 @@ const CREAM := Color(0.91, 0.886, 0.816)
 const DEFAULTS := {
 	"audio": {"master": 1.0, "ambient": 1.0, "sfx": 1.0},
 	"video": {"fullscreen": true, "scale": 1.0, "vsync": true, "max_fps": 0, "shadows": 2,
-		"volumetric": true, "aa": 1, "brightness": 1.0, "ps2_filter": true, "fov": 70.0},
+		"volumetric": true, "aa": 1, "brightness": 1.0, "ps2_filter": true, "cinematic": true, "fov": 70.0},
 	"controls": {"mouse_sens": 1.0, "stick_sens": 1.0, "invert_y": false},
 }
 const FPS_OPTIONS := [0, 30, 60, 120, 144]
@@ -162,6 +162,7 @@ func _apply_environment() -> void:
 		return
 	var env := we.environment
 	env.volumetric_fog_enabled = cfg.video.volumetric
+	env.ssao_enabled = cfg.video.shadows > 0
 	env.adjustment_enabled = true
 	env.adjustment_brightness = cfg.video.brightness
 
@@ -420,6 +421,7 @@ func _build_ui() -> void:
 	_choice(gr, "Anti-aliasing", "video", "aa", ["Desligado", "FXAA", "MSAA 4x"], [0, 1, 2])
 	_toggle(gr, "Nevoeiro volumétrico", "video", "volumetric")
 	_toggle(gr, "Filtro PS2", "video", "ps2_filter")
+	_toggle(gr, "Modo cinematográfico", "video", "cinematic")
 	_slider(gr, "Brilho", "video", "brightness", 0.6, 1.5, 0.05, pct)
 	_slider(gr, "Campo de visão", "video", "fov", 55, 95, 1, func(v: float) -> String: return "%d°" % roundi(v))
 
