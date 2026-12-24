@@ -208,7 +208,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
 
 ### 2026-12-24
 - PR 2 (otimização e limpeza) atualizado com o `main` (trabalhadores do escritório e aspeto cinematográfico). O `textures/wood_floor.png` volta a ficar no jogo, porque a escolha F9 da mesa de cabeceira do quarto o usa.
-- `PENDENTE`:
+- `073634c`:
   - As 6 lojas da avenida têm mobília, luz própria, sons e 28 pessoas: barman e clientes ao balcão, bilhar, farmacêutico a aviar, clientes que entram, compram e saem, roupa a lavar, relojoeiro à bancada. Todos falam com E e as falas mudam no 2.º e no 3.º loop.
   - 49 móveis novos em `scenes/props/shops/`, roupa nova nas personagens (avental, bata, colete refletor e bata de doente) e nomes das lojas nos títulos e no teleporte do god mode.
   - A chuva fica abafada dentro das lojas e as gotas já não furam o teto delas.
