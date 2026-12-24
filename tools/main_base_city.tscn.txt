@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fx/cinematics.tscn" id="90_cine"]
 [ext_resource type="Environment" path="res://environments/vesper_dusk.tres" id="1_5q0nq"]
 [ext_resource type="Material" path="res://materials/street_asphalt_wet.tres" id="2_dgi5k"]
 [ext_resource type="Material" path="res://materials/street_pavement.tres" id="3_j8jky"]
@@ -2665,6 +2666,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11,
 script = ExtResource("29_t5ykj")
 
 [node name="Rain" type="GPUParticles3D" parent="." unique_id=722425903]
+cast_shadow = 0
 amount = 1500
 preprocess = 1.0
 visibility_aabb = AABB(-15, -12, -15, 30, 14, 30)
@@ -2721,3 +2723,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PS2Filter" type="CanvasLayer" parent="." unique_id=5470289 instance=ExtResource("33_xhfw6")]
+
+[node name="Cinematics" type="CanvasLayer" parent="." instance=ExtResource("90_cine")]

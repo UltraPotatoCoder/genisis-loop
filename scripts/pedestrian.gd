@@ -88,11 +88,7 @@ func _animate(delta: float, moving: bool) -> void:
 		_walk += delta * speed * 5.0
 	else:
 		_walk = lerpf(_walk, roundf(_walk / PI) * PI, delta * 6.0)
-	var s := sin(_walk) * 0.45
-	for n in [["LegL", s], ["LegR", -s], ["ArmL", -s * 0.7], ["ArmR", s * 0.7]]:
-		var node := body.get_node_or_null(n[0]) as Node3D
-		if node:
-			node.rotation.x = n[1]
+	(body as Humanoid).walk_pose(_walk, 1.0)
 	body.position.y = absf(sin(_walk)) * 0.03
 
 func interact(player: Node) -> void:

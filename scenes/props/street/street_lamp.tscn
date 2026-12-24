@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="ArrayMesh" path="res://scenes/props/street/street_lamp_mesh.res" id="1_vpjmg"]
+[ext_resource type="Script" path="res://scripts/street/light_cone.gd" id="2_cone"]
 
 [node name="StreetLamp" type="Node3D" unique_id=1490855328]
 
@@ -23,3 +24,7 @@ light_color = Color(1, 0.72, 0.38, 1)
 light_energy = 0.35
 light_volumetric_fog_energy = 0.5
 omni_range = 3.5
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 4.82, 0)
+script = ExtResource("2_cone")

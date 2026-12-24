@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/office/worker.gd" id="1_worker"]
+[ext_resource type="Resource" path="res://characters/looks/office_male_01.tres" id="2_look"]
+[ext_resource type="Script" path="res://scripts/humanoid.gd" id="3_body"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_worker"]
+radius = 0.28
+height = 1.75
+
+[node name="OfficeWorker" type="StaticBody3D"]
+script = ExtResource("1_worker")
+look = ExtResource("2_look")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_worker")
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("3_body")
+look = ExtResource("2_look")
