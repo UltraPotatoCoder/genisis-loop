@@ -102,7 +102,7 @@ func _process(_d: float) -> bool:
 		ok(c._bars == 0.0 and not c._attributes.dof_blur_far_enabled, "modo cinematográfico desligado tira barras e desfoque")
 		scene.get_node("Player").global_position = Vector3(0, 0.1, 11.5)
 	if f == 600:
-		ok(shown(0) > 3 and not office.get_node("People/Lecturer").visible, "da rua só se vê quem está perto dos vidros (%d %d %d)" % [shown(0), shown(1), shown(2)])
+		ok(shown(0) == 2 and not office.get_node("People/Lecturer").visible, "da rua só se vê quem está perto dos vidros (%d %d %d)" % [shown(0), shown(1), shown(2)])
 		print("falhas: ", fails)
 		return true
 	return false
