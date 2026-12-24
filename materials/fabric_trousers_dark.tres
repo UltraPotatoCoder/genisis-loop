@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[ext_resource type="Texture2D" path="res://textures/asphalt.png" id="1_mxidq"]
-
-[resource]
-albedo_texture = ExtResource("1_mxidq")
-roughness = 0.85
-uv1_scale = Vector3(2, 2, 2)
-uv1_triplanar = true

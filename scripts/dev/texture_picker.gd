@@ -472,12 +472,6 @@ func _mark_selected() -> void:
 
 # ---------------------------------------------------------------- ajustes
 
-func _eff() -> BaseMaterial3D:
-	if _mi == null or not is_instance_valid(_mi):
-		return null
-	var m := _mi.get_active_material(_surf)
-	return m as BaseMaterial3D
-
 func _populate_tweaks() -> void:
 	var cur := _current()
 	var base: BaseMaterial3D = (TO.base_material(_mi, _surf) as BaseMaterial3D) if _mi else null

@@ -34,7 +34,7 @@ func box_mesh(parent: Node, name_: String, size: Vector3, pos: Vector3, m: Mater
 func _initialize() -> void:
 	rng.seed = 90210
 	for k in ["facade_window", "facade_window_lit", "facade_window_tall", "facade_window_tall_lit", "facade_window_wide", "facade_window_wide_lit",
-			"facade_door", "facade_garage", "shop_front", "dumpster", "water_tank", "security_camera", "neon_sign", "fire_escape"]:
+			"facade_door", "facade_garage", "shop_front", "dumpster", "water_tank", "security_camera", "fire_escape"]:
 		P[k] = load(DIR + k + ".tscn")
 	var concrete: Material = load("res://materials/wall_concrete.tres")
 	var plaster: Material = load("res://materials/ceiling_plaster.tres")

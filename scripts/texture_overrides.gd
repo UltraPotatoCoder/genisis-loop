@@ -346,21 +346,6 @@ func _walk_class(n: Node, cls: String, out: Array) -> void:
 			out.append(c)
 		_walk_class(c, cls, out)
 
-func find_node_by_id(id: String) -> Node:
-	if scene() == null or id == "":
-		return null
-	var bar := id.rfind("|")
-	if bar < 0:
-		return _scene.get_node_or_null(NodePath(id))
-	var a := _scene.get_node_or_null(NodePath(id.substr(0, bar))) if id.substr(0, bar) != "." else _scene
-	if a == null:
-		return null
-	var list: Array = []
-	# a classe não está no id: procura qualquer MeshInstance3D ou Light3D pela mesma ordem
-	_walk_class(a, "MeshInstance3D", list)
-	var idx := id.substr(bar + 1).to_int()
-	return list[idx] if idx < list.size() else null
-
 ## Materiais originais (antes de qualquer regra), guardados no próprio nó.
 func originals(mi: MeshInstance3D) -> Dictionary:
 	if mi.has_meta("_to_orig"):

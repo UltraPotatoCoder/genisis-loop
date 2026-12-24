@@ -14,6 +14,10 @@ light_color = Color(1, 0.72, 0.38, 1)
 light_energy = 9.0
 light_volumetric_fog_energy = 2.0
 shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_shadow = 22.0
+distance_fade_length = 8.0
 spot_range = 10.0
 spot_angle = 58.0
 spot_angle_attenuation = 0.8
@@ -24,6 +28,9 @@ light_color = Color(1, 0.72, 0.38, 1)
 light_energy = 0.35
 light_volumetric_fog_energy = 0.5
 omni_range = 3.5
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 8.0
 
 [node name="Beam" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 4.82, 0)
