@@ -15,9 +15,11 @@ const TOLD := [["Aurel: Vesper é uma... (Vira a página.) ...experiência compo
 	["Aurel: O Ledger fica ao fundo do corredor. Só abre com crachá. O meu antigo ficou no cacifo.", 4.6], ["Aurel: Eu não lhe disse isto.", 2.6]]
 const CONFESSED := [["Aurel: Oitenta e sete. Há muito tempo que ninguém me tratava pelo número.", 4.6], ["Aurel: Eu também tinha uma avenida. E uma vizinha que dizia sempre a mesma frase.", 4.4], ["Aurel: Um dia abri uma porta a mais. Do outro lado havia esta secretária e um guião.", 4.6],
 	["Eli: Quem é que o vê a si?", 2.6], ["(Aurel vira a página. A seguinte está em branco. As outras também.)", 4.2], ["Aurel: A cadeira é sua, se a quiser. Eu gostava de dormir.", 4.4]]
+const OFFERED := ["Aurel: Obrigado. Costuma demorar mais.", "Aurel: Às... (Procura na folha.) Às seis e quarenta e sete.", "Aurel: Também tenho essa resposta aqui. (Vira a página.) Não muda nada."]
 const SYNC_LINES := ["São 06:09. Outra vez. Toda a gente mexe a mesma mão ao mesmo tempo.", "São 06:09. Já não há ninguém fora do sítio. Só tu.", "São 06:09. Estão em fila na praça. Deixaram um lugar.", "São 06:09. Está tudo arrumado."]
 const SLOGAN := ["Enquanto", "alguém", "estiver", "a ver,", "está", "tudo", "bem."]
 const GAZE_TIME := 9.0
+const GAZE_TIME_REMEMBER := 6.5 ## para quem disse ao Dr. Reed que se queria lembrar
 const STILL_TIME := 75.0
 const STATION := AABB(Vector3(-22, -1, -32), Vector3(16, 7, 15))
 
@@ -47,7 +49,7 @@ func _ready() -> void:
 		_node(a).talked.connect(_talk_aurel)
 		_node(a).face_slipped.connect(_face_slipped)
 	_node("Office/Chair").opened.connect(_end.bind("substituicao"))
-	_node("Dorm/Bed412").opened.connect(_end.bind("conformidade"))
+	_node("Dorm/Bed412").opened.connect(_lie_down)
 	_node("Dorm/Badge").opened.connect(_take_badge)
 	_node("Ledger/Terminal").refused.connect(_end.bind("apagamento"))
 	_node("Ledger/Terminal").letter.connect(_end.bind("segredo"))
@@ -205,19 +207,63 @@ func _talk_aurel() -> void:
 		return
 	_working = true
 	_level.held += 1
-	get_tree().call_group("cinematics", "focus_on", _node("Office/Aurel"), 14.0)
+	var aurel := _node("Office/Aurel")
+	if _has("a3_refused"): # já ouviu a história; só falta decidir
+		if await _player.conversation.ask(aurel, "Aurel: A cadeira. Mudou de ideias?", ["Mudei. Fico com ela.", "Ainda não."]) == 0:
+			await _free_chair()
+		_level.held -= 1
+		_working = false
+		return
+	get_tree().call_group("cinematics", "focus_on", aurel, 14.0)
 	if _has("badge_87"):
 		await _level.say(CONFESSED)
-		await _level.fade_to(1.0, 0.6)
-		_gs().set_flag("a3_aurel")
-		_gs().add_awareness(8.0)
-		await get_tree().create_timer(0.6).timeout
-		_level.fade_to(0.0, 1.2)
+		var choice: int = await _player.conversation.ask(aurel, CONFESSED[-1][0], ["Fico com ela.", "E o senhor, para onde vai?", "Não a quero."])
+		if choice == 2:
+			_gs().set_flag("a3_refused")
+			await _level.say([["Aurel: Então fico eu. (Volta à primeira página.)", 3.6]])
+		else:
+			if choice == 1:
+				await _level.say([["Aurel: Dormir. A sério, desta vez.", 3.0]])
+			await _free_chair()
 	else:
-		await _level.say(TOLD)
+		await _level.say(TOLD.slice(0, 1))
+		var answer: int = await _player.conversation.ask(aurel, TOLD[0][0], ["Está bem.", "A que horas é que me ofereci?", "Não me ofereci."])
+		if answer >= 0:
+			await _level.say([[OFFERED[answer], 3.6]])
+		await _level.say(TOLD.slice(1))
 		_gs().set_flag("a3_told")
 	_level.held -= 1
 	_working = false
+
+## Aurel levanta-se e a cadeira fica à espera de alguém.
+func _free_chair() -> void:
+	await _level.fade_to(1.0, 0.6)
+	_gs().set_flag("a3_aurel")
+	_gs().add_awareness(8.0)
+	await get_tree().create_timer(0.6).timeout
+	_level.fade_to(0.0, 1.2)
+
+## O que o jogador pediu ao Dr. Reed no Ato 2 ficou na ficha.
+func _wish() -> String:
+	return str(_gs().flags.get("reed_wish", ""))
+
+## Quem pediu para sair encontra a ficha presa à cama; à segunda vez pode deitar-se.
+func _lie_down() -> void:
+	if _wish() == "sair" and not _has("a3_bed_note"):
+		_gs().set_flag("a3_bed_note")
+		_player.show_message("Há uma ficha presa ao lençol: «Disse que queria sair. Não insistir.»", 5.0)
+		return
+	_end("conformidade")
+
+## Quem pediu para dormir é mandado para trás uma vez; à segunda o portão deixa-o passar.
+func _leave() -> void:
+	if _level._busy: # já vai a caminho de volta
+		return
+	if _wish() == "dormir" and not _has("a3_gate_note"):
+		_gs().set_flag("a3_gate_note")
+		_level.move_to(get_node("../PlazaBack"), func() -> void: _player.show_message("Altifalante: Operador 412, na sua ficha diz que queria dormir. A cama está feita.", 5.0))
+		return
+	_end("fuga")
 
 func _face_slipped() -> void:
 	(_watcher.get_node("Glitch") as AudioStreamPlayer).play()
@@ -247,7 +293,7 @@ func _places(delta: float) -> void:
 			_level.move_to(get_node("../PlazaBack"), func() -> void: _player.show_message("Altifalante: Operador 412, o seu turno ainda não acabou.", 4.0))
 		return
 	if p.z > 68.6 and absf(p.x) < 5.0:
-		_end("fuga")
+		_leave()
 		return
 	# a primeira vez que se passa no corredor, e outra vez no átrio, o tempo dá um passo atrás
 	if not _rewound and _has("a3_told") and p.z < -14.2 and p.z > -16.8 and p.x > 4.0 and not _watcher.busy:
@@ -276,7 +322,7 @@ func _look_back(delta: float, p: Vector3) -> void:
 			_player.show_message("(Alguém, do outro lado, está sentado como tu.)", 3.0)
 	else:
 		_gaze = maxf(_gaze - delta * 2.0, 0.0)
-	if _gaze > GAZE_TIME or _watcher.still_time() > STILL_TIME:
+	if _gaze > (GAZE_TIME_REMEMBER if _wish() == "lembrar" else GAZE_TIME) or _watcher.still_time() > STILL_TIME:
 		_end("observador")
 
 func _open_root() -> void:

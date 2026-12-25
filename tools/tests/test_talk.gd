@@ -17,10 +17,14 @@ func _process(_d: float) -> bool:
 		c = scene.get_node("Level/NPCs/Citizens").get_child(0)
 		p.global_position = c.global_position + Vector3(1.5, 0, 1.0)
 		c.interact(p); p0 = c.global_position
-		var m: Node3D = scene.get_node("Level/NPCs/Mara")
-		m.interact(p)
 	if f == 150:
 		print("citizen moved=", snappedf(c.global_position.distance_to(p0), 0.01), " facing=", snappedf(face_dot(c, p.global_position), 0.01))
+		var m: Node3D = scene.get_node("Level/NPCs/Mara")
+		p.global_position = m.global_position + Vector3(1.2, 0, 0.8)
+		var d := m.global_position - p.global_position
+		p.rotation.y = atan2(-d.x, -d.z)
+		m.interact(p)
+	if f == 240:
 		var m: Node3D = scene.get_node("Level/NPCs/Mara")
 		print("mara facing=", snappedf(face_dot(m, p.global_position), 0.01))
 	if f == 1500:

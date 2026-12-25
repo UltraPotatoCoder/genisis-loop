@@ -63,10 +63,24 @@ func _read_drawer() -> void:
 		await get_tree().process_frame
 	get_tree().call_group("cinematics", "focus_on", _node("People/Mara"), 12.0)
 	await _level.say(MARA)
-	Act2Level.show_node(_node("Hand"), true)
 	_node("Breaker").set("locked_text", "")
-	_player.show_message("(A alavanca apaga tudo. A mão da Mara está estendida.)", 5.0)
 	_step = 4
+	if int(get_node("/root/GameState").flags.get("trust_mara", 0)) < 0:
+		# foste frio com ela nos três atos: ainda dá para lhe falar, mas é preciso ir lá
+		_node("People/Mara").set_meta("talk_key", "Mara/pede")
+		_player.conversation.answered.connect(_answer_mara)
+		_player.show_message("(A alavanca apaga tudo. A Mara tem as mãos nos bolsos.)", 5.0)
+	else:
+		_offer_hand()
+		_player.show_message("(A alavanca apaga tudo. A mão da Mara está estendida.)", 5.0)
+
+func _offer_hand() -> void:
+	Act2Level.show_node(_node("Hand"), true)
+
+func _answer_mara(key: String, index: int) -> void:
+	if key == "Mara/pede" and index == 0:
+		_node("People/Mara").remove_meta("talk_key")
+		_offer_hand()
 
 func _finish(how: String) -> void:
 	if _step != 4:

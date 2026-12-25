@@ -308,6 +308,12 @@ func _fenda() -> void:
 func _talk_to_e0() -> void:
 	await use("Level/FirstEli/E0", 1.0) if await walk([[201.2, 0.3]]) else null
 	ok(node("Level/FirstEli/Chair").locked_text != "", "antes de falar não se escolhe")
+	var t := 0.0
+	while not player.conversation.active() and t < 8.0:
+		await wait(0.1)
+		t += 0.1
+	ok(player.conversation.active(), "o E-0 deixa responder")
+	player.conversation.choose(1)
 	await wait(33.0)
 	ok(gs.has_flag("met_e0") and node("Level/FirstEli/Chair").locked_text == "", "depois da conversa há duas escolhas")
 
