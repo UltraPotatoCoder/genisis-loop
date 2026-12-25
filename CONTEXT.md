@@ -286,7 +286,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Caras novas em todos os NPCs dos três atos, a partir de 8 fotografias, em baixa resolução e esticadas na cabeça. O pescoço, as orelhas e as mãos têm a cor da pele de cada cara.
   - Cartazes e crachá com a cara nova do Eli. Saíram as 6 caras antigas.
   - Corrigido um risco do cabelo curto que atravessava a bochecha.
-- `PENDENTE`: caras dos NPCs com metade da resolução (64x64 para 32x32) e com os píxeis à vista. Os cartazes não mudam.
+- `d14e633`: caras dos NPCs com metade da resolução (64x64 para 32x32) e com os píxeis à vista. Os cartazes não mudam.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
