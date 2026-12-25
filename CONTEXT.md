@@ -68,6 +68,7 @@
 - **WASD** anda · **Shift** corre · **rato** olha · **E** interage · **F11** alterna entre janela e ecrã inteiro.
 - **Esc** (ou **Start** no comando) abre o menu de definições em qualquer lado. No jogo também pausa e mostra Menu inicial e Sair do jogo.
 - **Manter a roda do rato carregada:** zoom x2.
+- **Nas conversas com escolhas:** teclas 1, 2 e 3, ou rodar a roda do rato (cruzeta no comando) e E para confirmar.
 - **Comando** (Xbox ou 8BitDo em modo X-input): stick esquerdo anda · stick direito olha · A interage · B fecha · L3 ou LB corre · LT faz zoom.
 - **God mode** (só em builds de debug, ou seja, ao correr a partir do editor):
   - F1 abre o painel com Tempo, Teleporte, Notas, Mundo e Ajuda.
@@ -122,6 +123,15 @@
 - **Cinema (nó `Cinematics`, `scripts/fx/cinematics.gd`):** barras pretas ao acordar e nas conversas, plano mais fechado em quem fala, desfoque ao longe, levantar da cama e nome do sítio com a hora. Desliga-se em Definições > Gráficos > Modo cinematográfico.
   - A cor está em `shaders/ps2_post.gdshader`: sombras frias e luzes âmbar, halo nas luzes, dithering de 16 bits e aberração nos cantos.
   - Os candeeiros da rua têm um feixe de luz falso (`scripts/street/light_cone.gd`).
+  - O plano fechado das conversas acaba logo que o jogador desvia o olhar mais de 35° ou se afasta mais de 3 m (`Conversation.engaged`).
+- **Conversas com escolhas (`scripts/dialogue/`):**
+  - `choice_book.gd` tem todas as falas: uma pergunta, duas ou três respostas e uma réplica curta. Para acrescentar ou mudar uma, é só editar aí; o cabeçalho explica o formato. A chave é `<who>/<nome do nó>`, por isso não se devem mudar os nomes das pessoas nas cenas sem mudar também o livro.
+  - Têm conversa todas as pessoas das lojas, do escritório, das docas, do hospital e do interior da Cidade Exterior. Quem anda na rua só diz frases soltas ao calhas (`ChoiceBook.STREET`), sem ligação à história.
+  - `conversation.gd` mostra as respostas (filho do HUD do jogador). O jogador não fica preso: ir-se embora ou desviar o olhar acaba a conversa e a pergunta volta mais tarde. Cada conversa responde-se uma vez por dia (ou por sincronização, no Ato 3). As cenas da história usam `await player.conversation.ask(alvo, fala, respostas)`.
+  - Quase todas são só ilusão de controlo. As que pesam nos finais (o jogo nunca o diz):
+    - **Mara** (`trust_mara`, soma-se nos três atos): se for negativo, no L1 ela não estende a mão e é preciso falar-lhe outra vez para poder ficar com ela.
+    - **Dr. Reed** (`reed_wish`): quem pede para dormir é mandado para trás uma vez no portão da praça; quem pede para sair encontra uma ficha na cama 412 à primeira tentativa; quem pede para se lembrar chega mais depressa ao final O Observador.
+    - **Aurel**: recusar a cadeira (`a3_refused`) mantém-na ocupada até o jogador voltar atrás.
 - **Áudio:**
   - Os passos dependem da superfície: `audio/steps/step_<superfície>_<n>.wav`, com as superfícies pavement, road, wood, carpet e metal.
   - A porta range (`audio/door/door_creak.wav`).
@@ -276,6 +286,12 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
 - `727372c`: os dias do Ato 1 passam de 5 para 10 minutos reais (`day_length` em `scripts/loop_manager.gd`). Os relógios andam ao mesmo ritmo e o dia acaba às 08:47 em vez das 07:47. O ciclo do Ato 3 não mudou.
+
+- `d8c4305`:
+  - A câmara das conversas volta à vista normal assim que se desvia o olhar da pessoa ou se sai de perto.
+  - Cerca de 160 conversas curtas com duas ou três respostas à escolha; algumas pessoas lembram-se no dia seguinte do que se respondeu. Quem anda na rua passa a dizer frases soltas ao calhas.
+  - As respostas à Mara, ao Dr. Reed e ao Aurel pesam nos finais, sem fechar nenhum.
+  - Novo teste `tools/tests/test_choices.gd` (`-- camara`, `livro`, `mara` ou `efeitos`).
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
