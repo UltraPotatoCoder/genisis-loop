@@ -177,6 +177,10 @@ func _tidy(n: int) -> void:
 		return
 	_lined_up = true
 	var same: CharacterLook = load("res://characters/looks/outer_eli.tres")
+	# os três que andavam entre o átrio e a praça: dois completam as alas, o do meio deixou o lugar vago
+	_node("Atrium/People/Trio0").reparent(_node("Plaza/People"))
+	_node("Atrium/People/Trio2").reparent(_node("Plaza/People"))
+	_node("Atrium/People/Trio1").queue_free()
 	var i := 0
 	for p in _node("Plaza/People").get_children():
 		var side := -1.0 if i % 2 else 1.0
