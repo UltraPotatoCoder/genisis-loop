@@ -20,6 +20,7 @@ var enabled := false
 var unease := 0.0 ## base, sobe com as sincronizações
 var spike := 0.0 ## picos curtos
 var busy := false
+var orders := BodyOrders.new()
 
 var _level: Act3Level
 var _player: CharacterBody3D
@@ -38,6 +39,9 @@ var _material: ShaderMaterial
 func _ready() -> void:
 	_level = get_node(level_path)
 	_player = _level.get_node(_level.player_path)
+	orders.name = "Orders"
+	add_child(orders)
+	orders.setup(self, _level, _player)
 	var filter := _level.get_parent().get_node_or_null("PS2Filter/Screen") as CanvasItem
 	if filter:
 		filter.material = load("res://materials/ps2_filter_cold.tres").duplicate()
@@ -126,39 +130,14 @@ func _play(path: NodePath) -> void:
 
 # ---------------------------------------------------------------- perder o comando
 
-## O altifalante manda e o corpo obedece: vira, dá uns passos e levanta a cabeça.
-func command() -> void:
+## O altifalante manda e o corpo obedece. As ordens estão em orders.gd; sem nome, escolhe uma que ainda não tenha saído.
+func command(kind := "") -> void:
 	if busy:
 		return
 	busy = true
-	var side := 1.0 if _clear(PI / 2) >= _clear(-PI / 2) else -1.0
-	speak("Altifalante: Operador 412, vire à %s." % ("esquerda" if side > 0.0 else "direita"), 3.4)
-	await _wait(1.5)
-	_player.locked = true
-	spike = 0.5
-	var tw := create_tween()
-	tw.tween_property(_player, "rotation:y", _player.rotation.y + side * PI / 2, 1.3).set_trans(Tween.TRANS_SINE)
-	await tw.finished
-	_player.show_message("As tuas pernas obedecem. Tu ainda não decidiste nada.", 3.4)
-	_player.puppet = Vector2(0, -1)
-	await _wait(1.1)
-	_player.puppet = Vector2.INF
-	tw = create_tween()
-	tw.tween_property(_player.get_node("Head"), "rotation:x", 0.42, 0.9).set_trans(Tween.TRANS_SINE)
-	await tw.finished
-	await _wait(0.7)
-	_player.show_message("Altifalante: Obrigado.", 2.0)
-	_player.locked = false
+	await orders.give(kind)
+	_history.clear() # o déjà-vu não repete passos que não foram do jogador
 	busy = false
-
-## Espaço livre nessa direção, até 3 m.
-func _clear(turn: float) -> float:
-	var from := _player.global_position + Vector3.UP
-	var dir := -_player.global_basis.z.rotated(Vector3.UP, turn)
-	var q := PhysicsRayQueryParameters3D.create(from, from + dir * 3.0)
-	q.exclude = [_player.get_rid()]
-	var hit := _player.get_world_3d().direct_space_state.intersect_ray(q)
-	return 3.0 if hit.is_empty() else from.distance_to(hit.position)
 
 ## Déjà-vu: os últimos segundos andam para trás e o jogador volta a vivê-los.
 func rewind(text := "Já passaste por aqui.") -> void:
