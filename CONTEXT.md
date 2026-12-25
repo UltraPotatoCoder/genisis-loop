@@ -111,6 +111,9 @@
   - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
   - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
 - **Personagens:** dois corpos low-poly gerados por `scripts/humanoid.gd`. O aspeto vem de um look em `characters/looks/*.tres`, que inclui `face_texture` para pôr uma foto real e `outfit` (casual, cartão ao pescoço, gravata ou fato).
+  - **Caras:** 8 fotografias enviadas pelo Tyrone (4 homens e 4 mulheres) em `textures/faces/man_1..4.png` e `girl_1..4.png`, a 64x64 com 48 cores, esticadas na frente toda da cabeça (`shaders/face.gdshader`). O canto de cada textura é a cor média da pele e é a `skin_color` do look.
+  - `tools/faces_tex.py` recorta as fotos (originais em `textures/new/faces/`, fora do repositório), `tools/face_book.gd` diz quem tem que cara e `tools/faces.gd` aplica a lista aos 64 looks. Os geradores de looks também usam a lista.
+  - A `man_3` é **só do Eli** e a `girl_2` é **só da Mara**. Não as dar a mais ninguém: nos Atos 2 e 3 toda a gente fica com a cara do Eli e isso tem de se notar. Os cartazes e o crachá usam `tools/eli_face.py`.
   - Articulações: `HeadPivot`, `LegL/R` + `Knee`, `ArmL/R` + `Elbow` (+ `Hand`). Poses com `pose_leg()`, `reach()` (leva a mão a um ponto), `swing_arm()` e `walk_pose()`.
 - **Funcionários do escritório:** 47, em `Level/Street/MeridianOffice/People` (cena `scenes/characters/office_worker.tscn`, script `scripts/office/worker.gd`).
   - Atividades: TYPE, MEETING, PRESENT, LOUNGE, COFFEE, CHAT, PHONE, READ, AUDIENCE, FILE, WALK. Quem tem o mesmo `talk_group` fala à vez.
@@ -279,10 +282,14 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
 - `49952d7`: mais maneiras de o Eli ser controlado no Ato 3: as ordens ao corpo passam de 1 para 14, com a mesma frequência, e no fim é a voz dele que as dá. Botão no god mode e parte `corpo` no `test_act3.gd`.
+- `PENDENTE`:
+  - Caras novas em todos os NPCs dos três atos, a partir de 8 fotografias, em baixa resolução e esticadas na cabeça. O pescoço, as orelhas e as mãos têm a cor da pele de cada cara.
+  - Cartazes e crachá com a cara nova do Eli. Saíram as 6 caras antigas.
+  - Corrigido um risco do cabelo curto que atravessava a bochecha.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
-- Faltam as fotos reais para as caras das personagens.
+- As fotos `man 3`, `man 4` e `girl 4` são pré-visualizações de um banco de imagens (têm marca de água): é preciso licença, ou trocá-las, antes de publicar o jogo.
 - Há ~5000 draw calls na avenida (mais de 1000 malhas separadas). Juntar janelas e props repetidos em MultiMesh ou malhas únicas seria a próxima otimização grande.
 - Os Atos 2 e 3 foram testados sem placa gráfica: falta ver os FPS e ouvir os volumes no PC do Tyrone.
 - Ainda não houve teste com um comando físico. Falta confirmar os botões no PC do Tyrone.

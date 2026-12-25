@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="CharacterLook" format=3]
 
 [ext_resource type="Texture2D" path="res://textures/clothes/fabric_plain.png" id="1_krmm0"]
-[ext_resource type="Texture2D" path="res://textures/faces/face_male_02.png" id="2_sr4wb"]
+[ext_resource type="Texture2D" path="res://textures/faces/man_1.png" id="2_krmm0"]
 [ext_resource type="Script" path="res://scripts/character_look.gd" id="3_tdiso"]
 [ext_resource type="Texture2D" path="res://textures/clothes/knit.png" id="4_gxgct"]
 
 [resource]
 script = ExtResource("3_tdiso")
-face_texture = ExtResource("2_sr4wb")
-skin_color = Color(0.62, 0.45, 0.33, 1)
+face_texture = ExtResource("2_krmm0")
+skin_color = Color(0.8117647, 0.5686275, 0.45490196, 1)
 hair = 1
 hair_color = Color(0.1, 0.1, 0.12, 1)
 top_texture = ExtResource("4_gxgct")

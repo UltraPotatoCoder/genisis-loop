@@ -1,4 +1,6 @@
 extends "prop_lib.gd"
+
+const FaceBook := preload("face_book.gd")
 ## Adereços e aspetos do Ato 3: sala de observação, refeitório, dormitórios, sala do Ledger, praça e torres da Cidade Exterior.
 ## Corre depois de act3_tex.py e de importar as texturas.
 const T := "res://textures/act3/"
@@ -288,15 +290,13 @@ func _plaza() -> void:
 
 func _looks() -> void:
 	var L := CharacterLook
-	var skins := [Color(0.86, 0.7, 0.6), Color(0.64, 0.46, 0.35), Color(0.45, 0.33, 0.26), Color(0.88, 0.77, 0.68)]
 	var hairs := [Color(0.1, 0.09, 0.08), Color(0.5, 0.49, 0.48), Color(0.26, 0.18, 0.12), Color(0.68, 0.66, 0.63)]
 	for i in 10:
 		var l := CharacterLook.new()
 		var female := i % 2 == 1
 		l.body_type = L.BodyType.FEMALE if female else L.BodyType.MALE
 		l.height = 0.98 + 0.012 * (i % 5)
-		l.face_texture = load("res://textures/faces/face_%s_0%d.png" % ["female" if female else "male", i % 3 + 1])
-		l.skin_color = skins[i % 4]
+		FaceBook.dress(l, "outer_%d" % i)
 		l.hair = [L.Hair.SHORT, L.Hair.SHORT, L.Hair.CAP, L.Hair.LONG, L.Hair.BALD][i % 5]
 		l.hair_color = Color(0.2, 0.22, 0.24) if i % 5 == 2 else hairs[(i * 3) % 4]
 		l.top_texture = load("res://textures/clothes/fabric_plain.png")

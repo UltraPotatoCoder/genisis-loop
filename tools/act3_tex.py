@@ -3,6 +3,7 @@
 Uso: python3 tools/act3_tex.py [pasta_do_projeto]"""
 import os, random, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from eli_face import eli_face
 
 P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(P, "textures", "act3")
@@ -229,7 +230,7 @@ def arrow(main, right=True):
 def badge(d):
     d.rectangle((0, 0, CW, 30), fill=RED)
     fit(d, (10, 2, CW - 10, 28), "MERIDIAN RECORDS", BOLD, WHITE, 22)
-    face = Image.open(os.path.join(P, "textures", "faces", "face_male_01.png")).convert("L").resize((64, 78))
+    face = eli_face(64, 78)
     d._image.paste(Image.merge("RGB", (face, face, face)), (14, 40))
     fit(d, (92, 36, CW - 10, 98), "87", BOLD, INK, 66)
     fit(d, (92, 98, CW - 10, 120), "VESPER", REG, INK, 20)
@@ -289,10 +290,10 @@ def p_line(line, sub, n):
 
 def p_face(line, sub, cross):
     def go(d):
-        face = Image.open(os.path.join(P, "textures", "faces", "face_male_01.png")).convert("L").resize((200, 226))
+        face = eli_face(200, 226)
         d._image.paste(Image.merge("RGB", [face.point(lambda v: 255 if v > 118 else 190 if v > 84 else 40)] * 3), (28, 18))
         if cross:
-            d.rectangle((28, 86, 228, 122), fill=RED)
+            d.rectangle((28, 114, 228, 150), fill=RED)
         fit(d, (16, 254, PW - 16, 326), line, BOLD, INK, 34, "left"); fit(d, (16, 334, PW - 16, 372), sub, ITAL, RED, 20, "left")
     return go
 

@@ -58,10 +58,12 @@ Há dois corpos low-poly (homem e mulher), gerados por `scripts/humanoid.gd`. O 
 
 Vários NPCs podem usar o mesmo look: muda o look e mudam todos.
 
-### Pôr uma cara real
-1. Põe a foto em `textures/faces/` (de frente, cara centrada, olhos a cerca de 45% da altura, recortada perto do queixo e da testa).
-2. Abre o look em `characters/looks/` e arrasta a foto para `face_texture`.
-3. A cara é projetada na frente da cabeça e funde-se com `skin_color` nas bordas. Escolhe uma `skin_color` parecida com a pele da foto.
+### Pôr uma cara nova
+As caras estão em `textures/faces/` (64x64, com poucas cores) e saem de fotografias guardadas em `textures/new/faces/`, que não vão para o repositório.
+1. Põe a foto em `textures/new/faces/` (de frente) e acrescenta em `FACES`, no `tools/faces_tex.py`, os pontos dos olhos, da testa e do queixo. Corre `python3 tools/faces_tex.py`.
+2. Em `tools/face_book.gd` diz que looks usam essa cara e corre `tools/faces.gd`. A cor da pele do corpo é tirada da própria foto.
+
+A `man_3` é só do Eli e a `girl_2` só da Mara, para se reconhecerem quando a cidade inteira fica com a cara do Eli.
 
 ## O loop do Ato 1
 - O dia começa às 06:47: despertador, boletim do rádio e chuva que se repete a cada 38 segundos (com o mesmo trovão).

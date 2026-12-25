@@ -21,3 +21,4 @@ textures/new/
 
 # Notas do god mode (F5 no jogo); o Claude lê-as diretamente da pasta do projeto
 dev_notes/
+__pycache__/

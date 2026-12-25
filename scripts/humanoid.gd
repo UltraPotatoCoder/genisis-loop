@@ -134,7 +134,8 @@ func _build() -> void:
 	var shoe_color := L.shoe_color
 	var f := body_type == CharacterLook.BodyType.FEMALE
 	var h := height * (0.94 if f else 1.0)
-	var skin := _mat(preload("res://textures/clothes/skin.png"), skin_color)
+	# a textura da pele escurece um pouco a cor: compensa-se, para o pescoço e as mãos ficarem iguais à cara
+	var skin := _mat(preload("res://textures/clothes/skin.png"), Color(skin_color.r / 0.957, skin_color.g / 0.957, skin_color.b / 0.957))
 	var top := _mat(top_texture, top_color, Vector2(2, 2))
 	var bot := _mat(bottom_texture, bottom_color, Vector2(2, 2))
 	var shoes := _mat(preload("res://textures/clothes/leather.png"), shoe_color)
@@ -174,7 +175,7 @@ func _build() -> void:
 		head_rings.append([y, max(hr.x * k * jaw, 0.001), max(hr.z * k, 0.001), -0.012 * k if t < 0.5 else 0.0])
 	var head_mat := ShaderMaterial.new()
 	head_mat.shader = preload("res://shaders/face.gdshader")
-	head_mat.set_shader_parameter("face_tex", face_texture if face_texture else preload("res://textures/faces/face_male_01.png"))
+	head_mat.set_shader_parameter("face_tex", face_texture if face_texture else preload("res://textures/faces/man_4.png"))
 	head_mat.set_shader_parameter("skin_color", skin_color)
 	head_mat.set_shader_parameter("face_size", Vector2(hr.x * 2.0, hr.y * 2.05))
 	head_mat.set_shader_parameter("face_offset_y", 0.0)
@@ -425,9 +426,10 @@ func _build_hair(parent: Node3D, hair: CharacterLook.Hair, c: Vector3, hr: Vecto
 	if hair == CharacterLook.Hair.BALD:
 		return
 	# mesmos anéis da cabeça, um pouco maiores, para a pele não furar o cabelo; os de baixo recuam e deixam a cara livre
+	# [altura, largura, desvio para trás, profundidade]
 	var rings := []
-	for r in [[-0.17, 0.955, 0.024], [0.0, 1.0, 0.024], [0.4, 0.9, 0.022], [0.52, 0.875, 0.0], [0.93, 0.52, 0.002], [1.03, 0.26, 0.002], [1.08, 0.01, 0.002]]:
-		rings.append([r[0] * hr.y, hr.x * 1.13 * r[1], hr.z * 1.13 * r[1], r[2]])
+	for r in [[-0.17, 0.955, 0.036, 0.85], [0.0, 1.0, 0.024, 1.0], [0.4, 0.9, 0.022, 0.9], [0.52, 0.875, 0.0, 0.875], [0.93, 0.52, 0.002, 0.52], [1.03, 0.26, 0.002, 0.26], [1.08, 0.01, 0.002, 0.01]]:
+		rings.append([r[0] * hr.y, hr.x * 1.13 * r[1], hr.z * 1.13 * r[3], r[2]])
 	_mesh(parent, "Hair", loft(rings, 10, false, false, 3.0), m, c)
 	if hair == CharacterLook.Hair.CAP:
 		var brim := loft([[0.0, 0.07, 0.07, -0.09], [0.012, 0.07, 0.07, -0.09]], 8, true, true)

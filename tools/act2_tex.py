@@ -3,6 +3,7 @@
 Uso: python3 tools/act2_tex.py [pasta_do_projeto]"""
 import math, os, random, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from eli_face import eli_face
 
 P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(P, "textures", "act2")
@@ -164,7 +165,7 @@ def linemap(d):
 
 def missing(d):
     fit(d, (14, 12, PW - 14, 60), "VIU ESTE HOMEM?", BOLD, RED, 30)
-    face = Image.open(os.path.join(P, "textures", "faces", "face_male_01.png")).convert("L").resize((170, 200))
+    face = eli_face(170, 200)
     d._image.paste(Image.merge("RGB", (face.point(lambda v: int(v * .95)), face.point(lambda v: int(v * .9)), face.point(lambda v: int(v * .78)))), (43, 68))
     fit(d, (14, 276, PW - 14, 312), "ELI MARSH, 34 anos", BOLD, INK, 24)
     fit(d, (14, 314, PW - 14, 372), "Visto pela última vez\nhoje, às 06:47.", REG, INK, 20)
