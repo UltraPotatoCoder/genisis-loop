@@ -1,0 +1,823 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/act3/act3_level.gd" id="1_xcbx4"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_k414v"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="3_bvqnv"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ps2_filter.tscn" id="4_dkxcj"]
+[ext_resource type="PackedScene" path="res://scenes/fx/cinematics.tscn" id="5_uy802"]
+[ext_resource type="Script" path="res://scripts/fx/cinematics.gd" id="6_840ed"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/block.tscn" id="7_k7g52"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="8_g26p3"]
+[ext_resource type="Material" path="res://materials/street_asphalt_wet.tres" id="9_7wvwj"]
+[ext_resource type="Material" path="res://materials/street_pavement.tres" id="10_b2reo"]
+[ext_resource type="Material" path="res://materials/act3/pavement_slabs.tres" id="11_hmp14"]
+[ext_resource type="Material" path="res://materials/act3/floor_terrazzo_tile.tres" id="12_mwp64"]
+[ext_resource type="Material" path="res://materials/act3/void.tres" id="13_6xwwi"]
+[ext_resource type="Material" path="res://materials/wall_brick.tres" id="14_74s4j"]
+[ext_resource type="Material" path="res://materials/wall_concrete.tres" id="15_yvbhk"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window.tscn" id="16_n6qb4"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_door.tscn" id="17_3poba"]
+[ext_resource type="Script" path="res://scripts/facade_door.gd" id="18_m1too"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_lit.tscn" id="19_0ba8u"]
+[ext_resource type="Material" path="res://materials/act3/tower.tres" id="20_82v2l"]
+[ext_resource type="Material" path="res://materials/act3/wall_board.tres" id="21_etdm1"]
+[ext_resource type="Material" path="res://materials/wall_mixed_brick.tres" id="22_gt5uh"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_tall.tscn" id="23_o1aew"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_tall_lit.tscn" id="24_7nhed"]
+[ext_resource type="Material" path="res://materials/wall_stacked_brick.tres" id="25_tmvgt"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/facade_window_wide.tscn" id="26_llrko"]
+[ext_resource type="PackedScene" path="res://scenes/props/street/street_lamp.tscn" id="27_6xjjg"]
+[ext_resource type="PackedScene" path="res://scenes/props/act3/lamp_blade.tscn" id="28_modkn"]
+[ext_resource type="Material" path="res://materials/act3/wall_board_dark.tres" id="29_6m2d8"]
+[ext_resource type="Script" path="res://scripts/act2/wall_sign.gd" id="30_ocf4x"]
+[ext_resource type="Texture2D" path="res://textures/act3/signs_atlas.png" id="31_s3xct"]
+[ext_resource type="PackedScene" path="res://scenes/props/act3/wall_screen.tscn" id="32_frwvo"]
+[ext_resource type="Script" path="res://scripts/act2/live_wall.gd" id="33_v4hkp"]
+[ext_resource type="Script" path="res://scripts/act2/seam_door.gd" id="34_obvxg"]
+[ext_resource type="PackedScene" path="res://scenes/props/interactive/pigeon.tscn" id="35_40jlr"]
+[ext_resource type="PackedScene" path="res://scenes/props/furniture/nightstand.tscn" id="36_tvq3e"]
+[ext_resource type="PackedScene" path="res://scenes/props/furniture/radio.tscn" id="37_jp2t4"]
+[ext_resource type="AudioStream" path="res://audio/act3/report.wav" id="38_estgm"]
+[ext_resource type="PackedScene" path="res://scenes/props/furniture/bed.tscn" id="39_nxycg"]
+[ext_resource type="PackedScene" path="res://scenes/props/act3/bunk.tscn" id="40_b5f1h"]
+[ext_resource type="Material" path="res://materials/act2/wall_tile_hospital.tres" id="41_ti5jp"]
+[ext_resource type="PackedScene" path="res://scenes/props/act2/drawer_open.tscn" id="42_ad7j0"]
+[ext_resource type="FontFile" path="res://fonts/LiberationSans-Bold.ttf" id="43_l8hy6"]
+[ext_resource type="AudioStream" path="res://audio/act2/drawer.wav" id="44_nvgpm"]
+[ext_resource type="PackedScene" path="res://scenes/props/act3/breaker.tscn" id="45_5q34t"]
+[ext_resource type="PackedScene" path="res://scenes/characters/office_worker.tscn" id="46_7f4jy"]
+[ext_resource type="Script" path="res://scripts/office/worker.gd" id="47_87ric"]
+[ext_resource type="Resource" path="res://characters/looks/mara.tres" id="48_27h5a"]
+[ext_resource type="AudioStream" path="res://audio/act3/heart_loop.wav" id="49_ns2j7"]
+[ext_resource type="Script" path="res://scripts/shops/loop_sound.gd" id="50_pccce"]
+[ext_resource type="Script" path="res://scripts/act3/raiz_story.gd" id="51_aw6r0"]
+
+[sub_resource type="Environment" id="Environment_sj46y"]
+background_mode = 1
+background_color = Color(0.012, 0.014, 0.018, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.52, 0.56, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 1.6
+ssao_power = 1.4
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.15
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_light_color = Color(0.03, 0.035, 0.045, 1)
+fog_density = 0.012
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0016
+volumetric_fog_albedo = Color(0.9, 0.82, 0.62, 1)
+volumetric_fog_length = 48.0
+adjustment_enabled = true
+adjustment_saturation = 0.95
+
+[sub_resource type="QuadMesh" id="QuadMesh_8hk0j"]
+size = Vector2(6.4, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x5egj"]
+size = Vector3(1, 1.35, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_beibo"]
+size = Vector3(1, 1.9, 1)
+
+[node name="Raiz" type="Node3D" unique_id=1775004530]
+metadata/places = [["L1", Rect2(-8, -46, 16, 54)]]
+metadata/spots = [["Princípio da rua", NodePath("Spawn")], ["Sala sem paredes", Vector3(0, 0.05, -47), Vector3(0, 2, -60)]]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1560883996]
+environment = SubResource("Environment_sj46y")
+
+[node name="LoopManager" type="Node" parent="." unique_id=786500656]
+script = ExtResource("1_xcbx4")
+loops = false
+start_hour = 6
+start_minute = 47
+time_scale = 0.0001
+rain_path = NodePath("")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=897850859 instance=ExtResource("2_k414v")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, 0.2, 4.6)
+script = ExtResource("3_bvqnv")
+
+[node name="PS2Filter" type="CanvasLayer" parent="." unique_id=5470289 instance=ExtResource("4_dkxcj")]
+
+[node name="Cinematics" type="CanvasLayer" parent="." unique_id=723205386 instance=ExtResource("5_uy802")]
+layer = 4
+script = ExtResource("6_840ed")
+
+[node name="Level" type="Node3D" parent="." unique_id=1513362122]
+
+[node name="Road" type="StaticBody3D" parent="Level" unique_id=362913987 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -19)
+script = ExtResource("8_g26p3")
+size = Vector3(8, 1, 54)
+material = ExtResource("9_7wvwj")
+
+[node name="WalkV" type="StaticBody3D" parent="Level" unique_id=1785862122 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -1, -19)
+script = ExtResource("8_g26p3")
+size = Vector3(3, 1.15, 54)
+material = ExtResource("10_b2reo")
+
+[node name="WalkO" type="StaticBody3D" parent="Level" unique_id=1679058628 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -1, -19)
+script = ExtResource("8_g26p3")
+size = Vector3(3, 1.15, 54)
+material = ExtResource("11_hmp14")
+
+[node name="Floor" type="StaticBody3D" parent="Level" unique_id=1234852328 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -55)
+script = ExtResource("8_g26p3")
+size = Vector3(32, 1, 18)
+material = ExtResource("12_mwp64")
+
+[node name="Behind" type="StaticBody3D" parent="Level" unique_id=136271650 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 8.2)
+script = ExtResource("8_g26p3")
+size = Vector3(14, 15, 0.39999962)
+material = ExtResource("13_6xwwi")
+
+[node name="V0" type="Node3D" parent="Level" unique_id=1424725542]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.15, 1)
+
+[node name="Core" type="StaticBody3D" parent="Level/V0" unique_id=1805482238 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 10.5, 6)
+material = ExtResource("14_74s4j")
+
+[node name="Cornice" type="StaticBody3D" parent="Level/V0" unique_id=655217664 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.15, -2.925)
+script = ExtResource("8_g26p3")
+size = Vector3(13.3, 0.35000038, 6.15)
+material = ExtResource("15_yvbhk")
+
+[node name="Band" type="StaticBody3D" parent="Level/V0" unique_id=2072934937 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.06)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 0.14999986, 0.12)
+material = ExtResource("15_yvbhk")
+
+[node name="FacadeWindow" type="Node3D" parent="Level/V0" unique_id=645426367 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 0.9, 0.005)
+
+[node name="FacadeWindow2" type="Node3D" parent="Level/V0" unique_id=1056988969 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 0.9, 0.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/V0" unique_id=1949803186 instance=ExtResource("17_3poba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 0, 0.005)
+script = ExtResource("18_m1too")
+
+[node name="FacadeWindow3" type="Node3D" parent="Level/V0" unique_id=200881931 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 0.9, 0.005)
+
+[node name="FacadeWindow4" type="Node3D" parent="Level/V0" unique_id=575103184 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 3.9, 0.005)
+
+[node name="FacadeWindow5" type="Node3D" parent="Level/V0" unique_id=1909077743 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 3.9, 0.005)
+
+[node name="FacadeWindow6" type="Node3D" parent="Level/V0" unique_id=68663565 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 3.9, 0.005)
+
+[node name="FacadeWindow7" type="Node3D" parent="Level/V0" unique_id=296877664 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 3.9, 0.005)
+
+[node name="FacadeWindow8" type="Node3D" parent="Level/V0" unique_id=624283397 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 6.9, 0.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/V0" unique_id=673772168 instance=ExtResource("19_0ba8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 6.9, 0.005)
+
+[node name="FacadeWindow9" type="Node3D" parent="Level/V0" unique_id=2079337789 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 6.9, 0.005)
+
+[node name="FacadeWindow10" type="Node3D" parent="Level/V0" unique_id=227688063 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 6.9, 0.005)
+
+[node name="O0" type="StaticBody3D" parent="Level" unique_id=1143196320 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.15, 1)
+script = ExtResource("8_g26p3")
+size = Vector3(6, 10.35, 13)
+material = ExtResource("20_82v2l")
+
+[node name="OBase" type="StaticBody3D" parent="Level" unique_id=1524786786 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0.15, 1)
+script = ExtResource("8_g26p3")
+size = Vector3(0.3000002, 3.25, 13)
+material = ExtResource("21_etdm1")
+
+[node name="OFin" type="StaticBody3D" parent="Level" unique_id=1474933773 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -4.5)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 11.150001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="OFin2" type="StaticBody3D" parent="Level" unique_id=1695320310 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, 1.1)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 11.150001, 0.59999996)
+material = ExtResource("21_etdm1")
+
+[node name="OFin3" type="StaticBody3D" parent="Level" unique_id=361065934 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, 6.7)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 11.150001, 0.5999999)
+material = ExtResource("21_etdm1")
+
+[node name="V1" type="Node3D" parent="Level" unique_id=158052347]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.15, -12.4)
+
+[node name="Core" type="StaticBody3D" parent="Level/V1" unique_id=1015525972 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 13, 6)
+material = ExtResource("22_gt5uh")
+
+[node name="Cornice" type="StaticBody3D" parent="Level/V1" unique_id=1898378735 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.65, -2.925)
+script = ExtResource("8_g26p3")
+size = Vector3(13.3, 0.35000038, 6.15)
+material = ExtResource("15_yvbhk")
+
+[node name="Band" type="StaticBody3D" parent="Level/V1" unique_id=1936504172 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.06)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 0.14999986, 0.12)
+material = ExtResource("15_yvbhk")
+
+[node name="FacadeWindowTall" type="Node3D" parent="Level/V1" unique_id=2033337465 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 0.9, 0.005)
+
+[node name="FacadeWindowTall2" type="Node3D" parent="Level/V1" unique_id=1842145363 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 0.9, 0.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/V1" unique_id=1042925347 instance=ExtResource("17_3poba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 0, 0.005)
+script = ExtResource("18_m1too")
+
+[node name="FacadeWindowTall3" type="Node3D" parent="Level/V1" unique_id=2104268199 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 0.9, 0.005)
+
+[node name="FacadeWindowTallLit" type="Node3D" parent="Level/V1" unique_id=410540312 instance=ExtResource("24_7nhed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 3.9, 0.005)
+
+[node name="FacadeWindowTall4" type="Node3D" parent="Level/V1" unique_id=1024688677 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 3.9, 0.005)
+
+[node name="FacadeWindowTall5" type="Node3D" parent="Level/V1" unique_id=1452030952 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 3.9, 0.005)
+
+[node name="FacadeWindowTall6" type="Node3D" parent="Level/V1" unique_id=1918505058 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 3.9, 0.005)
+
+[node name="FacadeWindowTallLit2" type="Node3D" parent="Level/V1" unique_id=1846794332 instance=ExtResource("24_7nhed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 6.9, 0.005)
+
+[node name="FacadeWindowTall7" type="Node3D" parent="Level/V1" unique_id=897952104 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 6.9, 0.005)
+
+[node name="FacadeWindowTall8" type="Node3D" parent="Level/V1" unique_id=674350239 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 6.9, 0.005)
+
+[node name="FacadeWindowTall9" type="Node3D" parent="Level/V1" unique_id=923911260 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 6.9, 0.005)
+
+[node name="FacadeWindowTall10" type="Node3D" parent="Level/V1" unique_id=1497536433 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 9.9, 0.005)
+
+[node name="FacadeWindowTall11" type="Node3D" parent="Level/V1" unique_id=489017358 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 9.9, 0.005)
+
+[node name="FacadeWindowTall12" type="Node3D" parent="Level/V1" unique_id=638291147 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 9.9, 0.005)
+
+[node name="FacadeWindowTall13" type="Node3D" parent="Level/V1" unique_id=2068876228 instance=ExtResource("23_o1aew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 9.9, 0.005)
+
+[node name="O1" type="StaticBody3D" parent="Level" unique_id=1082304422 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.15, -12.4)
+script = ExtResource("8_g26p3")
+size = Vector3(6, 12.85, 13)
+material = ExtResource("20_82v2l")
+
+[node name="OBase2" type="StaticBody3D" parent="Level" unique_id=454276219 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0.15, -12.4)
+script = ExtResource("8_g26p3")
+size = Vector3(0.3000002, 3.25, 13)
+material = ExtResource("21_etdm1")
+
+[node name="OFin4" type="StaticBody3D" parent="Level" unique_id=7949725 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -17.900002)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 13.650001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="OFin5" type="StaticBody3D" parent="Level" unique_id=906375799 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -12.3)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 13.650001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="OFin6" type="StaticBody3D" parent="Level" unique_id=103004187 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -6.7)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 13.650001, 0.5999999)
+material = ExtResource("21_etdm1")
+
+[node name="V2" type="Node3D" parent="Level" unique_id=173744029]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.15, -25.8)
+
+[node name="Core" type="StaticBody3D" parent="Level/V2" unique_id=1390859862 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 9, 6)
+material = ExtResource("25_tmvgt")
+
+[node name="Cornice" type="StaticBody3D" parent="Level/V2" unique_id=343029562 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.65, -2.925)
+script = ExtResource("8_g26p3")
+size = Vector3(13.3, 0.35000038, 6.15)
+material = ExtResource("15_yvbhk")
+
+[node name="Band" type="StaticBody3D" parent="Level/V2" unique_id=1327048499 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.06)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 0.14999986, 0.12)
+material = ExtResource("15_yvbhk")
+
+[node name="FacadeWindowWide" type="Node3D" parent="Level/V2" unique_id=1576307265 instance=ExtResource("26_llrko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9333334, 0.9, 0.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/V2" unique_id=210614716 instance=ExtResource("17_3poba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005)
+script = ExtResource("18_m1too")
+
+[node name="FacadeWindowWide2" type="Node3D" parent="Level/V2" unique_id=1490875564 instance=ExtResource("26_llrko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9333334, 0.9, 0.005)
+
+[node name="FacadeWindowWide3" type="Node3D" parent="Level/V2" unique_id=1396539651 instance=ExtResource("26_llrko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9333334, 3.9, 0.005)
+
+[node name="FacadeWindowWide4" type="Node3D" parent="Level/V2" unique_id=2055200224 instance=ExtResource("26_llrko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 0.005)
+
+[node name="FacadeWindowWide5" type="Node3D" parent="Level/V2" unique_id=525454094 instance=ExtResource("26_llrko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9333334, 3.9, 0.005)
+
+[node name="O2" type="StaticBody3D" parent="Level" unique_id=306689530 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.15, -25.8)
+script = ExtResource("8_g26p3")
+size = Vector3(6, 8.85, 13)
+material = ExtResource("20_82v2l")
+
+[node name="OBase3" type="StaticBody3D" parent="Level" unique_id=563235130 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0.15, -25.8)
+script = ExtResource("8_g26p3")
+size = Vector3(0.3000002, 3.25, 13)
+material = ExtResource("21_etdm1")
+
+[node name="OFin7" type="StaticBody3D" parent="Level" unique_id=1650962224 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -31.3)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 9.650001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="OFin8" type="StaticBody3D" parent="Level" unique_id=204705183 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -25.7)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 9.650001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="OFin9" type="StaticBody3D" parent="Level" unique_id=638549598 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -20.099998)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 9.650001, 0.6000004)
+material = ExtResource("21_etdm1")
+
+[node name="V3" type="Node3D" parent="Level" unique_id=1546893372]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0.15, -39.2)
+
+[node name="Core" type="StaticBody3D" parent="Level/V3" unique_id=2087405064 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 14, 6)
+material = ExtResource("14_74s4j")
+
+[node name="Cornice" type="StaticBody3D" parent="Level/V3" unique_id=1907064086 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.65, -2.925)
+script = ExtResource("8_g26p3")
+size = Vector3(13.3, 0.35000038, 6.15)
+material = ExtResource("15_yvbhk")
+
+[node name="Band" type="StaticBody3D" parent="Level/V3" unique_id=1973469990 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.06)
+script = ExtResource("8_g26p3")
+size = Vector3(13, 0.14999986, 0.12)
+material = ExtResource("15_yvbhk")
+
+[node name="FacadeWindow" type="Node3D" parent="Level/V3" unique_id=1187639804 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 0.9, 0.005)
+
+[node name="FacadeWindow2" type="Node3D" parent="Level/V3" unique_id=1279873524 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 0.9, 0.005)
+
+[node name="FacadeDoor" type="Node3D" parent="Level/V3" unique_id=853069068 instance=ExtResource("17_3poba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 0, 0.005)
+script = ExtResource("18_m1too")
+
+[node name="FacadeWindow3" type="Node3D" parent="Level/V3" unique_id=1620471502 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 0.9, 0.005)
+
+[node name="FacadeWindow4" type="Node3D" parent="Level/V3" unique_id=447893979 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 3.9, 0.005)
+
+[node name="FacadeWindow5" type="Node3D" parent="Level/V3" unique_id=2025344582 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 3.9, 0.005)
+
+[node name="FacadeWindow6" type="Node3D" parent="Level/V3" unique_id=523641358 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 3.9, 0.005)
+
+[node name="FacadeWindow7" type="Node3D" parent="Level/V3" unique_id=1987659151 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 3.9, 0.005)
+
+[node name="FacadeWindow8" type="Node3D" parent="Level/V3" unique_id=969051281 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 6.9, 0.005)
+
+[node name="FacadeWindow9" type="Node3D" parent="Level/V3" unique_id=2010095614 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 6.9, 0.005)
+
+[node name="FacadeWindow10" type="Node3D" parent="Level/V3" unique_id=953810894 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 6.9, 0.005)
+
+[node name="FacadeWindow11" type="Node3D" parent="Level/V3" unique_id=2087840228 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 6.9, 0.005)
+
+[node name="FacadeWindowLit" type="Node3D" parent="Level/V3" unique_id=765906944 instance=ExtResource("19_0ba8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 9.9, 0.005)
+
+[node name="FacadeWindow12" type="Node3D" parent="Level/V3" unique_id=894426053 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 9.9, 0.005)
+
+[node name="FacadeWindowLit2" type="Node3D" parent="Level/V3" unique_id=1339170838 instance=ExtResource("19_0ba8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 9.9, 0.005)
+
+[node name="FacadeWindow13" type="Node3D" parent="Level/V3" unique_id=145405917 instance=ExtResource("16_n6qb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 9.9, 0.005)
+
+[node name="O3" type="StaticBody3D" parent="Level" unique_id=1014674774 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.15, -39.2)
+script = ExtResource("8_g26p3")
+size = Vector3(6, 13.85, 13)
+material = ExtResource("20_82v2l")
+
+[node name="OBase4" type="StaticBody3D" parent="Level" unique_id=634979917 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0.15, -39.2)
+script = ExtResource("8_g26p3")
+size = Vector3(0.3000002, 3.25, 13)
+material = ExtResource("21_etdm1")
+
+[node name="OFin10" type="StaticBody3D" parent="Level" unique_id=81729396 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -44.7)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 14.650001, 0.5999985)
+material = ExtResource("21_etdm1")
+
+[node name="OFin11" type="StaticBody3D" parent="Level" unique_id=791669517 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -39.1)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 14.650001, 0.6000023)
+material = ExtResource("21_etdm1")
+
+[node name="OFin12" type="StaticBody3D" parent="Level" unique_id=702792160 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.15, -33.5)
+script = ExtResource("8_g26p3")
+size = Vector3(0.7999997, 14.650001, 0.5999985)
+material = ExtResource("21_etdm1")
+
+[node name="StreetLamp" type="Node3D" parent="Level" unique_id=1490855328 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, 3)
+
+[node name="Lamp" type="OmniLight3D" parent="Level" unique_id=1446528144 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, 3)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade" type="StaticBody3D" parent="Level" unique_id=1657212896 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, 3)
+
+[node name="Lamp2" type="OmniLight3D" parent="Level" unique_id=670852736 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, 3)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="StreetLamp2" type="Node3D" parent="Level" unique_id=1134477003 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -6)
+
+[node name="Lamp3" type="OmniLight3D" parent="Level" unique_id=1003247685 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, -6)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade2" type="StaticBody3D" parent="Level" unique_id=794563345 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, -6)
+
+[node name="Lamp4" type="OmniLight3D" parent="Level" unique_id=1546297452 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, -6)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="StreetLamp3" type="Node3D" parent="Level" unique_id=1748157561 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -15)
+
+[node name="Lamp5" type="OmniLight3D" parent="Level" unique_id=1537679648 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, -15)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade3" type="StaticBody3D" parent="Level" unique_id=2090667336 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, -15)
+
+[node name="Lamp6" type="OmniLight3D" parent="Level" unique_id=1391882470 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, -15)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="StreetLamp4" type="Node3D" parent="Level" unique_id=373305318 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -24)
+
+[node name="Lamp7" type="OmniLight3D" parent="Level" unique_id=835467117 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, -24)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade4" type="StaticBody3D" parent="Level" unique_id=1774232926 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, -24)
+
+[node name="Lamp8" type="OmniLight3D" parent="Level" unique_id=1648216998 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, -24)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="StreetLamp5" type="Node3D" parent="Level" unique_id=586599424 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -33)
+
+[node name="Lamp9" type="OmniLight3D" parent="Level" unique_id=1317995305 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, -33)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade5" type="StaticBody3D" parent="Level" unique_id=446993248 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, -33)
+
+[node name="Lamp10" type="OmniLight3D" parent="Level" unique_id=32621816 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, -33)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="StreetLamp6" type="Node3D" parent="Level" unique_id=1121298700 instance=ExtResource("27_6xjjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.15, -42)
+
+[node name="Lamp11" type="OmniLight3D" parent="Level" unique_id=1834845837 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4, -42)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 2.0
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="LampBlade6" type="StaticBody3D" parent="Level" unique_id=1878635266 instance=ExtResource("28_modkn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.9, 0.15, -42)
+
+[node name="Lamp12" type="OmniLight3D" parent="Level" unique_id=1381472790 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 5, -42)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.7
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="Back" type="StaticBody3D" parent="Level" unique_id=690595689 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -63.7)
+script = ExtResource("8_g26p3")
+size = Vector3(32, 9, 0.5999985)
+material = ExtResource("29_6m2d8")
+
+[node name="Counter" type="MeshInstance3D" parent="Level" unique_id=1186230770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, -63.36)
+script = ExtResource("30_ocf4x")
+atlas = ExtResource("31_s3xct")
+cell = 27
+size = Vector2(6.4, 3.2)
+light = 0.35
+
+[node name="WallScreen" type="StaticBody3D" parent="Level" unique_id=1827451592 instance=ExtResource("32_frwvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -63.2)
+
+[node name="Screen" type="MeshInstance3D" parent="Level" unique_id=1756207394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -63.06)
+mesh = SubResource("QuadMesh_8hk0j")
+
+[node name="Live" type="Node3D" parent="Level" unique_id=1507679594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55)
+script = ExtResource("33_v4hkp")
+screens = Array[NodePath]([NodePath("../Screen")])
+active_area = AABB(-16, -1, -9, 32, 7, 22)
+
+[node name="Plinth" type="StaticBody3D" parent="Level" unique_id=1160068595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -56)
+script = ExtResource("34_obvxg")
+open_prompt = "Pousar o pombo"
+
+[node name="Shape" type="CollisionShape3D" parent="Level/Plinth" unique_id=1748629997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_x5egj")
+
+[node name="Stone" type="StaticBody3D" parent="Level/Plinth" unique_id=377773602 instance=ExtResource("7_k7g52")]
+script = ExtResource("8_g26p3")
+size = Vector3(0.8, 1.05, 0.8)
+material = ExtResource("21_etdm1")
+
+[node name="Bird" type="StaticBody3D" parent="Level" unique_id=1463659232 instance=ExtResource("35_40jlr")]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 0, 1.05, -56)
+
+[node name="Lamp13" type="OmniLight3D" parent="Level" unique_id=824708950 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -55.4)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.5
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Nightstand" type="Node3D" parent="Level" unique_id=272300451 instance=ExtResource("36_tvq3e")]
+transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, -2.6, 0, -57.2)
+
+[node name="Radio" type="Node3D" parent="Level" unique_id=1649164557]
+transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, -2.6, 0.62, -57.2)
+
+[node name="Radio" type="Node3D" parent="Level/Radio" unique_id=661566860 instance=ExtResource("37_jp2t4")]
+
+[node name="Report" type="AudioStreamPlayer3D" parent="Level/Radio" unique_id=1403729442]
+stream = ExtResource("38_estgm")
+unit_size = 3.12
+max_distance = 26.0
+
+[node name="Bed" type="Node3D" parent="Level" unique_id=1824768773 instance=ExtResource("39_nxycg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.4, 0, -57)
+
+[node name="Bunk" type="StaticBody3D" parent="Level" unique_id=1222727777 instance=ExtResource("40_b5f1h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4, 0, -57)
+
+[node name="Lamp14" type="OmniLight3D" parent="Level" unique_id=118142756 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 2.2, -56)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 1.4
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Lamp15" type="OmniLight3D" parent="Level" unique_id=1018655076 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.6, -56)
+light_color = Color(0.8, 0.93, 1, 1)
+light_energy = 1.4
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="DrawerBlock" type="StaticBody3D" parent="Level" unique_id=1743644619 instance=ExtResource("7_k7g52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0, -53)
+script = ExtResource("8_g26p3")
+size = Vector3(1.4000001, 1.5, 1.199997)
+material = ExtResource("41_ti5jp")
+
+[node name="Drawer413" type="StaticBody3D" parent="Level" unique_id=889821980 instance=ExtResource("42_ad7j0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0.85, -53)
+script = ExtResource("34_obvxg")
+open_prompt = "Ler a ficha da gaveta 413"
+
+[node name="Number" type="Label3D" parent="Level/Drawer413" unique_id=1345282764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 1.93)
+pixel_size = 0.0016
+modulate = Color(0.5, 0.05, 0.04, 1)
+text = "413"
+font = ExtResource("43_l8hy6")
+font_size = 64
+outline_size = 0
+
+[node name="Slide" type="AudioStreamPlayer3D" parent="Level" unique_id=1438897360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -53)
+stream = ExtResource("44_nvgpm")
+unit_size = 2.88
+max_distance = 24.0
+
+[node name="Breaker" type="StaticBody3D" parent="Level" unique_id=1007370068 instance=ExtResource("45_5q34t")]
+transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 4.6, 0, -60.4)
+script = ExtResource("34_obvxg")
+open_prompt = "Deixar apagar"
+
+[node name="Lamp16" type="OmniLight3D" parent="Level" unique_id=1042014420 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, -59.4)
+light_color = Color(1, 0.3, 0.2, 1)
+light_energy = 0.8
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_range = 3.6
+omni_attenuation = 1.2
+
+[node name="People" type="Node3D" parent="Level" unique_id=1376342239]
+
+[node name="Mara" type="StaticBody3D" parent="Level/People" unique_id=567965333 groups=["anchor"] instance=ExtResource("46_7f4jy")]
+transform = Transform3D(-0.62161, 0, -0.78332686, 0, 1, 0, 0.78332686, 0, -0.62161, -3.4, 0, -53.6)
+script = ExtResource("47_87ric")
+activity = 21
+look = ExtResource("48_27h5a")
+who = "Mara"
+look_point = Vector3(2.2731552, 1.4, -6.144327)
+view_distance = 90.0
+route = PackedVector3Array()
+stop_look = PackedVector3Array()
+stop_wait = PackedFloat32Array()
+lines = Array[String](["Pára um bocadinho. Ouve. Não está a chover.", "Trouxeste-o este caminho todo? Eu nunca lhe consegui tocar.", "Pousa-o ali."])
+talk_time = 5.0
+seed_offset = 0.4
+
+[node name="Hand" type="StaticBody3D" parent="Level" unique_id=304535628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -53.6)
+script = ExtResource("34_obvxg")
+open_prompt = "Dar a mão à Mara"
+
+[node name="Shape" type="CollisionShape3D" parent="Level/Hand" unique_id=204844855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_beibo")
+
+[node name="Lamp17" type="OmniLight3D" parent="Level" unique_id=1568224895 groups=["a3_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.6, -52.2)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 1.1
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+omni_attenuation = 1.2
+
+[node name="Heart" type="AudioStreamPlayer3D" parent="Level" unique_id=519701814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -54)
+stream = ExtResource("49_ns2j7")
+unit_size = 7.2
+max_distance = 60.0
+script = ExtResource("50_pccce")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=536954994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 5)
+
+[node name="Story" type="Node" parent="." unique_id=349076994]
+script = ExtResource("51_aw6r0")

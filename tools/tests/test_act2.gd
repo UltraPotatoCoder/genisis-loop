@@ -302,8 +302,8 @@ func _fenda() -> void:
 	if not await walk([[298.8, -0.6], [298.7, -3.6]]):
 		return
 	await use("Level/Control/Console", 2.0)
-	if await arrive("res://scenes/menu/main_menu.tscn"):
-		ok(gs.has_flag("act2_done") and gs.has_flag("took_pigeon"), "fim do ato, de volta ao menu")
+	if await arrive("res://scenes/act3/cidade.tscn"):
+		ok(gs.has_flag("act2_done") and gs.has_flag("took_pigeon"), "fim do ato, começa a Cidade Exterior")
 
 func _talk_to_e0() -> void:
 	await use("Level/FirstEli/E0", 1.0) if await walk([[201.2, 0.3]]) else null

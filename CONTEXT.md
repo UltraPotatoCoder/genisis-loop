@@ -5,7 +5,7 @@
 > Este ficheiro está na raiz da pasta do jogo e do repositório. Para dar contexto a uma conversa nova, partilha-o no início.
 
 ## Resumo
-- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `f42a6b2` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento tem o Ato 1 (a avenida de Vesper) e o Ato 2 (o porto, o hospital e A Fenda).
+- **Jogo:** terror psicológico em primeira pessoa, com estética PS2 (low poly, texturas detalhadas, nevoeiro amarelado, filtro amarelo). Desde `f42a6b2` o nevoeiro está a 10% da densidade original (`environments/vesper_dusk.tres`: fog 0.0022, volumétrico 0.0016). Neste momento tem os três atos: Ato 1 (a avenida de Vesper), Ato 2 (o porto, o hospital e A Fenda) e Ato 3 (a Cidade Exterior, com 7 finais).
 - **Motor:** Godot 4.8 (Forward+), GDScript.
 - **Repositório:** https://github.com/UltraPotatoCoder/genisis-loop (público, branch `main`).
 - **Pasta no PC do Tyrone:** `C:\Users\guica\Desktop\Genisis Loop`. É a raiz do projeto, onde está o `project.godot`.
@@ -43,7 +43,24 @@
   4. Na **morgue** há 411 gavetas com MARSH, ELI. A 412 está aberta e quente. À segunda vez o Eli deita-se: ecrã de carregamento falso e ficha de entrada com o nome de utilizador do PC (só se mostra, não se guarda nem se envia).
   5. Acorda como doente (`act2_awake`): toda a gente tem a cara do Eli menos a Mara, e a rua inteira vira-se ao mesmo tempo. O metro abre para a Linha 3.
   6. **A Fenda**: metro inundado com a gravação do Elias (`elias_voicemail`), corredor que só acaba para quem volta para trás, o quarto do Eli com cada vez mais portas (`extra_door_choice`) e o **E-0** (`met_e0`).
-  7. Escolha: sentar-se (`sat_with_e0`, volta ao Ato 1 com mais um loop) ou abrir a porta para a **sala de controlo** (`act2_reveal`), onde os monitores mostram o jogador em direto. Tocar no ecrã acaba o ato (`act2_done`).
+  7. Escolha: sentar-se (`sat_with_e0`, volta ao Ato 1 com mais um loop) ou abrir a porta para a **sala de controlo** (`act2_reveal`), onde os monitores mostram o jogador em direto. Tocar no ecrã acaba o ato (`act2_done`) e abre a Cidade Exterior.
+- **Ato 3, a Cidade Exterior** (o dia é um ciclo de 38 minutos, das 06:09 às 06:47; o jogador fica onde está e a cidade recomeça à volta dele, a que se chama **sincronização**):
+  1. **O turno:** o Eli é o operador e dá ordens ao sujeito 412 no ecrã, mas os botões nunca fazem o que dizem. No fim, o ecrã mostra-o a ele, de costas (`a3_shift`).
+  2. **06:47:** todos os despertadores tocam ao mesmo tempo (`a3_sync`). O Aurel explica-se a ler de uma folha (`a3_told`) e manda-o ao cacifo 87 (`badge_87`). Com o crachá na mão, confessa que já foi um sujeito (`a3_aurel`) e deixa a cadeira livre.
+  3. **O Ledger** (abre com o crachá): o terminal, a porta do L1 e o que está escondido no arquivo.
+  4. **L1** (`raiz.tscn`): Vesper e a Cidade Exterior na mesma rua, sem chuva. Só se entra com o pombo do Ato 1 (`took_pigeon`).
+- **Os 7 finais** (`scripts/act3/ending.gd`):
+  - Conformidade: deitar-se na cama 412 (volta ao Ato 1).
+  - Fuga: sair pelo portão do fundo da praça.
+  - Substituição: sentar-se na cadeira do Aurel.
+  - Apagamento: RECUSAR TUDO no terminal. Avisa antes e só apaga `user://arquivo.cfg` (finais e notas).
+  - O Observador: olhar muito tempo para a câmara, ou não fazer nada, na sala de observação.
+  - Fusão: no L1, puxar a alavanca ou dar a mão à Mara.
+  - As Doze Notas: juntar as 12 notas dos três atos no terminal.
+- **A ordem cresce de ato para ato** (pedido do Tyrone): o Ato 1 é desarrumado, no Ato 2 as pessoas partilham 4 ritmos e no Ato 3 cada sincronização arruma mais a cidade.
+  - 1.ª: toda a gente faz o mesmo gesto ao mesmo tempo. 2.ª: as cabeças seguem o jogador. 3.ª: a praça forma duas alas de gente igual, com a cara do Eli.
+  - Ao mesmo tempo, Vesper entra na cidade: a porta do Bloco 14, um candeeiro, um bloco de tijolo, o quarto do Eli no átrio. As torres aproximam-se.
+  - A **Mara** nunca entra na ordem. É a única coisa estável.
 - **Regras da história:** o jogo nunca confirma nenhuma versão dos factos, e nada visível no jogo deve dar pistas sobre o final verdadeiro.
 
 ## Controlos
@@ -59,7 +76,7 @@
   - F9 abre o **seletor de texturas** para a superfície para onde estás a olhar (ver "Texturas: seletor e regras").
 
 ## Estrutura técnica
-- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Ato 2 / Definições / Sair). O Ato 1 é `scenes/main.tscn` (nó raiz "Vesper") e o Ato 2 está em `scenes/act2/porto.tscn` e `scenes/act2/fenda.tscn`. "Começar" e "Ato 2" limpam sempre a partida anterior (`GameState.reset()`).
+- **Cena inicial:** `scenes/menu/main_menu.tscn` (Começar / Ato 2 / Ato 3 / Definições / Sair). O Ato 1 é `scenes/main.tscn` (nó raiz "Vesper") e o Ato 2 está em `scenes/act2/porto.tscn` e `scenes/act2/fenda.tscn`. O Ato 3 está em `scenes/act3/cidade.tscn` e `scenes/act3/raiz.tscn`. "Começar", "Ato 2" e "Ato 3" limpam sempre a partida anterior (`GameState.reset()`), mas não o arquivo de finais e notas.
 - **Autoloads:**
   - `GameState` (`scripts/game_state.gd`): flags, consciência e `loop_count`.
   - `GodMode` (`scripts/dev/god_mode.gd`).
@@ -78,6 +95,14 @@
   - Scripts em `scripts/act2/`: `act2_level.gd` faz de `LoopManager` (hora, ecrã preto, falas, viagens), `harbour_story.gd` e `seam_story.gd` conduzem a história, e há um por mecânica (`payphone`, `keypad`, `lift`, `drawer_wall`, `drawer_412`, `intake`, `reed`, `corridor`, `extra_doors`, `seam_door`, `live_wall`, `travel_door`).
   - O nome dos sítios e os teleportes do god mode de cada nível vêm dos metadados `places` e `spots` da cena. O god mode tem botões para saltar entre níveis.
   - `player.locked` prende o jogador (teclado do elevador, ficha, fim do ato); ao contrário de uma nota, o E não o solta.
+- **Ato 3:**
+  - Os níveis são construídos por `tools/act3_city.gd` e `tools/act3_root.gd` (também sobre `tools/act2_lib.gd`). **Cuidado:** apagam o que tiver sido mexido à mão em `cidade.tscn` e `raiz.tscn`.
+  - Os 36 objetos estão em `scenes/props/act3/` (feitos por `tools/act3_props.gd`, que também cria os aspetos `outer_*.tres`), as texturas em `textures/act3/` (`tools/act3_tex.py`) e os sons em `audio/act3/` (`tools/act3_audio.py`).
+  - Scripts em `scripts/act3/`: `act3_level.gd` (o ciclo 06:09-06:47, estende `act2_level.gd`), `city_story.gd` e `raiz_story.gd` (a história), `watcher.gd` (altifalantes que comentam o que o jogador faz, ordens que lhe mexem o corpo, déjà-vu e imagem a falhar), `console.gd`, `terminal.gd`, `feed.gd` (o homem no ecrã), `aurel.gd`, `ending.gd`, `slab_door.gd` e `glide.gd`.
+  - O que muda no mapa tem os metadados `from` e `until` (número de sincronizações) e está no grupo `a3_change`. Os cartazes estão em `a3_poster`, quem ganha a cara do Eli em `a3_eli` e as torres em `a3_closer`.
+  - A ordem das pessoas está em `worker.gd`: `keep_order(1 a 3)` e `fall_in(posição, ângulo, palavra)`. Quem está no grupo `anchor` não obedece.
+  - `scripts/archive.gd` (classe `Archive`) guarda em `user://arquivo.cfg` os finais vistos e as 12 notas. O menu mostra a contagem. O nome de utilizador do PC só aparece no ecrã, não se guarda.
+  - O filtro frio é `materials/ps2_filter_cold.tres`. O parâmetro `unease` do `ps2_post.gdshader` faz a imagem ondular e rasgar (0 nos Atos 1 e 2).
 - **Objetos modulares:** cada prop é uma cena em `scenes/props/<categoria>/`. Os scripts `@tool` constroem a geometria em código, por exemplo:
   - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
   - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
@@ -110,6 +135,7 @@
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
   - `tools/` e `Planning and Brainstorm/` têm `.gdignore`: o editor não os importa e não entram na exportação (os testes continuam a correr com `--script`).
   - `test_act2.gd` joga o Ato 2 a andar e a carregar em E: `-- gate`, `porto`, `hospital`, `fenda` ou `cadeira`, com `--fixed-fps 60`.
+  - `test_act3.gd` faz o mesmo no Ato 3: `-- turno`, `caminho`, `ordem`, `raiz`, `ficar`, `fins1`, `fins2` ou `segredo`.
 
 ### Texturas: seletor e regras
 - **Seletor (god mode, F9):** `scripts/dev/texture_picker.gd`. Aponta para qualquer malha (não precisa de colisão) e abre um painel com 4 separadores:
@@ -127,6 +153,8 @@
 ### Coordenadas úteis (mundo)
 - **Porto (`porto.tscn`):** a Rua do Cais vai de z = -65 a 65 em x ∈ [-7, 7], as docas ficam em x > 8, o Armazém 14 em x ∈ [9, 23] e z ∈ [38, 60], o hospital em x ∈ [-31.2, -7.2] e z ∈ [-6, 22] e a morgue por baixo, em y = -30.
 - **A Fenda (`fenda.tscn`):** estação em z = 100, corredor em z = -100, quarto nas coordenadas do Ato 1, sala do E-0 em x = 200 e sala de controlo em x = 300.
+- **Cidade Exterior (`cidade.tscn`):** a estação fica em x ∈ [-22, 22] e z ∈ [-32, 0] (sala de observação, gabinete do Aurel e Ledger a norte do corredor de z = -17 a -14; dormitório, átrio e refeitório a sul). A praça vai de z = 0 a 70, com a parte de baixo em y = -1.2 e o portão em z = 68.
+- **L1 (`raiz.tscn`):** a rua vai de z = 8 a -64.
 - **Avenida principal:**
   - A estrada fica em x ∈ [-4, 4] e z ∈ [-84, 84], com a superfície em y = 0.
   - Os passeios ficam em |x| de 4 a 7, com y = 0.15. As fachadas estão em |x| = 7.
@@ -238,9 +266,17 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Entrada do metro na avenida do Ato 1 e botão "ATO 2" no menu inicial. "Começar" passa a limpar a partida anterior.
   - Novo teste `tools/tests/test_act2.gd`.
 
+### 2026-12-25
+- `PENDENTE`:
+  - **Ato 3 jogável do princípio ao fim:** a Cidade Exterior (sala de observação, gabinete do Aurel, Ledger, dormitório, átrio, refeitório e praça), o L1 e os 7 finais. Cerca de 80 pessoas ocupadas, 36 objetos, 10 texturas e 12 sons novos.
+  - A cidade fica mais arrumada a cada 06:47 e o mapa muda. Há altifalantes que comentam o que o jogador faz, ordens que lhe mexem o corpo, déjà-vus e a imagem a falhar.
+  - O Ato 2 acaba agora na Cidade Exterior em vez do menu, e as pessoas do porto partilham 4 ritmos.
+  - Menu com o botão ATO 3 e a contagem de finais e notas. O god mode salta para os dois níveis novos.
+  - Novo teste `tools/tests/test_act3.gd`.
+
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
 - Faltam as fotos reais para as caras das personagens.
 - Há ~5000 draw calls na avenida (mais de 1000 malhas separadas). Juntar janelas e props repetidos em MultiMesh ou malhas únicas seria a próxima otimização grande.
-- O Ato 2 foi testado sem placa gráfica: falta ver os FPS e ouvir os volumes no PC do Tyrone.
+- Os Atos 2 e 3 foram testados sem placa gráfica: falta ver os FPS e ouvir os volumes no PC do Tyrone.
 - Ainda não houve teste com um comando físico. Falta confirmar os botões no PC do Tyrone.

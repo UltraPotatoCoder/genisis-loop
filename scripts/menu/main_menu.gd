@@ -4,6 +4,7 @@ extends Control
 
 const GAME_SCENE := "res://scenes/main.tscn"
 const ACT_2_SCENE := "res://scenes/act2/porto.tscn"
+const ACT_3_SCENE := "res://scenes/act3/cidade.tscn"
 const INK := Color(0.08, 0.08, 0.08)
 const RED := Color(0.667, 0.157, 0.141)
 const CREAM := Color(0.91, 0.886, 0.816)
@@ -40,10 +41,27 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 4)
 	add_child(box)
 	_buttons.append(_make_button(box, "COMEÇAR", _start_game))
-	_buttons.append(_make_button(box, "ATO 2", _start_act_2))
+	var acts := HBoxContainer.new()
+	acts.add_theme_constant_override("separation", 0)
+	box.add_child(acts)
+	for a in [["ATO 2", _start_act_2], ["ATO 3", _start_act_3]]:
+		var b := _make_button(acts, a[0], a[1])
+		b.custom_minimum_size.x = 130
+		_buttons.append(b)
 	_buttons.append(_make_button(box, "DEFINIÇÕES", func() -> void: get_node("/root/Settings").open()))
 	_buttons.append(_make_button(box, "SAIR", _quit))
 	_buttons[0].focus_neighbor_top = _buttons[-1].get_path()
+	# ATO 2 e ATO 3 estão lado a lado: descer passa sempre primeiro pelo ATO 2
+	var act_2: Button = acts.get_child(0)
+	var act_3: Button = acts.get_child(1)
+	var below := _buttons[_buttons.find(act_3) + 1]
+	_buttons[0].focus_neighbor_bottom = act_2.get_path()
+	for b in [act_2, act_3]:
+		b.focus_neighbor_top = _buttons[0].get_path()
+		b.focus_neighbor_bottom = below.get_path()
+	act_2.focus_neighbor_right = act_3.get_path()
+	act_3.focus_neighbor_left = act_2.get_path()
+	below.focus_neighbor_top = act_2.get_path()
 	_buttons[-1].focus_neighbor_bottom = _buttons[0].get_path()
 	_buttons[0].add_to_group("menu_focus") # o menu de definições devolve o foco aqui ao fechar
 
@@ -52,7 +70,7 @@ func _ready() -> void:
 	_status.add_theme_font_override("font", load("res://fonts/LiberationSerif-Italic.ttf"))
 	_status.add_theme_font_size_override("font_size", 18)
 	_status.add_theme_color_override("font_color", Color(INK, 0.6))
-	_status.text = ""
+	_status.text = _archive_text()
 	add_child(_status)
 
 	_fade = ColorRect.new()
@@ -70,6 +88,11 @@ func _ready() -> void:
 	_wind.play()
 
 	_buttons[0].grab_focus()
+
+## O que ficou das partidas anteriores (nada, até haver um final ou uma nota).
+func _archive_text() -> String:
+	var ends := Archive.endings()
+	return "" if ends == 0 else "Arquivo: %d de %d finais, %d de %d notas" % [ends, Archive.ENDINGS.size(), Archive.notes(), Archive.NOTES.size()]
 
 func _make_button(parent: Node, text: String, cb: Callable) -> Button:
 	var b := Button.new()
@@ -114,8 +137,18 @@ func _start_act_2() -> void:
 	if not _starting:
 		var gs := get_node("/root/GameState")
 		gs.reset(3)
-		gs.set_flag("mara_note")
+		gs.flags["mara_note"] = true # sem passar pelo arquivo: a nota não foi encontrada
 		_open(ACT_2_SCENE)
+
+## Entra logo no Ato 3, como quem acabou o Ato 2 a tocar no ecrã.
+func _start_act_3() -> void:
+	if not _starting:
+		var gs := get_node("/root/GameState")
+		gs.reset(3)
+		gs.add_awareness(50.0)
+		for f in ["mara_note", "act2_awake", "met_e0", "act2_reveal", "act2_done"]:
+			gs.flags[f] = true
+		_open(ACT_3_SCENE)
 
 func _open(path: String) -> void:
 	_starting = true

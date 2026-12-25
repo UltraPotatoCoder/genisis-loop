@@ -6,10 +6,10 @@ const M := -30.0 ## piso da morgue
 const TOP := 3.4 ## teto do hospital
 const COLD := Color(0.84, 1.0, 0.92)
 const WARM := Color(1.0, 0.74, 0.42)
-var rng := RandomNumberGenerator.new()
 
 func _initialize() -> void:
 	rng.seed = 411
+	phases = 4 # entre a desordem de Vesper e a ordem da Cidade Exterior: já há gente a mexer-se ao mesmo tempo
 	start("Porto")
 	var g := group(here, "Ground"); var level := here
 	here = g; _ground()
@@ -56,32 +56,6 @@ func _ground() -> void:
 	var birds := group(here, "Gulls")
 	birds.set_script(load("res://scripts/street/birds.gd"))
 	birds.set("count", 9); birds.set("height", 13.0); birds.set("radius", 15.0); birds.set("bird_seed", 41); birds.set("player_path", NodePath("../../../Player"))
-
-## Prédio com janelas: face para +Z local. at é o meio da fachada, no chão.
-func building(name_: String, at: Vector3, yaw: float, w: float, h: float, d: float, m: String, style := "facade_window", ground := "door") -> void:
-	var keep := here
-	here = group(keep, name_)
-	here.position = at
-	here.rotation.y = yaw
-	slab("Core", Vector3(-w / 2, 0, -d), Vector3(w / 2, h, 0), m)
-	slab("Cornice", Vector3(-w / 2 - 0.15, h - 0.35, -d), Vector3(w / 2 + 0.15, h, 0.15), "wall_concrete")
-	slab("Band", Vector3(-w / 2, 3.4, 0), Vector3(w / 2, 3.55, 0.12), "wall_concrete")
-	var step := 3.0 if style.ends_with("wide") else 2.4
-	var cols := maxi(1, int((w - 1.2) / step))
-	step = (w - 1.2) / cols
-	for fl in int((h - 1.0) / 3.0):
-		for c in cols:
-			var x := -w / 2 + 0.6 + step * (c + 0.5)
-			if fl == 0:
-				if ground == "garage" and c % 2 == 0:
-					put(STREET + "facade_garage", Vector3(x, 0, 0.005))
-				elif ground == "door" and c == cols / 2:
-					put(STREET + "facade_door", Vector3(x, 0, 0.005))
-				elif ground == "door":
-					put(STREET + style, Vector3(x, 0.9, 0.005))
-			else:
-				put(STREET + style + ("_lit" if rng.randf() < 0.18 else ""), Vector3(x, 0.9 + fl * 3.0, 0.005))
-	here = keep
 
 func _buildings() -> void:
 	building("Block0", Vector3(-7, F, -53), HALF, 22, 13, 10, "wall_brick", "facade_window_tall", "garage")

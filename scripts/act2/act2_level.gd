@@ -27,6 +27,7 @@ var _safe_check := 0.0
 var _next_stutter := STUTTER_EVERY
 var _hold := 0.0
 var _speech := 0
+var _speech_on := false ## há uma conversa a decorrer
 var _fade: ColorRect
 var _title: Label
 var _text: Label
@@ -173,11 +174,13 @@ func move_to(at: Node3D, during := Callable(), out := 0.5, hold := 0.4, back := 
 func say(lines: Array) -> bool:
 	_speech += 1
 	var id := _speech
+	_speech_on = true
 	for l in lines:
 		player.show_message(l[0], l[1])
 		await get_tree().create_timer(l[1]).timeout
 		if id != _speech or not is_inside_tree():
 			return false
+	_speech_on = false
 	return true
 
 func travel(scene_path: String, title := "", text := "") -> void:

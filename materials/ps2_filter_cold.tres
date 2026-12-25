@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ps2_post.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/tint = Color(0.84, 0.94, 1, 1)
+shader_parameter/tint_strength = 0.3
+shader_parameter/saturation = 0.8
+shader_parameter/contrast = 1.16
+shader_parameter/lift = 0.02
+shader_parameter/vignette = 0.85
+shader_parameter/shadow_tone = Color(0.38, 0.5, 0.6, 1)
+shader_parameter/light_tone = Color(0.5, 0.54, 0.56, 1)
+shader_parameter/halation = 0.16

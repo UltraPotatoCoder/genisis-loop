@@ -50,6 +50,10 @@ func _layers(n: Node, layers: int) -> void:
 	for c in n.get_children(true):
 		_layers(c, layers)
 
+## O que as câmaras veem, para pôr noutro ecrã.
+func picture() -> Texture2D:
+	return _viewport.get_texture()
+
 func is_live() -> bool:
 	return _viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS
 

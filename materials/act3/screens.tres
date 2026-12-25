@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act3/screens.png" id="1_plc1f"]
+
+[resource]
+albedo_texture = ExtResource("1_plc1f")
+roughness = 0.25
+emission_enabled = true
+emission_energy_multiplier = 1.5
+emission_texture = ExtResource("1_plc1f")

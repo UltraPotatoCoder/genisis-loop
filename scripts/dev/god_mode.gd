@@ -658,8 +658,11 @@ func _build_ui() -> void:
 	_spots = grid
 	_fill_spots()
 	_label(tp, "Mudar de nível:", 14)
-	var levels := _row(tp)
-	for lv in [["Ato 1: Vesper", "res://scenes/main.tscn"], ["Ato 2: Porto", "res://scenes/act2/porto.tscn"], ["Ato 2: A Fenda", "res://scenes/act2/fenda.tscn"]]:
+	var levels := GridContainer.new()
+	levels.columns = 3
+	tp.add_child(levels)
+	for lv in [["Ato 1: Vesper", "res://scenes/main.tscn"], ["Ato 2: Porto", "res://scenes/act2/porto.tscn"], ["Ato 2: A Fenda", "res://scenes/act2/fenda.tscn"],
+			["Ato 3: Cidade Exterior", "res://scenes/act3/cidade.tscn"], ["Ato 3: L1", "res://scenes/act3/raiz.tscn"]]:
 		_btn(levels, lv[0], func() -> void:
 			if _panel_open(): toggle_panel()
 			get_tree().change_scene_to_file(lv[1]))

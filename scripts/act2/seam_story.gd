@@ -156,4 +156,4 @@ func _finish() -> void:
 	await _level.fade_to(1.0, 2.0)
 	_level.show_card("FIM DO ATO 2", "Enquanto alguém estiver a ver, está tudo bem.")
 	await get_tree().create_timer(6.0).timeout
-	get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/act3/cidade.tscn")

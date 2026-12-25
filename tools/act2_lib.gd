@@ -1,5 +1,5 @@
 extends SceneTree
-## Base dos construtores dos níveis do Ato 2: blocos, letreiros, luzes, sons, pessoas, notas e portas.
+## Base dos construtores dos níveis dos Atos 2 e 3: blocos, letreiros, luzes, sons, pessoas, notas e portas.
 ## O jogador, a chuva, os filtros e o ambiente vêm de scenes/main.tscn, para serem iguais aos do Ato 1.
 const Worker := preload("res://scripts/office/worker.gd")
 const A := Worker.Activity
@@ -16,7 +16,10 @@ var here: Node3D ## onde se põem as coisas
 var people: Node3D
 var view := 28.0
 var count := 0
+var phases := 0 ## 0 = cada pessoa no seu tempo; n = só há n compassos, e quem calha no mesmo mexe-se ao mesmo tempo
 var mats := {}
+var folders := ["act2/", "shops/", "office/", ""] ## onde se procuram os materiais, por ordem
+var rng := RandomNumberGenerator.new()
 
 func start(name_: String) -> void:
 	scene = Node3D.new()
@@ -54,7 +57,7 @@ func marker(name_: String, pos: Vector3, yaw := 0.0) -> Marker3D:
 
 func material(m: String) -> Material:
 	if not mats.has(m):
-		for d in ["act2/", "shops/", "office/", ""]:
+		for d in folders:
 			var p := "res://materials/%s%s.tres" % [d, m]
 			if ResourceLoader.exists(p):
 				mats[m] = load(p)
@@ -89,6 +92,32 @@ func wall(name_: String, a: Vector3, b: Vector3, h: float, m: String, gaps := []
 		pos = g[1]
 	if s1 > pos + 0.01:
 		slab(name_, at.call(pos, a.y, -1), at.call(s1, a.y + h, 1), m)
+
+## Prédio com janelas: face para +Z local. at é o meio da fachada, no chão.
+func building(name_: String, at: Vector3, yaw: float, w: float, h: float, d: float, m: String, style := "facade_window", ground := "door") -> void:
+	var keep := here
+	here = group(keep, name_)
+	here.position = at
+	here.rotation.y = yaw
+	slab("Core", Vector3(-w / 2, 0, -d), Vector3(w / 2, h, 0), m)
+	slab("Cornice", Vector3(-w / 2 - 0.15, h - 0.35, -d), Vector3(w / 2 + 0.15, h, 0.15), "wall_concrete")
+	slab("Band", Vector3(-w / 2, 3.4, 0), Vector3(w / 2, 3.55, 0.12), "wall_concrete")
+	var step := 3.0 if style.ends_with("wide") else 2.4
+	var cols := maxi(1, int((w - 1.2) / step))
+	step = (w - 1.2) / cols
+	for fl in int((h - 1.0) / 3.0):
+		for c in cols:
+			var x := -w / 2 + 0.6 + step * (c + 0.5)
+			if fl == 0:
+				if ground == "garage" and c % 2 == 0:
+					put(STREET + "facade_garage", Vector3(x, 0, 0.005))
+				elif ground == "door" and c == cols / 2:
+					put(STREET + "facade_door", Vector3(x, 0, 0.005))
+				elif ground == "door":
+					put(STREET + style, Vector3(x, 0.9, 0.005))
+			else:
+				put(STREET + style + ("_lit" if rng.randf() < 0.18 else ""), Vector3(x, 0.9 + fl * 3.0, 0.005))
+	here = keep
 
 func put(path: String, pos: Vector3, yaw := 0.0, name_ := "") -> Node3D:
 	var n: Node3D = load(path + ".tscn").instantiate()
@@ -200,7 +229,7 @@ func add(name_: String, look: String, activity: int, pos: Vector3, yaw: float, p
 	w.rotation.y = yaw
 	w.set("look", load("res://characters/looks/%s.tres" % look))
 	w.set("activity", activity)
-	w.set("seed_offset", snappedf(count * 1.37 + 0.4, 0.01))
+	w.set("seed_offset", snappedf((count % phases if phases > 0 else count) * 1.37 + 0.4, 0.01))
 	w.set("view_distance", view)
 	count += 1
 	for k in props:
@@ -240,7 +269,7 @@ func note(name_: String, pos: Vector3, yaw: float, text: String, flag: String, t
 func interactive(script: String, name_: String, pos: Vector3, yaw: float, size: Vector3, props := {}, center := Vector3.INF) -> StaticBody3D:
 	var b := StaticBody3D.new()
 	b.name = name_
-	b.set_script(load(S + script))
+	b.set_script(load(script if script.begins_with("res://") else S + script))
 	here.add_child(b)
 	b.position = pos
 	b.rotation.y = yaw
@@ -258,7 +287,7 @@ func interactive(script: String, name_: String, pos: Vector3, yaw: float, size: 
 ## Adereço que também é um objeto interativo: põe o script na própria cena.
 func active(name_: String, script: String, as_name: String, pos: Vector3, yaw: float, props := {}) -> Node3D:
 	var n := prop(name_, pos, yaw, as_name)
-	n.set_script(load(S + script))
+	n.set_script(load(script if script.begins_with("res://") else S + script))
 	for k in props:
 		n.set(k, props[k])
 	return n
@@ -275,7 +304,7 @@ func save(path: String) -> void:
 	var ps := PackedScene.new()
 	ps.pack(scene)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
-	print("act2 ", path.get_file(), " ", ResourceSaver.save(ps, path), " nós ", scene.find_children("*", "", true, false).size(), " pessoas ", people.get_child_count() if people else 0)
+	print("nível ", path.get_file(), " ", ResourceSaver.save(ps, path), " nós ", scene.find_children("*", "", true, false).size(), " pessoas ", people.get_child_count() if people else 0)
 	quit()
 
 ## Dentro de uma cena instanciada só se guardam os nós que lhe juntámos (os de origem já têm dono).

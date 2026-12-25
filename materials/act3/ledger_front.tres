@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/act3/ledger_front.png" id="1_pxm5k"]
+[ext_resource type="Texture2D" path="res://textures/act3/ledger_emission.png" id="2_cku42"]
+
+[resource]
+albedo_texture = ExtResource("1_pxm5k")
+roughness = 0.4
+emission_enabled = true
+emission_energy_multiplier = 2.4
+emission_texture = ExtResource("2_cku42")

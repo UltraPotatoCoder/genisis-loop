@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterLook" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/clothes/fabric_plain.png" id="1_8u8gq"]
+[ext_resource type="Texture2D" path="res://textures/faces/face_female_01.png" id="2_a6fun"]
+[ext_resource type="Script" path="res://scripts/character_look.gd" id="3_yuxrg"]
+
+[resource]
+script = ExtResource("3_yuxrg")
+body_type = 1
+height = 1.016
+face_texture = ExtResource("2_a6fun")
+skin_color = Color(0.88, 0.77, 0.68, 1)
+hair = 2
+hair_color = Color(0.5, 0.49, 0.48, 1)
+top_texture = ExtResource("1_8u8gq")
+top_color = Color(0.36, 0.3816, 0.396, 1)
+bottom_texture = ExtResource("1_8u8gq")
+bottom_color = Color(0.17, 0.185, 0.2, 1)
+shoe_color = Color(0.06, 0.06, 0.065, 1)
+outfit = 5
+accent_color = Color(0.7, 0.73, 0.74, 1)

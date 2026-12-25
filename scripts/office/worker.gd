@@ -80,6 +80,9 @@ var _step := 1
 var _wait := 0.0
 var _lean := 0.0
 var _stare := 0.0 # segundos parado a olhar para o jogador, com a rua inteira
+## Quão arrumada está a cidade (só no Ato 3): 1 = ninguém repara no jogador; 2 = todos fazem o mesmo gesto ao mesmo tempo;
+## 3 = todas as cabeças o seguem.
+var order := 0
 var _hands := {} # posição atual de cada mão, no espaço do corpo
 
 func _ready() -> void:
@@ -255,7 +258,7 @@ func _process(delta: float) -> void:
 		_update_visibility()
 	if not _active:
 		return
-	_time += delta
+	_time = _shared_time() if order >= 2 else _time + delta
 	_talk = maxf(_talk - delta, 0.0)
 	_notice(delta)
 	if activity == Activity.WALK:
@@ -310,6 +313,10 @@ func _notice(delta: float) -> void:
 	if p == null or activity in [Activity.AUDIENCE, Activity.SLEEP, Activity.LIE]:
 		return
 	var l := to_local(p.global_position)
+	if order > 0:
+		if order >= 3 and l.length() < 18.0:
+			_attention = 0.6
+		return
 	var near := Vector2(l.x, l.z).length() < NOTICE_DISTANCE and absf(l.y) < 1.5
 	var ahead := l.z < 0.7
 	if not near or not ahead:
@@ -816,6 +823,29 @@ func wear_face(other: CharacterLook) -> void:
 		l.bottom = CharacterLook.Bottom.TROUSERS
 	look = l
 
+## A cidade arruma-se mais um bocado.
+func keep_order(level: int) -> void:
+	order = level
+	if order >= 2:
+		seed_offset = 1.0
+		speed = 1.2
+
+## Larga tudo o que estava a fazer e entra na formatura. Cada pessoa só sabe dizer uma palavra.
+func fall_in(point: Vector3, yaw: float, word: String) -> void:
+	activity = Activity.STAND
+	route.clear()
+	seat_height = 0.0
+	talk_group = ""
+	look_point = Vector3(0, 1.6, -3.0)
+	transform = Transform3D(Basis(Vector3.UP, yaw), point)
+	_home = transform
+	if _prop:
+		_prop.visible = false
+	_play(false)
+	lines.assign([word])
+	who = ""
+	reset_loop()
+
 func interact(player: Node) -> void:
 	_listener = player as Node3D
 	_talk = talk_time
@@ -827,5 +857,7 @@ func interact(player: Node) -> void:
 	if pool.is_empty():
 		return
 	var text: String = pool[_line % pool.size()]
+	if "%USER%" in text: # sabe o nome de quem está ao computador (só se mostra)
+		text = text.replace("%USER%", Intake.system_user())
 	player.show_message("%s: %s" % [who, text] if who != "" else text, talk_time)
 	_line += 1

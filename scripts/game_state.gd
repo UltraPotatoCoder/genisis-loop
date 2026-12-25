@@ -11,6 +11,8 @@ var flags := {}
 
 func set_flag(flag: String, value: Variant = true) -> void:
 	flags[flag] = value
+	if value:
+		Archive.flag_set(flag)
 	flag_changed.emit(flag, value)
 
 func has_flag(flag: String) -> bool:

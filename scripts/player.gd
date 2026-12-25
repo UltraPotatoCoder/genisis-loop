@@ -31,6 +31,8 @@ var _head_height := 0.0
 var _reading := false
 ## Preso no sítio (teclado do elevador, ficha do hospital, fim do ato). Ao contrário de uma nota, o E não o solta.
 var locked := false
+## Passos dados por ordem de outra pessoa (x = lado, y = frente e trás). INF = quem manda é o jogador.
+var puppet := Vector2.INF
 var _message_time := 0.0
 var _step_index := 0
 var _last_step := -1
@@ -128,6 +130,8 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	var input := Vector2.ZERO if _reading or locked else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if puppet != Vector2.INF:
+		input = puppet
 	var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	velocity.x = move_toward(velocity.x, dir.x * speed, speed * 8.0 * delta)
