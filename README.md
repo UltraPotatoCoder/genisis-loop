@@ -59,7 +59,7 @@ Há dois corpos low-poly (homem e mulher), gerados por `scripts/humanoid.gd`. O 
 Vários NPCs podem usar o mesmo look: muda o look e mudam todos.
 
 ### Pôr uma cara nova
-As caras estão em `textures/faces/` (64x64, com poucas cores) e saem de fotografias guardadas em `textures/new/faces/`, que não vão para o repositório.
+As caras estão em `textures/faces/` (32x32, com poucas cores) e saem de fotografias guardadas em `textures/new/faces/`, que não vão para o repositório.
 1. Põe a foto em `textures/new/faces/` (de frente) e acrescenta em `FACES`, no `tools/faces_tex.py`, os pontos dos olhos, da testa e do queixo. Corre `python3 tools/faces_tex.py`.
 2. Em `tools/face_book.gd` diz que looks usam essa cara e corre `tools/faces.gd`. A cor da pele do corpo é tirada da própria foto.
 

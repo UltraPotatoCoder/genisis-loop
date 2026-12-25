@@ -1,4 +1,4 @@
-"""A cara do Eli para cartazes e crachás: a textura do jogo com o cabelo dele por cima (no jogo o cabelo é uma malha)."""
+"""A cara do Eli para cartazes e crachás: a mesma foto da textura do jogo, a 64x64, com o cabelo dele por cima (no jogo o cabelo é uma malha)."""
 import os
 from PIL import Image, ImageDraw
 
@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def eli_face(w, h):
     """Imagem em tons de cinzento, w x h, com o mesmo corte de cabelo do modelo."""
     s = 4
-    face = Image.open(os.path.join(HERE, "..", "textures", "faces", "man_3.png")).convert("L")
+    face = Image.open(os.path.join(HERE, "eli_face.png")).convert("L")
     im = Image.new("L", (100 * s, 118 * s), 176)
     im.paste(face.resize((76 * s, 96 * s), Image.BICUBIC), (12 * s, 16 * s))
     d = ImageDraw.Draw(im)

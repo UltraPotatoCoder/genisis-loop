@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Caras dos NPCs: recorta as fotos de textures/new/faces/ (fora do git), endireita-as pelos olhos, estica-as para
-encherem a frente da cabeça low-poly e reduz tudo a 64x64 com poucas cores, como uma textura de PS2.
+encherem a frente da cabeça low-poly e reduz tudo a 32x32 com poucas cores, como uma textura de PS2.
 
 À volta da cara fica a cor média da pele. O canto da imagem é essa cor, e tools/face_book.gd usa-a no resto do corpo.
 Para juntar uma cara: põe a foto na pasta, mede os pontos na imagem original e acrescenta uma linha a FACES.
@@ -12,8 +12,8 @@ import numpy as np
 from PIL import Image, ImageCms, ImageFilter, ImageOps
 
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 64
-COLORS = 48
+SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 32
+COLORS = 32
 EYES_V, CHIN_V = 0.45, 0.95   # onde ficam os olhos e o queixo na textura (iguais em todas)
 WIDTH = 0.92                  # largura da cara na textura
 
@@ -39,7 +39,7 @@ def photo(name):
     return im
 
 
-def make(name):
+def make(name, size=SIZE, path=None):
     el, er, chin, (x0, x1), ref = FACES[name]
     im = photo(name)
     k = im.width / ref
@@ -70,14 +70,14 @@ def make(name):
     m = np.clip((1.0 - d) / 0.16, 0, 1)
     m = (m * m * (3 - 2 * m))[..., None]
     px = skin + (px - skin) * m
-    out = Image.fromarray(px.clip(0, 255).astype(np.uint8)).resize((SIZE, SIZE), Image.BOX)
+    out = Image.fromarray(px.clip(0, 255).astype(np.uint8)).resize((size, size), Image.BOX)
     out = out.filter(ImageFilter.UnsharpMask(0.8, 70, 0))
-    out = out.quantize(COLORS, Image.MEDIANCUT, dither=Image.NONE).convert("RGB")
+    out = out.quantize(COLORS if size <= SIZE else 48, Image.MEDIANCUT, dither=Image.NONE).convert("RGB")
     # o rebordo tem de ser exatamente a cor da pele
     q = np.array(out)
-    s = np.asarray(Image.fromarray((m[..., 0] * 255).astype(np.uint8)).resize((SIZE, SIZE), Image.BOX))
+    s = np.asarray(Image.fromarray((m[..., 0] * 255).astype(np.uint8)).resize((size, size), Image.BOX))
     q[s < 6] = skin.astype(np.uint8)
-    Image.fromarray(q).save(os.path.join(P, "textures/faces", name + ".png"))
+    Image.fromarray(q).save(path or os.path.join(P, "textures/faces", name + ".png"))
     print(name, "pele", tuple(int(c) for c in skin))
     return Image.fromarray(q)
 
@@ -85,3 +85,4 @@ def make(name):
 if __name__ == "__main__":
     for n in FACES:
         make(n)
+    make("man_3", 64, os.path.join(P, "tools/eli_face.png"))  # maior, para os cartazes e o crachá (tools/eli_face.py)

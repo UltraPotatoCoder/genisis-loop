@@ -111,9 +111,9 @@
   - `block.gd`, `fire_escape.gd`, `scripts/street/*` (billboard, mupi, bus_stop, street_tree, car, cat e birds)
   - `scripts/clocks/*` (relógio analógico e relógio digital, que mostram a hora do jogo via `GameClock`)
 - **Personagens:** dois corpos low-poly gerados por `scripts/humanoid.gd`. O aspeto vem de um look em `characters/looks/*.tres`, que inclui `face_texture` para pôr uma foto real e `outfit` (casual, cartão ao pescoço, gravata ou fato).
-  - **Caras:** 8 fotografias enviadas pelo Tyrone (4 homens e 4 mulheres) em `textures/faces/man_1..4.png` e `girl_1..4.png`, a 64x64 com 48 cores, esticadas na frente toda da cabeça (`shaders/face.gdshader`). O canto de cada textura é a cor média da pele e é a `skin_color` do look.
-  - `tools/faces_tex.py` recorta as fotos (originais em `textures/new/faces/`, fora do repositório), `tools/face_book.gd` diz quem tem que cara e `tools/faces.gd` aplica a lista aos 64 looks. Os geradores de looks também usam a lista.
-  - A `man_3` é **só do Eli** e a `girl_2` é **só da Mara**. Não as dar a mais ninguém: nos Atos 2 e 3 toda a gente fica com a cara do Eli e isso tem de se notar. Os cartazes e o crachá usam `tools/eli_face.py`.
+  - **Caras:** 8 fotografias enviadas pelo Tyrone (4 homens e 4 mulheres) em `textures/faces/man_1..4.png` e `girl_1..4.png`, a 32x32 com 32 cores, esticadas na frente toda da cabeça. O `shaders/face.gdshader` deixa os píxeis à vista (`soft`: 0 = quadrados duros, 1 = desfocado). O canto de cada textura é a cor média da pele e é a `skin_color` do look.
+  - `tools/faces_tex.py` recorta as fotos (originais em `textures/new/faces/`, fora do repositório; o tamanho é o `SIZE`), `tools/face_book.gd` diz quem tem que cara e `tools/faces.gd` aplica a lista aos 64 looks. Os geradores de looks também usam a lista.
+  - A `man_3` é **só do Eli** e a `girl_2` é **só da Mara**. Não as dar a mais ninguém: nos Atos 2 e 3 toda a gente fica com a cara do Eli e isso tem de se notar. Os cartazes e o crachá usam `tools/eli_face.py`, com a cara a 64x64 (`tools/eli_face.png`).
   - Articulações: `HeadPivot`, `LegL/R` + `Knee`, `ArmL/R` + `Elbow` (+ `Hand`). Poses com `pose_leg()`, `reach()` (leva a mão a um ponto), `swing_arm()` e `walk_pose()`.
 - **Funcionários do escritório:** 47, em `Level/Street/MeridianOffice/People` (cena `scenes/characters/office_worker.tscn`, script `scripts/office/worker.gd`).
   - Atividades: TYPE, MEETING, PRESENT, LOUNGE, COFFEE, CHAT, PHONE, READ, AUDIENCE, FILE, WALK. Quem tem o mesmo `talk_group` fala à vez.
@@ -286,6 +286,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Caras novas em todos os NPCs dos três atos, a partir de 8 fotografias, em baixa resolução e esticadas na cabeça. O pescoço, as orelhas e as mãos têm a cor da pele de cada cara.
   - Cartazes e crachá com a cara nova do Eli. Saíram as 6 caras antigas.
   - Corrigido um risco do cabelo curto que atravessava a bochecha.
+- `PENDENTE`: caras dos NPCs com metade da resolução (64x64 para 32x32) e com os píxeis à vista. Os cartazes não mudam.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
