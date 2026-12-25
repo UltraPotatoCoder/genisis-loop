@@ -33,6 +33,8 @@ var _reading := false
 var locked := false
 ## Passos dados por ordem de outra pessoa (x = lado, y = frente e trás). INF = quem manda é o jogador.
 var puppet := Vector2.INF
+## O que as pernas fazem ao que se lhes pede: 1 = normal, menos = mais devagar, negativo = ao contrário.
+var legs := 1.0
 var _message_time := 0.0
 var _step_index := 0
 var _last_step := -1
@@ -139,8 +141,10 @@ func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO if _reading or locked else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if puppet != Vector2.INF:
 		input = puppet
+	elif legs < 0.0:
+		input = -input
 	var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
-	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+	var speed := (sprint_speed if Input.is_action_pressed("sprint") and puppet == Vector2.INF else walk_speed) * absf(legs)
 	velocity.x = move_toward(velocity.x, dir.x * speed, speed * 8.0 * delta)
 	velocity.z = move_toward(velocity.z, dir.z * speed, speed * 8.0 * delta)
 	if not _try_step_up(dir, speed * delta):

@@ -100,9 +100,13 @@
 - **Ato 3:**
   - Os níveis são construídos por `tools/act3_city.gd` e `tools/act3_root.gd` (também sobre `tools/act2_lib.gd`). **Cuidado:** apagam o que tiver sido mexido à mão em `cidade.tscn` e `raiz.tscn`.
   - Os 36 objetos estão em `scenes/props/act3/` (feitos por `tools/act3_props.gd`, que também cria os aspetos `outer_*.tres`), as texturas em `textures/act3/` (`tools/act3_tex.py`) e os sons em `audio/act3/` (`tools/act3_audio.py`).
-  - Scripts em `scripts/act3/`: `act3_level.gd` (o ciclo 06:09-06:47, estende `act2_level.gd`), `city_story.gd` e `raiz_story.gd` (a história), `watcher.gd` (altifalantes que comentam o que o jogador faz, ordens que lhe mexem o corpo, déjà-vu e imagem a falhar), `console.gd`, `terminal.gd`, `feed.gd` (o homem no ecrã), `aurel.gd`, `ending.gd`, `slab_door.gd` e `glide.gd`.
+  - Scripts em `scripts/act3/`: `act3_level.gd` (o ciclo 06:09-06:47, estende `act2_level.gd`), `city_story.gd` e `raiz_story.gd` (a história), `watcher.gd` (altifalantes que comentam o que o jogador faz, déjà-vu e imagem a falhar), `orders.gd` (as ordens que lhe mexem o corpo), `console.gd`, `terminal.gd`, `feed.gd` (o homem no ecrã), `aurel.gd`, `ending.gd`, `slab_door.gd` e `glide.gd`.
   - O que muda no mapa tem os metadados `from` e `until` (número de sincronizações) e está no grupo `a3_change`. Os cartazes estão em `a3_poster`, quem ganha a cara do Eli em `a3_eli` e as torres em `a3_closer`.
   - A ordem das pessoas está em `worker.gd`: `keep_order(1 a 3)` e `fall_in(posição, ângulo, palavra)`. Quem está no grupo `anchor` não obedece.
+  - **Ordens ao corpo** (`orders.gd`, classe `BodyOrders`): 14, com os textos em `TEXTS` e uma função `_do_<nome>` por ordem: virar, parar, recuar, não parar, correr, olhar para trás, olhar para cima, fechar os olhos, levantar a mão, olhar para a câmara, reparar em quem está ao lado, repetir uma frase, ir mais devagar e trocar a frente com as costas.
+    - A primeira é sempre virar; as outras saem baralhadas, sem repetir até passarem todas as que cabem no sítio. O ritmo está no `watcher.gd` (1 em cada 3 acontecimentos, de 30 a 44 s entre cada um).
+    - A partir da 3.ª sincronização quem as dá é a voz do Eli, com as palavras da consola. Nenhuma o empurra para o portão da praça (é um final), nem começa a meio de uma conversa (`_speech_on`).
+    - Usam `puppet` e `legs` do `player.gd` e `raise_hand()` do `player_body.gd`. No god mode, separador Tempo, há um botão para dar já uma.
   - `scripts/archive.gd` (classe `Archive`) guarda em `user://arquivo.cfg` os finais vistos e as 12 notas. O menu mostra a contagem. O nome de utilizador do PC só aparece no ecrã, não se guarda.
   - O filtro frio é `materials/ps2_filter_cold.tres`. O parâmetro `unease` do `ps2_post.gdshader` faz a imagem ondular e rasgar (0 nos Atos 1 e 2).
 - **Objetos modulares:** cada prop é uma cena em `scenes/props/<categoria>/`. Os scripts `@tool` constroem a geometria em código, por exemplo:
@@ -146,7 +150,7 @@
   - `tools/tests/` tem testes headless (`godot --headless --path . --script tools/tests/test_x.gd`).
   - `tools/` e `Planning and Brainstorm/` têm `.gdignore`: o editor não os importa e não entram na exportação (os testes continuam a correr com `--script`).
   - `test_act2.gd` joga o Ato 2 a andar e a carregar em E: `-- gate`, `porto`, `hospital`, `fenda` ou `cadeira`, com `--fixed-fps 60`.
-  - `test_act3.gd` faz o mesmo no Ato 3: `-- turno`, `caminho`, `ordem`, `raiz`, `ficar`, `fins1`, `fins2` ou `segredo`.
+  - `test_act3.gd` faz o mesmo no Ato 3: `-- turno`, `caminho`, `ordem`, `corpo`, `raiz`, `ficar`, `fins1`, `fins2` ou `segredo`.
 
 ### Texturas: seletor e regras
 - **Seletor (god mode, F9):** `scripts/dev/texture_picker.gd`. Aponta para qualquer malha (não precisa de colisão) e abre um painel com 4 separadores:
@@ -285,6 +289,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Menu com o botão ATO 3 e a contagem de finais e notas. O god mode salta para os dois níveis novos.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
+- `49952d7`: mais maneiras de o Eli ser controlado no Ato 3: as ordens ao corpo passam de 1 para 14, com a mesma frequência, e no fim é a voz dele que as dá. Botão no god mode e parte `corpo` no `test_act3.gd`.
 - `727372c`: os dias do Ato 1 passam de 5 para 10 minutos reais (`day_length` em `scripts/loop_manager.gd`). Os relógios andam ao mesmo ritmo e o dia acaba às 08:47 em vez das 07:47. O ciclo do Ato 3 não mudou.
 
 - `d8c4305`:

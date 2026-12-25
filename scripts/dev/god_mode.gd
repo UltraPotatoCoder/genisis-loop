@@ -644,6 +644,12 @@ func _build_ui() -> void:
 		var gs := get_node_or_null("/root/GameState")
 		var f := _flag_name.text.strip_edges()
 		if gs and f != "": gs.set_flag(f, not gs.has_flag(f)))
+	_btn(_row(t), "Ato 3: dar já uma ordem ao corpo", func() -> void:
+		var watcher := get_tree().current_scene.get_node_or_null("Watcher")
+		if watcher == null:
+			toast("Só na Cidade Exterior"); return
+		if _panel_open(): toggle_panel()
+		watcher.command())
 
 	# --- Teleporte ---
 	var tp := _tab(tabs, "Teleporte")

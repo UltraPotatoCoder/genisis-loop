@@ -30,3 +30,44 @@ func walk_pose(phase: float, amount: float) -> void:
 	var base := 0.14
 	pose_leg("L", base + s, base + s - maxf(cos(phase), 0.0) * 0.5 * amount)
 	pose_leg("R", base - s, base - s - maxf(-cos(phase), 0.0) * 0.5 * amount)
+
+## Levanta a mão direita à frente dos olhos (k de 0 a 1) e abana-a (wave de -1 a 1). Só aí é que o braço se vê.
+func raise_hand(k: float, wave: float) -> void:
+	var arm := joint("ArmR")
+	var elbow := joint("ArmR/Elbow")
+	if arm == null or elbow == null:
+		return
+	if not arm.has_meta("rest"):
+		arm.set_meta("rest", [arm.quaternion, elbow.quaternion])
+		_fingers(elbow.get_node("Hand"))
+	var rest: Array = arm.get_meta("rest")
+	arm.quaternion = rest[0]
+	elbow.quaternion = rest[1]
+	_show_arm(arm, k > 0.0)
+	if k > 0.0:
+		reach("R", arm.position + Vector3(0.04 + wave * 0.07, 0.24, -0.5), k)
+	else:
+		arm.remove_meta("rest")
+
+## A mão das personagens é um bloco. De perto precisa de dedos, e de ficar com a palma virada para a frente.
+func _fingers(hand: MeshInstance3D) -> void:
+	hand.rotation.y = -PI / 2
+	if hand.has_node("Finger0"):
+		return
+	for i in 5:
+		var thumb := i == 4
+		var box := BoxMesh.new()
+		box.size = Vector3(0.018, [0.066, 0.078, 0.074, 0.058, 0.05][i], 0.015)
+		var f := MeshInstance3D.new()
+		f.name = "Finger%d" % i
+		f.mesh = box
+		f.material_override = hand.material_override
+		f.position = Vector3(0, 0.005, -0.048) if thumb else Vector3(0, -0.048 - box.size.y * 0.5, -0.0265 + i * 0.0177)
+		f.rotation.x = 0.7 if thumb else (i - 1.5) * -0.07
+		hand.add_child(f)
+
+func _show_arm(n: Node, on: bool) -> void:
+	if n is GeometryInstance3D:
+		(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	for c in n.get_children(true):
+		_show_arm(c, on)

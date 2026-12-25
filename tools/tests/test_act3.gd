@@ -1,6 +1,6 @@
 extends "test_act2.gd"
 ## Ato 3 jogado a andar e a carregar em E.
-## godot --headless --path . --script tools/tests/test_act3.gd --fixed-fps 60 -- turno|caminho|ordem|raiz|ficar|fins1|fins2|segredo
+## godot --headless --path . --script tools/tests/test_act3.gd --fixed-fps 60 -- turno|caminho|ordem|corpo|raiz|ficar|fins1|fins2|segredo
 const CITY := "res://scenes/act3/cidade.tscn"
 const ROOT := "res://scenes/act3/raiz.tscn"
 const MENU := "res://scenes/menu/main_menu.tscn"
@@ -145,6 +145,77 @@ func _ordem() -> void:
 	var yaw: float = player.rotation.y
 	await w.command()
 	ok(absf(absf(angle_difference(yaw, player.rotation.y)) - PI / 2) < 0.1 and not player.locked and player.puppet == Vector2.INF, "o corpo virou sozinho e devolveram o comando")
+
+## Todas as ordens ao corpo, uma a uma, e depois a escolha: nenhuma se repete antes de passarem as outras.
+func _corpo() -> void:
+	await city(["a3_shift", "a3_sync"])
+	var w := node("Watcher")
+	var o: BodyOrders = w.orders
+	var level := node("LoopManager")
+	node("Story")._ordered = true # a do átrio já foi dada
+	for i in 3: # andam entre o átrio e a praça e metiam-se à frente
+		node("Level/Atrium/People/Trio%d" % i).queue_free()
+	var free := func(what: String) -> void:
+		ok(not player.locked and player.puppet == Vector2.INF and player.legs == 1.0 and not w.busy and level.held == 0, what + ": devolveram o comando")
+	for kind: String in BodyOrders.TEXTS:
+		await at(0, 5)
+		turn(Vector3(0, 1.6, 40))
+		Input.action_press("move_forward")
+		await wait(0.4)
+		var from: Vector3 = player.global_position
+		var yaw: float = player.rotation.y
+		o._fits(kind)
+		if kind == "camera":
+			await at(-13, -26)
+		elif kind == "person":
+			await at(-1.2, -9.4)
+		if kind in ["back", "onward", "run", "eyes"]:
+			Input.action_release("move_forward")
+		o.last = "x"
+		for i in 60: # pode ir alguém a passar à frente
+			if o._fits(kind):
+				break
+			await wait(0.2)
+		from = player.global_position
+		w.command(kind)
+		await wait(2.6)
+		var now: Vector3 = player.global_position
+		match kind:
+			"stop": ok(player.velocity.length() < 0.1, "stop: carrega-se para a frente e não anda")
+			"slow": ok(Vector2(player.velocity.x, player.velocity.z).length() < 1.1, "slow: as pernas pesam")
+			"swap": ok(player.velocity.z < -1.0, "swap: para a frente é para trás")
+			"hand": ok(player.body.joint("ArmR").quaternion.get_angle() > 0.8, "hand: a mão sobe")
+		var limit := 0.0
+		while w.busy and limit < 9.0:
+			await wait(0.1)
+			limit += 0.1
+		Input.action_release("move_forward")
+		ok(o.last == kind, kind + ": foi esta a ordem")
+		now = player.global_position
+		match kind:
+			"back": ok(now.z < from.z - 1.5, "back: recuou %.1f m" % (from.z - now.z))
+			"onward", "run", "eyes": ok(now.z > from.z + 2.5, "%s: andou %.1f m sozinho" % [kind, now.z - from.z])
+			"behind": ok(absf(angle_difference(player.rotation.y, yaw)) > 3.0, "behind: olhou para trás")
+		free.call(kind)
+	# baralho: sem repetições
+	await at(0, 5)
+	turn(Vector3(0, 1.6, 40))
+	o.last = "turn"
+	o._bag.clear()
+	var seen := {}
+	for i in 8:
+		var k := o.pick()
+		o.last = k
+		seen[k] = true
+	ok(seen.size() == 8, "8 ordens seguidas, todas diferentes")
+	# junto ao portão do fim ninguém o empurra
+	await at(0, 60.5, -1.1)
+	turn(Vector3(0, 0.4, 80))
+	ok(not o._fits("onward") and not o._fits("run") and not o._fits("eyes"), "nenhuma ordem o leva para o portão")
+	level.syncs = 3
+	w.command("say")
+	await wait(0.2)
+	ok(player.message_label.text.begins_with("A tua voz"), "no fim é a voz dele que manda")
 
 func _raiz(how := "apagar") -> void:
 	gs.flags["took_pigeon"] = true
