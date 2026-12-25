@@ -282,7 +282,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
 - `49952d7`: mais maneiras de o Eli ser controlado no Ato 3: as ordens ao corpo passam de 1 para 14, com a mesma frequência, e no fim é a voz dele que as dá. Botão no god mode e parte `corpo` no `test_act3.gd`.
-- `PENDENTE`:
+- `161fd05`:
   - Caras novas em todos os NPCs dos três atos, a partir de 8 fotografias, em baixa resolução e esticadas na cabeça. O pescoço, as orelhas e as mãos têm a cor da pele de cada cara.
   - Cartazes e crachá com a cara nova do Eli. Saíram as 6 caras antigas.
   - Corrigido um risco do cabelo curto que atravessava a bochecha.
