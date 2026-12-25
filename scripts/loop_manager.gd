@@ -2,7 +2,7 @@ extends Node
 ## Controla o dia em Vesper: o despertador das 06:47, o boletim do rádio,
 ## a chuva de 38 segundos e o reinício do loop.
 
-@export var day_length := 300.0
+@export var day_length := 600.0 ## segundos reais
 @export var player_path: NodePath
 @export var spawn_path: NodePath
 @export var alarm_path: NodePath

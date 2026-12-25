@@ -65,7 +65,7 @@ Vários NPCs podem usar o mesmo look: muda o look e mudam todos.
 
 ## O loop do Ato 1
 - O dia começa às 06:47: despertador, boletim do rádio e chuva que se repete a cada 38 segundos (com o mesmo trovão).
-- Dormir na cama ou esperar 5 minutos reinicia o dia.
+- Dormir na cama ou esperar 10 minutos reinicia o dia.
 - A Mara repete a mesma frase, mas lembra-se de mais a cada loop; no 3.º loop dá-te uma nota.
 - A partir do 2.º loop aparece um papel colado num candeeiro da rua.
 - O pombo morto pode ser apanhado (fica guardado na flag `took_pigeon`).
