@@ -267,7 +267,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Novo teste `tools/tests/test_act2.gd`.
 
 ### 2026-12-25
-- `PENDENTE`:
+- `0c43b80`:
   - **Ato 3 jogável do princípio ao fim:** a Cidade Exterior (sala de observação, gabinete do Aurel, Ledger, dormitório, átrio, refeitório e praça), o L1 e os 7 finais. Cerca de 80 pessoas ocupadas, 36 objetos, 10 texturas e 12 sons novos.
   - A cidade fica mais arrumada a cada 06:47 e o mapa muda. Há altifalantes que comentam o que o jogador faz, ordens que lhe mexem o corpo, déjà-vus e a imagem a falhar.
   - O Ato 2 acaba agora na Cidade Exterior em vez do menu, e as pessoas do porto partilham 4 ritmos.
