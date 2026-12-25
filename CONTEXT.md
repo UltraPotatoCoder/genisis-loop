@@ -278,7 +278,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Menu com o botão ATO 3 e a contagem de finais e notas. O god mode salta para os dois níveis novos.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
-- `PENDENTE`: mais maneiras de o Eli ser controlado no Ato 3: as ordens ao corpo passam de 1 para 14, com a mesma frequência, e no fim é a voz dele que as dá. Botão no god mode e parte `corpo` no `test_act3.gd`.
+- `49952d7`: mais maneiras de o Eli ser controlado no Ato 3: as ordens ao corpo passam de 1 para 14, com a mesma frequência, e no fim é a voz dele que as dá. Botão no god mode e parte `corpo` no `test_act3.gd`.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
