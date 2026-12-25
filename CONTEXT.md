@@ -273,6 +273,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - O Ato 2 acaba agora na Cidade Exterior em vez do menu, e as pessoas do porto partilham 4 ritmos.
   - Menu com o botão ATO 3 e a contagem de finais e notas. O god mode salta para os dois níveis novos.
   - Novo teste `tools/tests/test_act3.gd`.
+- `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
