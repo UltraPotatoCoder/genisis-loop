@@ -26,6 +26,11 @@ func at(x: float, z: float, y := 0.05) -> void:
 	player.velocity = Vector3.ZERO
 	await wait(0.3)
 
+## Responde com a primeira opção assim que lhe perguntarem alguma coisa.
+func _reply_later() -> void:
+	if await until(func() -> bool: return player.conversation.active(), 24.0, "espera por uma resposta"):
+		player.conversation.choose(0)
+
 func has(f: String) -> bool:
 	return gs.has_flag(f)
 
@@ -85,6 +90,7 @@ func _caminho() -> void:
 	node("LoopManager").loops = false
 	await walk([[-14, -18.4], [-13.9, -15.6], [-1.8, -15.6], [-1.8, -20.6], [-3.4, -25.0], [-1.6, -25.9]])
 	await use("Level/Office/Aurel", 1.2)
+	_reply_later()
 	await until(func() -> bool: return has("a3_told"), 24.0, "o Aurel lê o guião")
 	await use("Level/Office/Note_Script", 0.0)
 	close_note()
@@ -94,10 +100,11 @@ func _caminho() -> void:
 	ok(has("badge_87"), "leva o crachá 87")
 	await walk([[-15.1, -12.0], [-15.1, -15.6], [-1.8, -15.6], [-1.8, -20.6], [-3.4, -25.0], [-1.6, -25.9]])
 	await use("Level/Office/Aurel", 1.2)
+	_reply_later()
 	await until(func() -> bool: return has("a3_aurel"), 34.0, "o Aurel conta quem é")
 	await wait(2.5)
 	ok(node("Level/Office/Chair").visible and not node("Level/Office/Aurel").visible, "a cadeira fica livre")
-	await walk([[-3.4, -24.6], [-1.8, -20.6], [-1.8, -15.6], [4.4, -15.6]], 0.25)
+	await walk([[-3.4, -24.6], [-1.8, -20.6], [-1.8, -15.6], [4.26, -15.6]], 0.25)
 	await until(func() -> bool: return story._rewound, 2.0, "houve um déjà-vu no corredor")
 	await until(func() -> bool: return not node("Watcher").busy and not player.locked, 4.0, "o tempo volta a andar")
 	ok(player.global_position.x < 2.0, "voltou atrás no corredor")

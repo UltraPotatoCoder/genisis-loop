@@ -48,6 +48,8 @@ var focus := 0.0
 ## Levantar da cama, de 1 (deitado, a olhar para o teto) a 0 (de pé).
 var waking := 0.0
 var _breath := 0.0
+## Conversas com escolhas (scripts/dialogue/conversation.gd).
+var conversation: Conversation
 @onready var body: Node3D = get_node_or_null("Body")
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -65,6 +67,8 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	reading_panel.visible = false
 	message_label.text = ""
+	conversation = Conversation.new(self)
+	$HUD.add_child(conversation)
 	_steps = AudioStreamPlayer.new()
 	_steps.name = "Footsteps"
 	_steps.volume_db = footstep_db
@@ -86,6 +90,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_reading = false
 			reading_panel.visible = false
 			get_viewport().set_input_as_handled() # o Esc fecha a nota sem abrir o menu
+		return
+	if conversation.handle(event):
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look(event.relative * mouse_sensitivity * _look_scale())
@@ -120,7 +127,7 @@ func _process(delta: float) -> void:
 	camera.fov = lerpf(base_fov, zoom_fov, z) * (1.0 - 0.12 * focus * (1.0 - z))
 	head.position.y = move_toward(head.position.y, _head_height - 0.75 * waking, delta * 2.5)
 	var target := _current_target()
-	prompt_label.text = "[E] " + target.prompt if target and not (_reading or locked) else ""
+	prompt_label.text = "[E] " + target.prompt if target and not (_reading or locked or conversation.active()) else ""
 	if _message_time > 0.0:
 		_message_time -= delta
 		if _message_time <= 0.0:
@@ -252,8 +259,12 @@ func _try_interact() -> void:
 	var target := _current_target()
 	if target:
 		target.interact(self)
-		if "talk_time" in target:
+		if "talk_time" in target and not conversation.active():
 			get_tree().call_group("cinematics", "focus_on", target, float(target.talk_time))
+
+## Começa a conversa com escolhas desta pessoa. false = não tem nenhuma por responder.
+func talk(target: Node3D) -> bool:
+	return conversation.start(target)
 
 func show_reading(text: String) -> void:
 	reading_text.text = text

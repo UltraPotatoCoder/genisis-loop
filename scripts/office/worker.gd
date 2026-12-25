@@ -847,6 +847,8 @@ func fall_in(point: Vector3, yaw: float, word: String) -> void:
 	reset_loop()
 
 func interact(player: Node) -> void:
+	if player.talk(self):
+		return
 	_listener = player as Node3D
 	_talk = talk_time
 	var pool := lines

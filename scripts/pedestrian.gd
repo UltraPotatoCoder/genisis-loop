@@ -14,6 +14,7 @@ extends Interactable
 		look = v
 		if is_node_ready():
 			$Body.look = look
+## Frases próprias, juntas às de ChoiceBook.STREET.
 @export var lines: Array[String] = ["Bom dia."]
 ## Segundos que fica parado a olhar para o jogador depois de falar.
 @export var talk_time := 4.0
@@ -23,7 +24,7 @@ var _t := 0.0
 var _dir := 1.0
 var _pause := 0.0
 var _walk := 0.0
-var _line := 0
+var _line := -1
 var _talk := 0.0
 var _listener: Node3D
 
@@ -38,7 +39,7 @@ func reset_loop() -> void:
 	_t = start_progress
 	_dir = 1.0
 	_pause = 0.0
-	_line = 0
+	_line = -1
 	_talk = 0.0
 	_place(0.0)
 
@@ -94,5 +95,13 @@ func _animate(delta: float, moving: bool) -> void:
 func interact(player: Node) -> void:
 	_listener = player as Node3D
 	_talk = talk_time
-	player.show_message(lines[_line % lines.size()], 3.0)
-	_line += 1
+	player.show_message(_small_talk(), 3.0)
+
+## Uma frase solta, nunca a mesma duas vezes seguidas. As que estão na cena também entram no sorteio.
+func _small_talk() -> String:
+	var pool: Array = ChoiceBook.STREET + lines
+	var i := randi() % pool.size()
+	if i == _line:
+		i = (i + 1) % pool.size()
+	_line = i
+	return pool[i]

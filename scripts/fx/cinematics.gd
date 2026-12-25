@@ -84,10 +84,10 @@ func _label(font: Font, size: int, spacing: int) -> Label:
 	add_child(l)
 	return l
 
-## Fecha o plano em alguém durante uma conversa.
+## Fecha o plano em alguém durante uma conversa. Desviar o olhar ou afastar-se devolve logo a vista normal.
 func focus_on(target: Node, seconds: float) -> void:
+	_focus_left = maxf(_focus_left, seconds) if target == _target else seconds
 	_target = target as Node3D
-	_focus_left = seconds
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -95,13 +95,13 @@ func _process(delta: float) -> void:
 	_day += delta
 	var on := enabled()
 	_focus_left = maxf(_focus_left - delta, 0.0)
-	if _focus_left > 0.0 and is_instance_valid(_target):
-		var d := player.global_position.distance_to(_target.global_position)
-		if d > 4.0:
-			_focus_left = 0.0 # afastou-se a meio da conversa
+	if _focus_left > 0.0:
+		if Conversation.engaged(player, _target):
+			_focus_distance = player.global_position.distance_to(_target.global_position)
 		else:
-			_focus_distance = d
-	_focus = move_toward(_focus, 1.0 if _focus_left > 0.0 and on else 0.0, delta * 1.8)
+			_focus_left = 0.0
+	var talking := _focus_left > 0.0 and on
+	_focus = move_toward(_focus, 1.0 if talking else 0.0, delta * (1.8 if talking else 3.5))
 	var f := smoothstep(0.0, 1.0, _focus)
 	player.focus = f
 
@@ -110,7 +110,7 @@ func _process(delta: float) -> void:
 	player.waking = (1.0 - smoothstep(0.0, 1.0, w)) if on else 0.0
 
 	var want := on and (_day < BLACK_TIME + WAKE_TIME + 1.5 or _focus_left > 0.0)
-	_bars = move_toward(_bars, 1.0 if want else 0.0, delta * 1.4)
+	_bars = move_toward(_bars, 1.0 if want else 0.0, delta * (1.4 if want or _day < BLACK_TIME + WAKE_TIME + 3.0 else 3.5))
 	_layout(smoothstep(0.0, 1.0, _bars))
 
 	_attributes.dof_blur_far_enabled = on
@@ -134,7 +134,7 @@ func _places(delta: float, on: bool) -> void:
 	if _title_time >= 0.0:
 		_title_time += delta
 		var a := smoothstep(0.0, 0.8, _title_time) * (1.0 - smoothstep(3.6, 4.8, _title_time))
-		_title.modulate.a = a if on else 0.0
+		_title.modulate.a = a * (1.0 - _focus) if on else 0.0 # não tapa as respostas de uma conversa
 		_subtitle.modulate.a = _title.modulate.a
 		if _title_time > 4.8:
 			_title_time = -1.0

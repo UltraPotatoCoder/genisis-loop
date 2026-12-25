@@ -121,7 +121,10 @@ func _talk_e0() -> void:
 	_gs().set_flag("met_e0")
 	_gs().add_awareness(10.0)
 	get_tree().call_group("cinematics", "focus_on", get_node(e0_path), 12.0)
-	await _level.say(E0)
+	await _level.say(E0.slice(0, 1))
+	# seja qual for a resposta, sai sempre a que ele adivinhou
+	await _player.conversation.ask(get_node(e0_path), E0[0][0], ["És igual a mim.", "Não és nada.", "Quem és tu?"])
+	await _level.say(E0.slice(1))
 	_set_choices(true)
 	_talking = false
 

@@ -73,15 +73,21 @@ func _process(_d: float) -> bool:
 		var typist = office.get_node("People/Typist1")
 		var p = scene.get_node("Player")
 		p.global_position = typist.global_position + typist.global_basis * Vector3(1.2, 0.1, 0.3)
+		var d: Vector3 = typist.global_position + Vector3(0, 1.1, 0) - p.camera.global_position
+		p.rotation.y = atan2(-d.x, -d.z)
 		typist.interact(p)
 		call_group("cinematics", "focus_on", typist, 4.0)
 		ok(p.message_label.text.begins_with("Colega:"), "fala: " + p.message_label.text)
+	if f == 199:
 		root.get_node("GameState").loop_count = 3
 	if f == 200:
 		var p = scene.get_node("Player")
 		ok(p.focus > 0.9, "plano fechado na conversa (%.2f)" % p.focus)
 		var t2 = office.get_node("People/Typist1")
 		ok(t2._attention > 0.0, "no 3.º loop não tira os olhos do jogador")
+		t2.interact(p)
+		p.conversation.choose(0)
+		p.conversation.confirm()
 		t2.interact(p)
 		ok(p.message_label.text.contains("Estou a escrever"), "fala do 3.º loop: " + p.message_label.text)
 		go(Vector3(-3.6, 3.5, -7.0))
