@@ -31,7 +31,8 @@
   - **The Drift**.
   - O slogan "Enquanto alguém estiver a ver, está tudo bem."
 - **Loop do Ato 1:**
-  - O dia dura 300 s reais. A hora do jogo começa às 06:47 e avança 12 vezes mais depressa.
+  - O dia dura 600 s reais (10 minutos). A hora do jogo começa às 06:47, avança 12 vezes mais depressa e chega às 08:47.
+  - O reset não dá nenhum aviso (decisão do Tyrone): o Ato 1 deve parecer uma cidade normal, com vida do dia a dia.
   - Dormir ou esperar até ao fim do dia reinicia o loop.
   - A Mara lembra-se de mais em cada loop e no 3.º dá uma nota.
   - A partir do 2.º loop aparece um papel colado num candeeiro.
@@ -274,6 +275,7 @@ Formato: `data · commit · o que mudou`. A entrada mais recente fica no fim.
   - Menu com o botão ATO 3 e a contagem de finais e notas. O god mode salta para os dois níveis novos.
   - Novo teste `tools/tests/test_act3.gd`.
 - `662d3a3`: na 3.ª sincronização, os operadores que andavam entre o átrio e a praça também entram na formatura (36 pessoas iguais, simétrica).
+- `727372c`: os dias do Ato 1 passam de 5 para 10 minutos reais (`day_length` em `scripts/loop_manager.gd`). Os relógios andam ao mesmo ritmo e o dia acaba às 08:47 em vez das 07:47. O ciclo do Ato 3 não mudou.
 
 ## Pendentes e ideias
 - O Tyrone vai enviar texturas para as secretárias do escritório.
